@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 3,
+  "week": {
+    "id": "2026-11-30",
+    "start": "2026-11-30T00:00:00.000Z",
+    "endExclusive": "2026-12-07T00:00:00.000Z",
+    "endDate": "2026-12-06",
+    "nextEndExclusive": "2026-12-14T00:00:00.000Z",
+    "timezone": "UTC"
+  },
+  "contextWeek": {
+    "id": "2026-11-23",
+    "start": "2026-11-23T00:00:00.000Z",
+    "endExclusive": "2026-11-30T00:00:00.000Z",
+    "endDate": "2026-11-29",
+    "nextEndExclusive": "2026-12-07T00:00:00.000Z",
+    "timezone": "UTC"
+  },
+  "publishedAt": "2026-11-30T06:32:04.193Z",
+  "collectedAt": "2026-11-30T06:32:04.193Z",
+  "items": [
+    {
+      "asset": "bitcoin",
+      "slug": "bitcoin",
+      "symbol": "BTC",
+      "assetType": "crypto",
+      "currency": "USD",
+      "unit": "coin",
+      "weekId": "2026-11-30",
+      "status": "ready",
+      "price": 60035.671875,
+      "previousPrice": 61612.679688,
+      "changePercent": -2.559550762904317,
+      "previousCollectedAt": "2026-11-23T06:00:22.305Z",
+      "collectedAt": "2026-11-30T06:32:04.193Z",
+      "observedAt": "2026-11-30T06:32:00Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    },
+    {
+      "asset": "ethereum",
+      "slug": "ethereum",
+      "symbol": "ETH",
+      "assetType": "crypto",
+      "currency": "USD",
+      "unit": "coin",
+      "weekId": "2026-11-30",
+      "status": "ready",
+      "price": 1669.72998,
+      "previousPrice": 1730.430054,
+      "changePercent": -3.5078028065733013,
+      "previousCollectedAt": "2026-11-23T06:00:22.305Z",
+      "collectedAt": "2026-11-30T06:32:04.193Z",
+      "observedAt": "2026-11-30T06:32:00Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    },
+    {
+      "asset": "sp500",
+      "slug": "sp500",
+      "symbol": "S&P 500",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-11-30",
+      "status": "pending"
+    },
+    {
+      "asset": "nasdaq",
+      "slug": "nasdaq",
+      "symbol": "Nasdaq Composite",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-11-30",
+      "status": "pending"
+    },
+    {
+      "asset": "kospi",
+      "slug": "kospi",
+      "symbol": "KOSPI",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-11-30",
+      "status": "pending"
+    },
+    {
+      "asset": "usd-krw",
+      "slug": "usd-krw",
+      "symbol": "USD/KRW",
+      "assetType": "fx",
+      "currency": "KRW",
+      "unit": "per-usd",
+      "weekId": "2026-11-30",
+      "status": "ready",
+      "price": 1334.9,
+      "previousPrice": 1339.44,
+      "changePercent": -0.3389476199008534,
+      "previousCollectedAt": "2026-11-23T06:00:22.305Z",
+      "collectedAt": "2026-11-30T06:32:04.193Z",
+      "observedAt": "2026-11-27T00:00:00Z",
+      "source": {
+        "name": "ECB via Frankfurter",
+        "url": "https://www.ecb.europa.eu/stats/exchange_rates/html/index.en.html"
+      }
+    },
+    {
+      "asset": "gold",
+      "slug": "gold",
+      "symbol": "XAU",
+      "assetType": "commodity",
+      "currency": "USD",
+      "unit": "troy-oz",
+      "weekId": "2026-11-30",
+      "status": "ready",
+      "price": 3685.570068,
+      "previousPrice": 3622,
+      "changePercent": 1.7551095527333027,
+      "previousCollectedAt": "2026-11-23T06:00:22.305Z",
+      "collectedAt": "2026-11-30T06:32:04.193Z",
+      "observedAt": "2026-11-30T06:31:59Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "kind": "fed",
+      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+      "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+      "sourceName": "Federal Reserve Board",
+      "publishedAt": "2026-11-24T19:00:00.000Z",
+      "scope": "shared-macro",
+      "feedId": "fed"
+    }
+  ],
+  "events": [],
+  "sourceStatus": [
+    {
+      "id": "cpi",
+      "status": "ok"
+    },
+    {
+      "id": "ppi",
+      "status": "ok"
+    },
+    {
+      "id": "employment",
+      "status": "ok"
+    },
+    {
+      "id": "fed",
+      "status": "ok"
+    },
+    {
+      "id": "bls-calendar",
+      "status": "failed"
+    },
+    {
+      "id": "fed-calendar",
+      "status": "ok"
+    }
+  ],
+  "publishable": true,
+  "usable": true
+}
