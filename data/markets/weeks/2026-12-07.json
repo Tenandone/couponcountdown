@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 3,
+  "week": {
+    "id": "2026-12-07",
+    "start": "2026-12-07T00:00:00.000Z",
+    "endExclusive": "2026-12-14T00:00:00.000Z",
+    "endDate": "2026-12-13",
+    "nextEndExclusive": "2026-12-21T00:00:00.000Z",
+    "timezone": "UTC"
+  },
+  "contextWeek": {
+    "id": "2026-11-30",
+    "start": "2026-11-30T00:00:00.000Z",
+    "endExclusive": "2026-12-07T00:00:00.000Z",
+    "endDate": "2026-12-06",
+    "nextEndExclusive": "2026-12-14T00:00:00.000Z",
+    "timezone": "UTC"
+  },
+  "publishedAt": "2026-12-07T06:32:32.663Z",
+  "collectedAt": "2026-12-07T06:32:32.663Z",
+  "items": [
+    {
+      "asset": "bitcoin",
+      "slug": "bitcoin",
+      "symbol": "BTC",
+      "assetType": "crypto",
+      "currency": "USD",
+      "unit": "coin",
+      "weekId": "2026-12-07",
+      "status": "ready",
+      "price": 48143.160156,
+      "previousPrice": 60035.671875,
+      "changePercent": -19.809075750432758,
+      "previousCollectedAt": "2026-11-30T06:32:04.193Z",
+      "collectedAt": "2026-12-07T06:32:32.663Z",
+      "observedAt": "2026-12-07T06:32:20Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    },
+    {
+      "asset": "ethereum",
+      "slug": "ethereum",
+      "symbol": "ETH",
+      "assetType": "crypto",
+      "currency": "USD",
+      "unit": "coin",
+      "weekId": "2026-12-07",
+      "status": "ready",
+      "price": 1490.890015,
+      "previousPrice": 1669.72998,
+      "changePercent": -10.710711740349787,
+      "previousCollectedAt": "2026-11-30T06:32:04.193Z",
+      "collectedAt": "2026-12-07T06:32:32.663Z",
+      "observedAt": "2026-12-07T06:32:21Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    },
+    {
+      "asset": "sp500",
+      "slug": "sp500",
+      "symbol": "S&P 500",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-12-07",
+      "status": "pending"
+    },
+    {
+      "asset": "nasdaq",
+      "slug": "nasdaq",
+      "symbol": "Nasdaq Composite",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-12-07",
+      "status": "pending"
+    },
+    {
+      "asset": "kospi",
+      "slug": "kospi",
+      "symbol": "KOSPI",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-12-07",
+      "status": "pending"
+    },
+    {
+      "asset": "usd-krw",
+      "slug": "usd-krw",
+      "symbol": "USD/KRW",
+      "assetType": "fx",
+      "currency": "KRW",
+      "unit": "per-usd",
+      "weekId": "2026-12-07",
+      "status": "ready",
+      "price": 1319.85,
+      "previousPrice": 1334.9,
+      "changePercent": -1.1274252753015301,
+      "previousCollectedAt": "2026-11-30T06:32:04.193Z",
+      "collectedAt": "2026-12-07T06:32:32.663Z",
+      "observedAt": "2026-12-04T00:00:00Z",
+      "source": {
+        "name": "ECB via Frankfurter",
+        "url": "https://www.ecb.europa.eu/stats/exchange_rates/html/index.en.html"
+      }
+    },
+    {
+      "asset": "gold",
+      "slug": "gold",
+      "symbol": "XAU",
+      "assetType": "commodity",
+      "currency": "USD",
+      "unit": "troy-oz",
+      "weekId": "2026-12-07",
+      "status": "ready",
+      "price": 3767.219971,
+      "previousPrice": 3685.570068,
+      "changePercent": 2.215394131532755,
+      "previousCollectedAt": "2026-11-30T06:32:04.193Z",
+      "collectedAt": "2026-12-07T06:32:32.663Z",
+      "observedAt": "2026-12-07T06:32:19Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "kind": "employment",
+      "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "sourceName": "U.S. Bureau of Labor Statistics",
+      "publishedAt": "2026-12-04T12:57:35.779Z",
+      "scope": "shared-macro",
+      "feedId": "employment"
+    }
+  ],
+  "events": [
+    {
+      "kind": "fomc",
+      "title": "FOMC meeting — final day",
+      "date": "2026-12-09",
+      "localTime": null,
+      "timezone": "America/New_York",
+      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "sourceName": "Federal Reserve Board",
+      "feedId": "fed-calendar"
+    }
+  ],
+  "sourceStatus": [
+    {
+      "id": "cpi",
+      "status": "ok"
+    },
+    {
+      "id": "ppi",
+      "status": "ok"
+    },
+    {
+      "id": "employment",
+      "status": "ok"
+    },
+    {
+      "id": "fed",
+      "status": "ok"
+    },
+    {
+      "id": "bls-calendar",
+      "status": "failed"
+    },
+    {
+      "id": "fed-calendar",
+      "status": "ok"
+    }
+  ],
+  "publishable": true,
+  "usable": true
+}
