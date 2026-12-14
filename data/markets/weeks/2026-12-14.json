@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 3,
+  "week": {
+    "id": "2026-12-14",
+    "start": "2026-12-14T00:00:00.000Z",
+    "endExclusive": "2026-12-21T00:00:00.000Z",
+    "endDate": "2026-12-20",
+    "nextEndExclusive": "2026-12-28T00:00:00.000Z",
+    "timezone": "UTC"
+  },
+  "contextWeek": {
+    "id": "2026-12-07",
+    "start": "2026-12-07T00:00:00.000Z",
+    "endExclusive": "2026-12-14T00:00:00.000Z",
+    "endDate": "2026-12-13",
+    "nextEndExclusive": "2026-12-21T00:00:00.000Z",
+    "timezone": "UTC"
+  },
+  "publishedAt": "2026-12-14T12:43:51.692Z",
+  "collectedAt": "2026-12-14T12:43:51.692Z",
+  "items": [
+    {
+      "asset": "bitcoin",
+      "slug": "bitcoin",
+      "symbol": "BTC",
+      "assetType": "crypto",
+      "currency": "USD",
+      "unit": "coin",
+      "weekId": "2026-12-14",
+      "status": "ready",
+      "price": 46792.679688,
+      "previousPrice": 48143.160156,
+      "changePercent": -2.805134651784369,
+      "previousCollectedAt": "2026-12-07T06:32:32.663Z",
+      "collectedAt": "2026-12-14T12:43:51.692Z",
+      "observedAt": "2026-12-14T12:43:31Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    },
+    {
+      "asset": "ethereum",
+      "slug": "ethereum",
+      "symbol": "ETH",
+      "assetType": "crypto",
+      "currency": "USD",
+      "unit": "coin",
+      "weekId": "2026-12-14",
+      "status": "ready",
+      "price": 1449.939941,
+      "previousPrice": 1490.890015,
+      "changePercent": -2.746686448228697,
+      "previousCollectedAt": "2026-12-07T06:32:32.663Z",
+      "collectedAt": "2026-12-14T12:43:51.692Z",
+      "observedAt": "2026-12-14T12:43:31Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    },
+    {
+      "asset": "sp500",
+      "slug": "sp500",
+      "symbol": "S&P 500",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-12-14",
+      "status": "pending"
+    },
+    {
+      "asset": "nasdaq",
+      "slug": "nasdaq",
+      "symbol": "Nasdaq Composite",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-12-14",
+      "status": "pending"
+    },
+    {
+      "asset": "kospi",
+      "slug": "kospi",
+      "symbol": "KOSPI",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-12-14",
+      "status": "pending"
+    },
+    {
+      "asset": "usd-krw",
+      "slug": "usd-krw",
+      "symbol": "USD/KRW",
+      "assetType": "fx",
+      "currency": "KRW",
+      "unit": "per-usd",
+      "weekId": "2026-12-14",
+      "status": "ready",
+      "price": 1325.5,
+      "previousPrice": 1319.85,
+      "changePercent": 0.4280789483653624,
+      "previousCollectedAt": "2026-12-07T06:32:32.663Z",
+      "collectedAt": "2026-12-14T12:43:51.692Z",
+      "observedAt": "2026-12-11T00:00:00Z",
+      "source": {
+        "name": "ECB via Frankfurter",
+        "url": "https://www.ecb.europa.eu/stats/exchange_rates/html/index.en.html"
+      }
+    },
+    {
+      "asset": "gold",
+      "slug": "gold",
+      "symbol": "XAU",
+      "assetType": "commodity",
+      "currency": "USD",
+      "unit": "troy-oz",
+      "weekId": "2026-12-14",
+      "status": "ready",
+      "price": 3704.399902,
+      "previousPrice": 3767.219971,
+      "changePercent": -1.6675444886040003,
+      "previousCollectedAt": "2026-12-07T06:32:32.663Z",
+      "collectedAt": "2026-12-14T12:43:51.692Z",
+      "observedAt": "2026-12-14T12:43:30Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "kind": "cpi",
+      "title": "CPI for all items decreases 0.1% in November; gasoline falls",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "sourceName": "U.S. Bureau of Labor Statistics",
+      "publishedAt": "2026-12-10T13:00:44.161Z",
+      "scope": "shared-macro",
+      "feedId": "cpi"
+    },
+    {
+      "kind": "fed",
+      "title": "Federal Reserve issues FOMC statement",
+      "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "sourceName": "Federal Reserve Board",
+      "publishedAt": "2026-12-09T19:00:00.000Z",
+      "scope": "shared-macro",
+      "feedId": "fed"
+    },
+    {
+      "kind": "fed",
+      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+      "sourceName": "Federal Reserve Board",
+      "publishedAt": "2026-12-09T19:00:00.000Z",
+      "scope": "shared-macro",
+      "feedId": "fed"
+    }
+  ],
+  "events": [],
+  "sourceStatus": [
+    {
+      "id": "cpi",
+      "status": "ok"
+    },
+    {
+      "id": "ppi",
+      "status": "ok"
+    },
+    {
+      "id": "employment",
+      "status": "ok"
+    },
+    {
+      "id": "fed",
+      "status": "ok"
+    },
+    {
+      "id": "bls-calendar",
+      "status": "failed"
+    },
+    {
+      "id": "fed-calendar",
+      "status": "ok"
+    }
+  ],
+  "publishable": true,
+  "usable": true
+}
