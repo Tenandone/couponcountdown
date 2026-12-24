@@ -1,13 +1,13 @@
 {
-  "totalPageViews": 710,
+  "totalPageViews": 711,
   "todayPageViews": 0,
-  "updatedAt": "2026-12-24T18:47:41+09:00",
-  "reportingDate": "2026-12-24",
+  "updatedAt": "2026-12-25T01:59:14+09:00",
+  "reportingDate": "2026-12-25",
   "source": "GA4",
   "metric": "page_view",
   "propertyTimeZone": "Asia/Seoul",
   "totalStartDate": "2026-03-15",
   "staleAfterHours": 3,
-  "actualPageViews": 710,
-  "displayGrowthCount": 710000
+  "actualPageViews": 711,
+  "displayGrowthCount": 711000
 }
