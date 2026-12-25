@@ -36,7 +36,7 @@ export function partnerPanel(l,g,position){
   const c=p.labels[l],t=locales[l],card=position==='catalog',detail=position==='detail_hero';
   if(!['catalog','detail_hero','topup'].includes(position))throw Error('Unapproved partner placement');
   const name=g.names?.[l]||g.names?.en||g.name;
-  const link=`<a class="button partner-cta" href="${escape(p.url)}" target="_blank" rel="sponsored noopener noreferrer" data-outbound="${p.provider}" data-position="${position}" data-game="${p.slug}" data-name="${escape(name)}">${escape(card?c.short:ui[l].buy+' · '+p.name)} <span aria-hidden="true">↗</span></a>`;
+  const link=`<a class="button partner-cta" href="${escape(p.url)}" target="_blank" rel="sponsored noopener noreferrer" data-link-type="buffhub" data-category="top-up" data-review-status="manual_review" data-affiliate-status="referral_preserved" data-outbound="${p.provider}" data-position="${position}" data-game="${p.slug}" data-name="${escape(name)}">${escape(card?c.short:ui[l].buy+' · '+p.name)} <span aria-hidden="true">↗</span></a>`;
   const label=`<span class="ad-label">${escape(t.adLabel)}</span>`;
   if(card)return `<div class="partner-card"><span>${label} · ${escape(p.name)}</span><small>${escape(c.caution)}</small><small>${escape(c.fee)}</small>${link}</div>`;
   const aliases=escape([g.slug,g.name,...Object.values(g.names||{}),...(g.aliases||[])].join(' '));

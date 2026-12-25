@@ -18,7 +18,7 @@ interface SiteNodes {
   '[data-draft]': HTMLAnchorElement
   '[data-language]': HTMLAnchorElement
   '[data-invite]': HTMLAnchorElement
-  'a[data-review-until]': HTMLAnchorElement
+  'a[data-next-review],a[data-external-until],a[data-market-url]': HTMLAnchorElement
   '#all-grid [data-outbound]': HTMLAnchorElement
   '.language[open]': HTMLDetailsElement
   '[data-copy]': HTMLButtonElement

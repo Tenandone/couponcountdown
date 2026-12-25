@@ -4,8 +4,8 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import catalog from '../data/catalog.json' with {type:'json'};
 import policy from '../data/offers.json' with {type:'json'};
-import {matchesReferral,offerFor,referralStatus} from '../src/offers.mjs';
-import {browseUrl} from '../src/storefront.mjs';
+import {destinationFor,matchesReferral,offerFor,referralStatus} from '../src/offers.mjs';
+
 import {checkedQuotes,issuerFor} from '../src/deal.mjs';
 
 const byUrl=new Map(catalog.items.map(g=>[g.url,g]));
@@ -40,23 +40,25 @@ export function assess({snapshot=null,now=Date.now()}={}){
   if(byUrl.size!==catalog.items.length||slugSet.size!==catalog.items.length||
     Object.keys(policy.products).some(slug=>!slugSet.has(slug)))throw Error('catalog-policy-mismatch');
   const errors=[],rows=catalog.items.map(g=>{
-    const current=offerFor(g,'',now),proof=referralStatus(g);
+    const current=offerFor(g,'',now),proof=referralStatus(g),route=destinationFor(g,'',now);
     const feed=inventory?(inventory.get(g.slug)||'not-in-inventory'):'not-connected';
     if(proof!=='archived-match'||!Object.hasOwn(policy.products,g.slug)||
-        ['expired-review','unverified-product','invalid-region-data','missing-exclusions','missing-public-listing'].includes(current.reason)||
-        (['listed','restricted'].includes(policy.products[g.slug]?.state)&&!current.enabled)||
+        ['unverified-product','invalid-region-data','missing-exclusions'].includes(current.reason)||
+        (route.grade==='C'&&policy.products[g.slug].grade==='B'&&route.reason!=='weak-evidence')||
         (current.enabled&&inventory&&feed!=='matched'))errors.push(g.slug);
     const conditions=issuerFor(g.slug),prices=quotes.filter(q=>q.slug===g.slug);
     return {slug:g.slug,category:g.category,originalUrl:proof==='archived-match'?g.url:'REDACTED',
       proof,renderedCampaign:g.renderedVerification?.finalUrl===g.url?'shop-ten':'utm-ten',
       status:current.state,reason:current.reason,exposeLink:current.enabled,inventory:feed,
-      source:current.source||'',productChecked:current.checkedAt||'',internalExpiry:current.expiresAt||'',
+      source:current.source||'',productChecked:current.checkedAt||'',nextReviewAt:route.nextReviewAt||'',externalUntil:route.externalUntil||'',
+      grade:route.grade,linkType:route.linkType,destination:route.url||'',reviewStatus:route.reviewStatus,
+      linkStatus:route.linkStatus,productStatus:route.productStatus,affiliateStatus:route.affiliateStatus,
       discoveryOnly:policy.products[g.slug]?.indexLanguages||'absent',indexChecked:policy.publicDiscovery.checkedAt,
       servers:current.servers.join('|'),excludedServers:current.excluded.join('|'),countryFulfillment:'unknown',
       issuer:conditions?.name||'',issuerPolicy:conditions?.source||'',issuerReview:conditions?.checkedOn||'',
       reviewedPrices:prices.length,commission:'unverified',luckup:prices.some(q=>q.code==='luckup')?'scoped-terms':'unverified'};
   });
-  return {rows,errors,counts:{catalog:rows.length,reviewOnly:rows.filter(r=>r.status==='review').length,
+  return {rows,errors,counts:{catalog:rows.length,info:rows.filter(r=>r.linkType==='info').length,shopOnly:rows.filter(r=>r.linkType==='catalog').length,reviewOnly:rows.filter(r=>r.status==='review').length,
     unsupported:rows.filter(r=>r.status==='unsupported').length,
     eligible:rows.filter(r=>r.exposeLink).length,restricted:rows.filter(r=>r.status==='restricted').length,
     referralMatches:rows.filter(r=>r.proof==='archived-match').length,
@@ -65,33 +67,35 @@ export function assess({snapshot=null,now=Date.now()}={}){
 
 export function scanHTML(html,now=Date.now(),strict=false){
   const found=[];let unsafe=0;
-  for(const match of html.matchAll(/<a\s[^>]*>/gi)){
+  const language=html.match(/<body[^>]* data-locale="([a-z0-9-]+)"/)?.[1]||'ko';
+  for(const match of html.matchAll(/<(?:a\s|article\s(?=[^>]*data-destination=))[^>]*>/gi)){
     const tag=match[0],pairs=[...tag.matchAll(/\s([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+))/g)]
       .map(m=>/** @type {[string,string]} */([m[1].toLowerCase(),m[2]??m[3]??m[4]]));
     const attrs=new Map(pairs);
     const href=attrs.get('href')||'';
     const rel=(attrs.get('rel')||'').split(/\s+/);
-    if(attrs.has('data-discovery')){
-      // Only the inert, build-generated template has no game. All activated destinations require a specific eligible slug.
-      const template=!attrs.has('data-game')&&attrs.get('data-position')==='catalog'&&
-        html.slice(Math.max(0,match.index-100),match.index).trimEnd().endsWith('<template id="catalog-row"><div class="store-actions">')&&
-        html.indexOf('</template>',match.index)>match.index;
-      if(attrs.size!==pairs.length||attrs.get('data-discovery')!=='lootbar'||attrs.has('data-outbound')||
-        !href||href!==(template?catalog.source:browseUrl(attrs.get('data-game')))||attrs.has('data-market-url')||
-        !rel.includes('sponsored')||!rel.includes('noopener')||attrs.get('target')!=='_blank'||!attrs.get('data-position'))unsafe++;
-      continue;
+    const compact=tag.startsWith('<article ');
+    if(!compact&&!/lootbar\.|buffhub\./i.test(tag)&&!attrs.has('data-discovery')&&!['lootbar','buffhub'].includes(attrs.get('data-outbound')))continue;
+    const slug=attrs.get(compact?'data-slug':'data-game'),d=destinationFor(slug,'',now,language);
+    const deferred=attrs.get('data-market-url'),url=compact?attrs.get('data-destination'):deferred||href;
+    if(!d.url||!slug||attrs.size!==pairs.length||url!==d.url||attrs.has('data-review-until')){unsafe++;continue;}
+    if(compact){
+      if(!['info','catalog'].includes(d.linkType)||attrs.get('data-type')!==d.linkType||attrs.get('data-category')!==d.category||
+        attrs.get('data-availability')!==(d.grade==='B'?'information':'catalog')||attrs.get('data-affiliate')!==d.affiliateStatus||
+        attrs.get('data-next')!==(d.nextReviewAt||'')||(attrs.get('data-stop')||null)!==d.externalUntil){unsafe++;continue;}
+    }else{
+      const discovery=d.linkType==='catalog',regional=d.linkType==='regional';
+      if(discovery!==attrs.has('data-discovery')||discovery===attrs.has('data-outbound')||
+        attrs.get(discovery?'data-discovery':'data-outbound')!==d.provider||
+        !rel.includes('sponsored')||!rel.includes('noopener')||
+        regional!==attrs.has('data-market-url')||regional&&(!deferred||attrs.has('href')||attrs.get('aria-disabled')!=='true')||
+        !d.enabled&&attrs.get('data-link-type')!==d.linkType||
+        (strict&&(attrs.get('data-link-type')!==d.linkType||attrs.get('data-category')!==d.category||
+           (attrs.get('data-next-review')||null)!==d.nextReviewAt||(attrs.get('data-external-until')||null)!==d.externalUntil||
+           attrs.get('data-affiliate-status')!==d.affiliateStatus||d.enabled&&attrs.get('data-excluded')!==d.excluded.join(',')||
+           !attrs.get('data-position')||attrs.get('target')!=='_blank'))){unsafe++;continue;}
     }
-    if(!/lootbar\./i.test(tag)&&attrs.get('data-outbound')!=='lootbar')continue;
-    const deferred=attrs.get('data-market-url'),g=byUrl.get(deferred||href);
-    if(attrs.has('data-market-url')&&(!deferred||attrs.has('href')||g?.slug!=='pubg'||attrs.get('aria-disabled')!=='true')){unsafe++;continue;}
-    const offer=g&&offerFor(g,'',now);
-    if(attrs.size!==pairs.length||!offer?.enabled||attrs.get('data-game')!==g.slug||
-      (strict&&(attrs.get('data-review-until')!==offer.expiresAt||attrs.get('data-excluded')!==offer.excluded.join(',')||
-        !attrs.get('data-position')||attrs.get('target')!=='_blank'))||
-      !rel.includes('sponsored')||!rel.includes('noopener')||attrs.get('data-outbound')!=='lootbar'){
-      unsafe++;continue;
-    }
-    found.push(g.slug);
+    if(d.provider==='lootbar'&&d.linkType!=='catalog')found.push(slug);
   }
   return {unsafe,found};
 }

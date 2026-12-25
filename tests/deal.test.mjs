@@ -89,8 +89,8 @@ test('a validated price without a promotion never creates a discount button',()=
 function fixture(slug,offers=[]){
  const o=offerFor(slug,'',at);
  const html='<html lang="ko"><body data-locale="ko"><section class="product">'+regionPicker('ko')+
- deal('ko',slug,at,offers,permit)+'<a href="/local-test-only" data-outbound="lootbar" data-review-until="'+o.expiresAt+
- '" data-excluded="'+o.excluded.join(',')+'">조건 확인</a></section></body></html>';
+ deal('ko',slug,at,offers,permit)+'<a href="/local-test-only" data-outbound="lootbar" data-link-type="purchase" data-next-review="'+o.nextReviewAt+
+ '" '+(o.excluded.length?'data-market-url="/local-test-only" ':'')+'data-excluded="'+o.excluded.join(',')+'">조건 확인</a></section></body></html>';
  const dom=new JSDOM(html,{url:'http://localhost/ko/',runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window,d=w.document,events=[],copied=[];
  let time=at;

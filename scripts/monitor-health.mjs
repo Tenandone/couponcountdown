@@ -1,3 +1,4 @@
+import {servedTargets} from './ten-review.mjs';
 import {digest} from './growth-review.mjs';
 // Fixed network perimeter. No account, session, template scripts, page resources or redirects.
 import config from '../data/community.json' with {type:'json'};
@@ -82,7 +83,10 @@ export async function health(check,now,cfg=config){
  for(const path of ['/',route]){
    await check(path==='/'?'site.root':'site.community',origin+path,({body,headers})=>{
      requireValid(/<html\b/i.test(body)&&/<title\b[^>]*>[^<]+<\/title>/i.test(body),'HTML_INVALID');
-     if(path==='/')return;
+     if(path==='/'){
+       requireValid(servedTargets(body,now,'en',true).issues.length===0,'SITE_REFERRAL_MISMATCH');
+       return;
+     }
      const canonical=body.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i)?.[0];
      requireValid(attr(canonical,'href')===origin+path&&/<h1\b/i.test(body),'CANONICAL');
      requireValid(!/noindex/i.test(headers.get('x-robots-tag')||'')&&!/<meta\b[^>]*robots[^>]*noindex/i.test(body),'NOINDEX');

@@ -63,7 +63,7 @@ function validQuote(q,now,promo){
  const current=offerFor(b.slug,b.country,now);
  if(!current.enabled||q.source!==current.source||Date.parse(q.reviewedAt)>now||
    Date.parse(q.reviewedAt)<Math.max(Date.parse(b.capturedAt),Date.parse(q.pair.official?.capturedAt))||
-   Date.parse(b.validUntil)>Date.parse(current.expiresAt))return false;
+   [current.externalUntil,current.promotionExpiresAt].some(end=>end!=null&&!(Date.parse(b.validUntil)<=Date.parse(end))))return false;
  if(b.code&&!(promo?.show===true&&promo.status==='verified'&&promo.name==='luckup'))return false;
  try{
    const comparison=compareQuotes(q.pair,now);

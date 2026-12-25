@@ -1,10 +1,9 @@
 import catalog from '../data/catalog.json' with {type:'json'};
 import raw from '../data/lootbar-catalog.raw.json' with {type:'json'};
 import holds from '../data/merchant-holds.json' with {type:'json'};
-import policy from '../data/offers.json' with {type:'json'};
 import ui from '../data/home-ux.json' with {type:'json'};
 import {partnerFor} from './partners.mjs';
-import {offerFor,referralStatus} from './offers.mjs';
+import {offerFor,destinationFor} from './offers.mjs';
 import {localeOrder} from './locales.mjs';
 import {cardBenefits} from './deal.mjs';
 import {guideSlugs} from './guides.mjs';
@@ -13,12 +12,22 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const shop='https://www.lootbar.com/ko/shop/ten';
 const bySlug=new Map(catalog.items.map(g=>[g.slug,g]));
 if(raw.source!==shop||catalog.source!==shop)throw Error('Storefront attribution changed');
-export function browseUrl(slug){
-  // Only an explicit, unresolved catalog entry can use discovery. Never substitute for a
-  // suspended, excluded or expired direct link, or a product missing from the register.
-  const game=bySlug.get(slug);
-  return game&&!Object.hasOwn(holds,slug)&&slug!=='kingshot'&&slug!=='whiteout-survival'&&policy.products[slug]?.state==='review'&&
-    referralStatus(game)==='archived-match'&&game.url===shop+'/'+game.category+'/'+slug?shop:null;
+export function browseUrl(slug,locale='ko',now=Date.now()){
+  const d=destinationFor(slug,'',now,locale);
+  return d.linkType==='catalog'?d.url:null;
+}
+export function riskFor(c,g,d){
+  if(d.linkType!=='info')return c.browseNote;
+  if(g.category==='game-key')return c.editionRisk;
+  if(g.category==='gift-card')return c.giftRisk;
+  return /^(brawl-stars|clash-|hay-day|evony|love-and-deepspace)/.test(g.slug)?c.sellerRisk:c.accountRisk;
+}
+export function routingAttributes(d,l){
+  const common=`data-link-type="${d.linkType}" data-category="${d.category}" data-review-status="${d.reviewStatus}" data-affiliate-status="${d.affiliateStatus}"`;
+  const timer=d.nextReviewAt?` data-next-review="${esc(d.nextReviewAt)}"`:'';
+  const stop=d.externalUntil?` inert data-external-until="${esc(d.externalUntil)}"`:'';
+  const gate=d.enabled?` data-excluded="${d.excluded.join(',')}" data-info-label="${esc(ui[l].product)}"`:'';
+  return common+timer+stop+gate;
 }
 for(const l of localeOrder){
   for(const key of Object.keys(ui.ko))if(!ui[l]?.[key])throw Error('Missing storefront copy '+l+' '+key);
@@ -40,22 +49,29 @@ export function storefrontOrder(games){
   return [...games].sort((a,b)=>rank(a)-rank(b));
 }
 export function discovery(l,g,position){
-  const c=ui[l],url=browseUrl(g.slug);
-  if(!url)return '';
-  return `<a class="button find-product" href="${url}" data-discovery="lootbar" data-game="${g.slug}" data-name="${esc(g.names?.[l]||g.name)}" data-position="${position}" target="_blank" rel="sponsored noopener noreferrer">${esc(c.browse)} ${icon('arrow')}</a>`;
+  const c=ui[l],d=destinationFor(g,'',Date.now(),l);
+  if(!['info','catalog'].includes(d.linkType))return '';
+  return `<a class="button find-product" href="${esc(d.url)}" ${d.grade==='B'?'data-outbound':'data-discovery'}="lootbar" ${routingAttributes(d,l)} data-game="${g.slug}" data-name="${esc(g.names?.[l]||g.name)}" data-position="${position}" target="_blank" rel="sponsored noopener noreferrer">${esc(d.grade==='B'?c.product:c.browse)} ${icon('arrow')}</a>`;
 }
 
 // All game directories stay in the HTML. Secondary actions live behind a single disclosure.
 export function holdFor(slug){return Object.hasOwn(holds,slug)?holds[slug]:null;}
+// Reserve the original localized line footprint even when the new, shorter
+// disclosure wraps differently. Only the actual product condition is spoken.
+function riskSlot(c,text){
+  return `<div class="risk-slot" data-measure="${esc(c.browseNote)}"><span class="card-risk">${esc(text)}</span></div>`;
+}
 export function storefrontCard(l,g,position='catalog',index=0){
  const {slug}=g,c=ui[l],name=esc(g.names?.[l]||g.names?.en||g.name),detail=`/${l}/games/${slug}/`;
- const deal=offerFor(g),p=partnerFor(slug),market=deal.enabled&&deal.state==='restricted',direct=!!p||deal.enabled;
- const provider=p?.provider||'lootbar',explore=browseUrl(slug),hasGuide=guideSlugs.includes(slug);
- const status=p?'conditions':market?'restricted':deal.enabled?'available':explore?'catalog':'maintenance';
+ const deal=destinationFor(g,'',Date.now(),l),p=partnerFor(slug),market=deal.enabled&&deal.state==='restricted',direct=!!p||deal.enabled;
+ const provider=p?.provider||'lootbar',info=deal.grade==='B',explore=info||deal.grade==='C',hasGuide=guideSlugs.includes(slug);
+ const status=p?'conditions':market?'restricted':deal.enabled?'available':info?'information':explore?'catalog':'maintenance';
  const alias=esc([...new Set([g.slug,g.name,c.items[slug],...Object.values(g.names||{}),...(g.aliases||[])].filter(Boolean))].join('|'));
  const img=`<img class="game-art" data-affinity="art" src="${g.smallImage}" alt="" width="96" height="96" ${index<3?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
- const article=`<article class="game-card store-card" data-slug="${slug}" data-category="${g.category}" data-search="${alias}" data-availability="${status}" ${position==='topup'?'data-offer-list':''}>`;
- if(explore&&!hasGuide&&position==='catalog'&&index>=12){
+ const compact=explore&&!hasGuide&&position==='catalog'&&index>=12;
+ const record=compact?`data-destination="${esc(deal.url)}" data-type="${deal.linkType}" data-risk="${esc(riskFor(c,g,deal))}" data-review="${deal.reviewStatus}" data-affiliate="${deal.affiliateStatus}" data-next="${esc(deal.nextReviewAt||'')}"${deal.externalUntil?` data-stop="${esc(deal.externalUntil)}"`:''}`:'';
+ const article=`<article class="game-card store-card" data-slug="${slug}" data-category="${g.category}" data-search="${alias}" data-availability="${status}" ${position==='topup'?'data-offer-list':record}>`;
+ if(compact){
    // A small, crawlable server-rendered index. Attach the common catalog template only for visible rows.
    return article+`<h3><a class="code-action" href="${detail}">${name}</a></h3></article>`;
  }
@@ -63,28 +79,28 @@ export function storefrontCard(l,g,position='catalog',index=0){
     <a href="${detail}">${esc(c.read)}</a>
     ${hasGuide?`<a class="code-action" data-intent="coupon" href="${detail}#codes">${esc(c.view)}</a><a class="read-guide" data-intent="guide" href="${detail}#guide">${esc(c.guide)}</a>`:''}
     ${direct?`<a class="store-terms" href="${detail}#offers">${esc(c.conditions)}</a>`:''}</div></details>`;
- const gate=deal.enabled?`inert data-review-until="${deal.expiresAt}" data-excluded="${deal.excluded.join(',')}"`:'';
+ const gate=direct||explore?routingAttributes(deal,l):'';
  const attr=`data-game="${slug}" data-name="${name}" data-position="${position}"`;
- const url=esc(p?.url||deal.url||explore||detail);
+ const url=esc(p?.url||deal.url||detail);
  const target=market?`data-market-url="${url}" role="button" aria-disabled="true"`:`href="${url}"`;
- const buy=direct?`${target} ${gate} data-outbound="${provider}"`:explore?`href="${url}" data-discovery="lootbar"`:`href="${detail}" data-maintenance="true"`;
+ const buy=direct||info?`${target} ${gate} data-outbound="${provider}"`:explore?`href="${url}" ${gate} data-discovery="lootbar"`:`href="${detail}" data-maintenance="true"`;
  const reason=holdFor(slug)?.reason;
- const risk=direct?c.risks[slug]:explore?c.browseNote:reason?c[reason]:'';
- const caption=direct?c.buy:explore?c.browse:c.read;
+ const risk=direct?c.risks[slug]:explore?riskFor(c,g,deal):reason?c[reason]:'';
+ const caption=direct?(deal.enabled&&deal.conservative?c.product:c.buy):info?c.product:explore?c.browse:c.read;
  return article+`<div class="store-actions"><a class="button ${direct?'topup-action':explore?'find-product':'info-action'}" ${buy} ${attr} ${direct||explore?'target="_blank" rel="sponsored noopener noreferrer"':''}>
  ${img}<h3 data-affinity="name">${name}</h3>
  <span class="store-sub">${direct||explore?`<span class="card-provider">${esc(p?.name||'LootBar')} · ${esc(c.ad)}</span>`:esc(c.guide)}
  ${direct?`<span class="deal-line" data-affinity="discount"><span class="deal-note" data-check>${esc(c.look)}</span>${p?'':cardBenefits(l,slug)}</span>`:''}</span>
  <span class="cta-face">${esc(caption)}</span></a></div>
  ${market?`<button type="button" class="market-prompt" data-pick-market>${esc(c.market)} ↓</button>`:''}
- ${risk?`<span class="card-risk">${esc(risk)}</span>`:''}${more}</article>`;
+ ${info&&position==='catalog'?riskSlot(c,risk):risk?`<span class="card-risk">${esc(risk)}</span>`:''}${more}</article>`;
 }
 
 export function catalogTemplate(l){
  const c=ui[l];
  return `<template id="catalog-row"><div class="store-actions">
- <a class="button find-product" data-discovery="lootbar" href="${shop}" data-position="catalog" target="_blank" rel="sponsored noopener noreferrer">
+ <a class="button find-product" data-product-template="${esc(c.product)}" data-position="catalog" target="_blank" rel="sponsored noopener noreferrer">
  <img width="96" height="96" class="game-art" data-affinity="art" loading="lazy" decoding="async" alt=""><h3 data-affinity="name"></h3>
  <span class="store-sub">LootBar · ${esc(c.ad)}</span><span class="cta-face">${esc(c.browse)}</span></a></div>
- <span class="card-risk">${esc(c.browseNote)}</span><details class="card-more"><summary aria-label="${esc(c.more)}"><span aria-hidden="true">•••</span></summary><div><a class="code-action">${esc(c.read)}</a></div></details></template>`;
+ ${riskSlot(c,c.browseNote)}<details class="card-more"><summary aria-label="${esc(c.more)}"><span aria-hidden="true">•••</span></summary><div><a class="code-action">${esc(c.read)}</a></div></details></template>`;
 }

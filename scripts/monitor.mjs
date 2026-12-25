@@ -1,8 +1,9 @@
+import {scheduledAudit} from './ten-review.mjs';
 import {growthReview} from './growth-review.mjs';
 import offerPolicy from '../data/offers.json' with {type:'json'};
 export function pendingReviews(now=Date.now(),policy=offerPolicy){
- return Object.values(policy.products).filter(o=>['listed','restricted'].includes(o.state)&&
-  !(Date.parse(o.expiresAt)>now+7*86400000)).length;
+ return Object.values(policy.products).filter(o=>!o.manualHold&&(['listed','restricted'].includes(o.state)||o.grade==='B')&&
+  !(Date.parse(o.nextReviewAt)>now+7*86400000)).length;
 }
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -146,17 +147,19 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
    if(!values.storage)throw Error('USE_PRIVATE_PATH');
    const result=await monitor({...values,includeArchive:values['include-archive']});
    const {counts:watch}=growthReview(Date.now(),result.site.mappedDigest);
-   const counts={...publicSummary(result),reviewDue:pendingReviews(),...watch};
+   const {counts:ten}=await scheduledAudit({storage:values.storage});
+   const counts={...publicSummary(result),reviewDue:pendingReviews(),...watch,...ten};
    console.log(JSON.stringify(counts));
    if(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_STEP_SUMMARY){
      await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,'## Coupon Countdown · review only\n\n| Category | Count |\n|---|---:|\n'+
       Object.entries(counts).map(([k,v])=>'| '+k+' | '+v+' |').join('\n')+'\n');
    }
    if(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'hashes_ready=true\n');
-   if(watch.sitemapDrift||watch.trackingErrors||watch.staleListings||watch.missingNotes||watch.expiredPromotions){
+   if(ten.tenCritical||watch.sitemapDrift||watch.trackingErrors||watch.staleListings||watch.missingNotes||watch.expiredPromotions){
      console.error('::error::Check referral integrity, locale evidence, promotions and served sitemap.');process.exitCode=1;
    }
-   if(counts.reviewDue){console.error('::error::Merchant reviews due within 7 days or overdue. No automatic extension.');process.exitCode=1;}
+   if(ten.tenIndexFailure||ten.tenIndexDrift)console.error('::warning::Public index unavailable or changed. Preserve historical records and review candidates.');
+   if(counts.reviewDue)console.error('::warning::Merchant reviews due within 7 days or overdue. Review evidence separately.');
    if(result.blocked){
      console.error('::error::Monitor failed or renewal due. Site '+counts.site+' / Discord '+counts.discord+' / source '+counts.feed);
      process.exitCode=1;

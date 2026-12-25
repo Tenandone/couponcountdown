@@ -1,3 +1,5 @@
+import catalog from '../data/catalog.json' with {type:'json'};
+import {destinationFor} from '../src/offers.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -27,7 +29,12 @@ function mock(mode={}){
    assert.equal(opts.method,'GET');assert.equal(opts.redirect,'manual');assert.equal(opts.credentials,'omit');
    const ok=text=>new Response(text);
    if(url.startsWith('http://'))return new Response(null,{status:301,headers:{location:site+'/'}});
-   if(url===site+'/')return ok('<html><title>Home</title></html>');
+   if(url===site+'/')return ok('<html><title>Home</title>'+catalog.items.map(g=>{
+     const d=destinationFor(g,'',now,'en');
+     if(!d.url)return '';
+     if(['catalog','info'].includes(d.linkType))return '<article data-slug="'+g.slug+'" data-destination="'+d.url+'" data-type="'+d.linkType+'" data-stop="'+(d.externalUntil||'')+'"></article>';
+     return '<a rel="sponsored" data-game="'+g.slug+'" data-outbound="'+d.provider+'" '+(d.linkType==='regional'?'data-market-url':'href')+'="'+d.url+'">Game</a>';
+   }).join('')+'</html>');
    if(url===site+'/robots.txt')return ok('User-agent: *\nSitemap: '+site+'/sitemap.xml');
    if(url===site+'/sitemap.xml')return ok('<urlset><url><loc>'+page+'</loc></url></urlset>');
    if(url===page)return ok('<html><title>Community</title><link rel="canonical" href="'+page+'"><h1>Join</h1><a data-invite="'+community.invite+'" data-expires="'+community.expiresAt+'"></a><a href="'+community.fallback+'"></a></html>');

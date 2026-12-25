@@ -33,15 +33,31 @@ if(!knownMarkets.includes(region))region='';
 let experiment='',variant='',campaignChecked=false;
 const keyedLinks=new WeakMap();
 const statusText=new WeakMap();
+function refreshLabel(link,now){
+  const due=Date.parse(link.dataset.nextReview);
+  if(!Number.isFinite(due))return Infinity;
+  if(!['manual_review','verification_failed'].includes(link.dataset.reviewStatus))
+    link.dataset.reviewStatus=now<due?'current':now<due+86400000?'due':'overdue';
+  if(now>=due&&link.dataset.infoLabel&&link.hasAttribute('href')&&link.dataset.position!=='related'){
+    const face=link.querySelector('.cta-face')||link;
+    if(face.textContent!==link.dataset.infoLabel)face.textContent=link.dataset.infoLabel;
+    if(link.hasAttribute('aria-label'))link.setAttribute('aria-label',link.dataset.infoLabel+' · '+link.dataset.name);
+  }
+  return now<due?due-now:now<due+86400000?due+86400000-now:Infinity;
+}
 function refreshEligibility(){
   const market=document.querySelector('[data-market-label]');
   if(market)market.querySelector('span').textContent=region||market.dataset.marketLabel;
   let wait=Infinity;
-  for(const link of document.querySelectorAll('a[data-review-until]')){
+  const now=Date.now();
+  for(const link of document.querySelectorAll('a[data-next-review],a[data-external-until],a[data-market-url]')){
+    if(!link.hasAttribute('data-external-until')&&!link.hasAttribute('data-market-url')){
+      wait=Math.min(wait,refreshLabel(link,now));continue;
+    }
     if(!keyedLinks.has(link))keyedLinks.set(link,[link.dataset.marketUrl||link.getAttribute('href'),link.innerHTML]);
     const [href,html]=keyedLinks.get(link);
     link.removeAttribute('inert');
-    const remaining=Date.parse(link.dataset.reviewUntil)-Date.now();
+    const remaining=link.hasAttribute('data-external-until')?Date.parse(link.dataset.externalUntil)-now:Infinity;
     const excluded=region&&link.dataset.excluded?.split(',').includes(region);
     const requireRegion=link.hasAttribute('data-market-url')&&!region;
     const disabled=!(remaining>0)||excluded||requireRegion;
@@ -53,7 +69,7 @@ function refreshEligibility(){
       link.setAttribute('aria-disabled','true');link.setAttribute('role','button');
       if(link.dataset.affinity)continue;
       if(!statusText.has(link))statusText.set(link,link.textContent);
-      if(link.classList.contains('topup-action')){const face=link.querySelector('.cta-face');if(face)face.textContent=requireRegion&&remaining>0?link.closest('.store-card').querySelector('[data-pick-market]')?.textContent.replace(' ↓',''):excluded?body.dataset.excludedLabel:body.dataset.expiredLabel;}
+      if(link.closest('.store-actions')){const face=link.querySelector('.cta-face');if(face)face.textContent=requireRegion&&remaining>0?link.closest('.store-card').querySelector('[data-pick-market]')?.textContent.replace(' ↓',''):excluded?body.dataset.excludedLabel:body.dataset.expiredLabel;}
       else if(requireRegion&&remaining>0)link.innerHTML=html;
       else link.textContent=excluded?body.dataset.excludedLabel:body.dataset.expiredLabel;
     }else if(!link.hasAttribute('href')){
@@ -61,6 +77,7 @@ function refreshEligibility(){
       link.setAttribute('href',href);
       link.innerHTML=html;
     }
+    wait=Math.min(wait,refreshLabel(link,now));
   }
   for(const block of document.querySelectorAll('.deal-line')){
     const active=!!block.closest('.store-card')?.querySelector('.topup-action[href]');
@@ -281,7 +298,7 @@ function runExperiment(){
     }
     if(test==='E37'){
       const link=target.querySelector('[data-outbound]');
-      if(link?.dataset.alternative&&link.hasAttribute('href')){
+      if(link?.dataset.alternative&&link.hasAttribute('href')&&link.dataset.reviewStatus==='current'){
         link.textContent=link.dataset.alternative+' ↗';
         keyedLinks.set(link,[link.getAttribute('href'),link.innerHTML]);
       }
@@ -323,16 +340,28 @@ const makeSearch=rows=>globalThis.ccLookup?.create(rows,locale)||((v)=>{
 const lookup=search?makeSearch(cards):null,bySlug=new Map(cards.map(el=>[el.dataset.slug,el]));
 const compact=/** @type {HTMLTemplateElement} */(document.querySelector('#catalog-row'));
 function expandRow(el){
- if(!compact||el.dataset.availability!=='catalog'||el.querySelector('.store-actions'))return;
+ if(!compact||!['catalog','information'].includes(el.dataset.availability)||el.querySelector('.store-actions'))return;
  const detail=el.querySelector('h3 a'),slug=el.dataset.slug;
  if(!detail||!/^[a-z0-9-]+$/.test(slug))return;
- const frag=/** @type {DocumentFragment} */(compact.content.cloneNode(true)),main=frag.querySelector('[data-discovery]');
+ const frag=/** @type {DocumentFragment} */(compact.content.cloneNode(true)),main=frag.querySelector('[data-product-template]');
+ const {destination,type,category:kind,risk,review,affiliate,next,stop}=el.dataset;
+ const product=type==='info',suffix='/shop/ten/'+kind+'/'+slug;
+ const verified=product?['https://www.lootbar.com/ko'+suffix,...(locale==='en'?['https://www.lootbar.com'+suffix]:[])].includes(destination):
+   type==='catalog'&&destination==='https://www.lootbar.com/ko/shop/ten';
+ if(!verified||!['top-up','game-key','gift-card'].includes(kind)||product!==(el.dataset.availability==='information'))return;
+ Object.assign(main.dataset,{linkType:type,category:kind,reviewStatus:review,affiliateStatus:affiliate,nextReview:next});
+ if(stop)main.dataset.externalUntil=stop;
+ main.dataset[product?'outbound':'discovery']='lootbar';
+ main.setAttribute('href',destination);
+ if(product)main.querySelector('.cta-face').textContent=main.dataset.productTemplate;
+ frag.querySelector('.card-risk').textContent=risk;
  main.dataset.game=slug;main.dataset.name=detail.textContent;
  frag.querySelector('h3').textContent=detail.textContent;
  frag.querySelector('img').src='/games/'+slug+'-160.webp';
  frag.querySelector('.code-action').setAttribute('href',detail.getAttribute('href'));
  const summary=frag.querySelector('summary');summary.setAttribute('aria-label',summary.getAttribute('aria-label')+' · '+detail.textContent);
  el.replaceChildren(frag);
+ if(stop)scheduleReview();else refreshLabel(main,Date.now());
 }
 let category='all',visibleLimit=12,searchTimer,lastSearch='',pendingSearch=false;
 let result={hits:cards,mode:'empty',intent:'game'};
@@ -384,7 +413,7 @@ function filter(){
  const found=lookup(search.value.slice(0,180));
  const hits=found.hits.filter(el=>category==='all'||el.dataset.category===category||
    (category==='coupon'&&el.querySelector('[data-intent=coupon]'))||
-   (category==='available'&&el.querySelector('[data-outbound][href]')));
+   (category==='available'&&el.querySelector('.topup-action[href]')));
  result={...found,hits};
  const count=hits.length,visible=hits.slice(0,visibleLimit);
  const selected=new Set(visible);
@@ -718,6 +747,11 @@ function enableAnalytics(){
   }
 
 }
+function routeMetrics(a){
+ const d=a?.dataset;
+ if(!d?.linkType)return {};
+ return {link_type:a.hasAttribute('href')?d.linkType:'blocked',category:d.category,review_status:d.reviewStatus,affiliate_status:d.affiliateStatus};
+}
 function track(name,params){
   const pageType=body.dataset.marketPage?'markets':search?'home':offerSearch?'top_up':document.querySelector('[data-game-page]')?'game':location.pathname.split('/')[2]||'other';
   const outboundType=params.provider==='buffhub'||params.provider==='lootbar';
@@ -759,8 +793,9 @@ function observeImpressions(){
           if(impressed.has(key)||!a.isConnected||a.closest('[hidden]')||document.hidden||!granted())return;
           impressed.add(key);
           const browsing=a.querySelector('[data-discovery][href]');
-          const provider=a.querySelector('.topup-action[href]')?.dataset.outbound||browsing?.dataset.discovery||'unknown';
-          track('game_card_view',{...dimensions(),game,game_slug:game,provider,cta_position:pos,destination_type:browsing?'catalog':provider==='unknown'?'internal':'product'});
+          const commercial=a.querySelector('a[data-link-type]');
+          const provider=a.querySelector('[data-outbound][href]')?.dataset.outbound||browsing?.dataset.discovery||'unknown';
+          track('game_card_view',{...dimensions(),category:a.dataset.category,link_type:'blocked',...routeMetrics(commercial),game,game_slug:game,provider,cta_position:pos,destination_type:browsing?'catalog':provider==='unknown'?'internal':'product'});
         },1000));
         continue;
       }
@@ -775,8 +810,8 @@ function observeImpressions(){
         timers.delete(a);
         if(!a.hasAttribute('href')||impressed.has(key)||!a.isConnected||a.closest('[hidden]')||a.dataset.position!==pos||document.hidden||!granted())return;
         impressed.add(key);
-        if(a.dataset.discovery)track('catalog_view',{...dimensions(),provider:a.dataset.discovery,game,game_slug:game,cta_position:pos,destination_type:'catalog'});
-        else if(a.dataset.outbound!=='tiktok')track('topup_cta_view',{...dimensions(),provider:a.dataset.outbound,game,game_slug:game,cta_position:pos});
+        if(a.dataset.discovery)track('catalog_view',{...dimensions(),...routeMetrics(a),provider:a.dataset.discovery,game,game_slug:game,cta_position:pos,destination_type:'catalog'});
+        else if(a.dataset.outbound!=='tiktok')track('topup_cta_view',{...dimensions(),...routeMetrics(a),provider:a.dataset.outbound,game,game_slug:game,cta_position:pos});
       },1000));
     }
   },{threshold:0.5});
@@ -881,22 +916,22 @@ function click(event){
   if(event.type==='auxclick'&&event.button!==1)return;
   const a=event.target.closest('a');
   if(!a){countNavigation(event,a);return;}
-  if(a.hasAttribute('data-review-until')){
-    refreshEligibility();
+  if(a.hasAttribute('data-link-type')){
+    if(a.hasAttribute('data-external-until')||a.hasAttribute('data-market-url'))refreshEligibility();else refreshLabel(a,Date.now());
     if(!a.hasAttribute('href')){event.preventDefault();return;}
   }
   const record=a.closest('.store-card'),surface=event.target.closest('[data-affinity]')?.dataset.affinity||'button';
   if(record&&(search||offerSearch)?.value.trim()&&a.hasAttribute('href')){
     recordSearch();
     rememberGame(record);
-    track('search_result_click',{...dimensions(),game_slug:record.dataset.slug,game:record.dataset.slug,
+    track('search_result_click',{...dimensions(),...routeMetrics(a),game_slug:record.dataset.slug,game:record.dataset.slug,
       provider:a.dataset.outbound||a.dataset.discovery||'internal',cta_position:'search',match_mode:result.mode,search_intent:result.intent,
       destination_type:a.dataset.discovery?'catalog':a.dataset.outbound?'product':'internal'});
   }
   // The card names the starting point only. The destination is a generic catalogue.
   if(a.hasAttribute('data-discovery')){
     if(granted()&&a.dataset.discovery==='lootbar'&&a.hasAttribute('href')&&a.protocol==='https:'&&a.dataset.game){
-      track('catalog_click',{...dimensions(),...homeRoute(),provider:'lootbar',game:a.dataset.game,
+      track('catalog_click',{...dimensions(),...routeMetrics(a),...homeRoute(),provider:'lootbar',game:a.dataset.game,
         game_slug:a.dataset.game,cta_position:a.dataset.position||'catalog',interaction:'catalog_search'});
     }
     return;
@@ -924,11 +959,11 @@ function click(event){
     track(marketEvent,{...dimensions(),asset:a.dataset.asset||body.dataset.marketPage||'overview',source_section:a.dataset.sourceSection||'market_list'});
   }
   const card=a.closest('.game-card'),game=a.dataset.game||card?.dataset.slug||'';
-  const params={...dimensions(),game:game||'tiktok-coins',cta_position:a.dataset.position||card?.querySelector('[data-outbound]')?.dataset.position||'card',destination:a.href};
+  const params={...dimensions(),...routeMetrics(a),game:game||'tiktok-coins',cta_position:a.dataset.position||card?.querySelector('[data-outbound]')?.dataset.position||'card',destination:a.href};
   if(card){
     const intent=['coupon','guide'].includes(a.dataset.intent)?a.dataset.intent:'details';
     if(!a.dataset.outbound&&intent==='coupon')track('coupon_intent',{...dimensions(),game,game_slug:game,cta_position:params.cta_position});
-    track('game_card_click',{...params,game_slug:game,provider:a.dataset.outbound||'internal',interaction:a.dataset.outbound?'recharge':intent});
+    track('game_card_click',{...params,game_slug:game,provider:a.dataset.outbound||'internal',interaction:a.dataset.linkType==='info'?'product_info':a.dataset.outbound?'recharge':intent});
   }
   if(!a.dataset.outbound||!a.hasAttribute('href'))return;
   if(game){safeStore.set('cc-recent',[game,...recentSlugs().filter(x=>x!==game)].slice(0,5));showRecent();observeImpressions();}
@@ -959,7 +994,7 @@ if(search&&document.modelContext?.registerTool){
     description:'Filter the visible catalog by name or alias and return up to 20 direct product links. Does not navigate or purchase.',
     inputSchema:{type:'object',properties:{query:{type:'string',maxLength:256}},required:['query'],additionalProperties:false},
     annotations:{readOnlyHint:false,untrustedContentHint:false},
-    execute(input){if(!input||typeof input.query!=='string'||input.query.length>256||Object.keys(input).some(k=>k!=='query'))throw new Error('Expected query string, at most 256 characters.');search.value=input.query;category='all';filter();recordSearch('assistant_search');const matches=result.hits;return{count:matches.length,locale,results:matches.slice(0,20).map(x=>{expandRow(x);const a=x.querySelector('.store-actions [data-outbound], [data-maintenance], [data-discovery]');return{slug:x.dataset.slug,name:a.dataset.name,status:x.dataset.availability,provider:a.dataset.outbound||null,conditions:x.querySelector('.card-risk')?.textContent||null,rechargeUrl:a.dataset.outbound&&a.hasAttribute('href')?a.getAttribute('href'):null};})};}
+    execute(input){if(!input||typeof input.query!=='string'||input.query.length>256||Object.keys(input).some(k=>k!=='query'))throw new Error('Expected query string, at most 256 characters.');search.value=input.query;category='all';filter();recordSearch('assistant_search');const matches=result.hits;return{count:matches.length,locale,results:matches.slice(0,20).map(x=>{expandRow(x);const a=x.querySelector('.store-actions [data-outbound], [data-maintenance], [data-discovery]');return{slug:x.dataset.slug,name:a.dataset.name,status:x.dataset.availability,provider:a.dataset.outbound||null,conditions:x.querySelector('.card-risk')?.textContent||null,linkType:a.dataset.linkType||'blocked',productUrl:a.dataset.linkType==='info'&&a.hasAttribute('href')?a.getAttribute('href'):null,rechargeUrl:a.dataset.linkType!=='info'&&a.dataset.outbound&&a.hasAttribute('href')?a.getAttribute('href'):null};})};}
   },{signal:lifecycle.signal})).catch(()=>{});}catch{}
   addEventListener('pagehide',()=>lifecycle.abort(),{once:true});
 }

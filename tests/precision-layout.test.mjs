@@ -55,7 +55,9 @@ test('Eight language homes preserve card geometry contracts, image reservations 
    const template=d.querySelector('#catalog-row')?.content;
    assert.ok(template&&d.querySelector('#game-search')&&d.querySelector('[data-region]'),lang);
    for(const item of [...cards,template]){
-    if(item.dataset?.availability==='catalog'&&!item.querySelector('.game-art')){
+    if(['catalog','information'].includes(item.dataset?.availability)&&!item.querySelector('.game-art')){
+     assert.equal(item.dataset.type,item.dataset.availability==='information'?'info':'catalog');
+     assert.ok(item.dataset.destination.startsWith('https://www.lootbar.com/'));
      const fallback=item.querySelector('h3 a');
      assert.ok(fallback?.textContent.trim()&&fallback.href==='/'+lang+'/games/'+item.dataset.slug+'/',lang+' '+item.dataset.slug);
      assert.ok(fs.existsSync(path.join(root,'games',item.dataset.slug+'-160.webp')),item.dataset.slug);

@@ -7,13 +7,13 @@ import policy from '../data/offers.json' with {type:'json'};
 import book from '../data/deals.json' with {type:'json'};
 import notes from '../data/buyer-notes.json' with {type:'json'};
 import {localeOrder} from '../src/locales.mjs';
-import {matchesReferral,referralStatus,offerFor} from '../src/offers.mjs';
+import {matchesReferral,referralStatus,destinationFor} from '../src/offers.mjs';
 import {partnerFor} from '../src/partners.mjs';
 const day=86400000;
 const games=new Map(catalog.items.map(g=>[g.slug,g]));
-export function reviewStage(expiresAt,now){
- const left=Date.parse(expiresAt)-now;
- if(!(left>0))return 'expired';
+export function reviewStage(nextReviewAt,now){
+ const left=Date.parse(nextReviewAt)-now;
+ if(!(left>0))return 'overdue';
  return left<=day?'finalDay':left<=3*day?'recheck':left<=7*day?'queue':'current';
 }
 const setKey=values=>Array.isArray(values)?[...new Set(values)].sort().join('|'):null;
@@ -44,17 +44,18 @@ export function diffSource(rows,now=Date.now()){
 }
 export const digest=xml=>createHash('sha256').update(xml.replaceAll('\r\n','\n')).digest('hex');
 export function growthReview(now=Date.now(),mappedDigest=''){
- const counts={current:0,queue:0,recheck:0,finalDay:0,expired:0,staleListings:0,trackingErrors:0,expiredPromotions:0,missingNotes:0,sitemapDrift:0};
+ const counts={current:0,queue:0,recheck:0,finalDay:0,overdue:0,staleListings:0,trackingErrors:0,expiredPromotions:0,missingNotes:0,sitemapDrift:0};
  const reviews=[];
  for(const g of catalog.items){
    const p=policy.products[g.slug];
    if(referralStatus(g)!=='archived-match')counts.trackingErrors++;
-   if(!['listed','restricted'].includes(p.state))continue;
-   const stage=reviewStage(p.expiresAt,now);
+   if(p.manualHold||!['A','B'].includes(p.grade))continue;
+   const stage=reviewStage(p.nextReviewAt,now);
    counts[stage]++;
-   const offer=offerFor(g,'',now);
-   if(stage!=='expired'&&!offer.enabled)counts.staleListings++;
-   reviews.push({slug:g.slug,expiresAt:p.expiresAt,stage,enabled:offer.enabled,reason:offer.reason});
+   const d=destinationFor(g,'',now);
+   const enabled=['purchase','regional','info'].includes(d.linkType);
+   if(!enabled)counts.staleListings++;
+   reviews.push({slug:g.slug,nextReviewAt:p.nextReviewAt,stage,enabled,reason:d.reviewStatus,linkType:d.linkType});
  }
  if(!partnerFor('kingshot')||partnerFor('whiteout-survival'))counts.trackingErrors++;
  for(const q of book.verifiedQuotes)if(!(Date.parse(q.pair?.lootbar?.validUntil)>now))counts.expiredPromotions++;

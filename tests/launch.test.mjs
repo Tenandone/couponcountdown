@@ -1,3 +1,4 @@
+import {destinationFor} from '../src/offers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -5,8 +6,12 @@ import sharp from 'sharp';
 import {TIKTOK} from '../src/render.mjs';
 async function htmlFiles(dir){const out=[];for(const e of await fs.readdir(dir,{withFileTypes:true})){const p=dir+'/'+e.name;if(e.isDirectory())out.push(...await htmlFiles(p));else if(e.name.endsWith('.html'))out.push(p);}return out;}
 test('all generated local links and icon assets resolve; TikTok and LootBar destinations remain exact',async()=>{
- const catalog=JSON.parse(await fs.readFile('data/catalog.json','utf8')).items;const allowed=new Set(catalog.map(g=>g.url));const ten='https://www.lootbar.com/ko/shop/ten';const targets=new Set();let tiktokCount=0,lootbarCount=0;
+ const catalog=JSON.parse(await fs.readFile('data/catalog.json','utf8')).items;const ten='https://www.lootbar.com/ko/shop/ten';const targets=new Set();let tiktokCount=0,lootbarCount=0;
+ const cache=new Map();
  for(const file of await htmlFiles('dist')){const h=await fs.readFile(file,'utf8');
+  const lang=h.match(/data-locale="([^"]+)"/)?.[1];
+  if(!cache.has(lang))cache.set(lang,new Set(catalog.map(g=>destinationFor(g,'',Date.now(),lang).url).filter(Boolean)));
+  const allowed=cache.get(lang);
   for(const [,v]of h.matchAll(/(?:href|src)="([^"#]+)"/g)){const u=new URL(v,'https://couponcountdown.com');if(u.hostname==='couponcountdown.com'){targets.add('dist'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));}else if(u.hostname.includes('tiktok.com')){assert.equal(v,TIKTOK,file);tiktokCount++;}else if(v===ten){assert.ok(h.includes('data-discovery="lootbar"'));}else if(u.hostname.includes('lootbar.com')){assert.ok(allowed.has(v),file+':'+v);lootbarCount++;}}
   if(/data-locale=/.test(h)){assert.ok(h.includes('data-ga="G-1TS6F1NK5K"'));const slug=h.match(/data-game-page="([a-z0-9-]+)"/)?.[1];
    const expected=slug?'share/'+slug+'.jpg':'topup-4.png';

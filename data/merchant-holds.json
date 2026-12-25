@@ -13,5 +13,22 @@
     "reason": "prohibited",
     "source": "https://www.epicgames.com/help/c-34254770/c-39884448/a13417764?lang=en-US",
     "checkedAt": "2026-12-25"
+  },
+  "rememento-white-shadow": {
+    "reason": "closed",
+    "source": "https://blackstormcompany.com/news/rememento-service-stop-refund",
+    "followup": "https://blackstormcompany.com/news/rememento-126",
+    "checkedAt": "2026-12-26"
+  },
+  "destiny-rising": {
+    "reason": "topupClosed",
+    "source": "https://www.gamesradar.com/games/destiny/months-after-destiny-2s-final-content-update-destiny-rising-is-shutting-down-and-is-already-impossible-for-new-users-to-play/",
+    "followup": "https://www.invenglobal.com/articles/30310/destiny-rising-shuts-down-february-21-after-less-than-two-years",
+    "checkedAt": "2026-12-26"
+  },
+  "rainbow-six-mobile": {
+    "reason": "sunset",
+    "source": "https://www.ubisoft.com/en-us/game/rainbow-six/mobile/news-updates/7pg9eqvmqGKyfJHmnrUUKQ",
+    "checkedAt": "2026-12-26"
   }
 }

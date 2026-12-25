@@ -19,11 +19,11 @@ test('archived referrals preserve the exact storefront or documented Ten UTM',()
   assert.equal(report.counts.referralMatches,238);
   assert.equal(report.counts.archivedUtm,48);
   assert.equal(report.counts.eligible,11);
-  assert.equal(report.counts.unsupported,5);
-  assert.equal(report.counts.reviewOnly,222);
+  assert.equal(report.counts.unsupported,8);
+  assert.equal(report.counts.reviewOnly,219);
   assert.equal(report.counts.restricted,1);
   assert.equal(report.rows.filter(r=>r.exposeLink&&r.status==='review').length,0);
-  for(const slug of ['squad-busters','aniimo','fortnite']){
+  for(const slug of ['squad-busters','aniimo','fortnite','destiny-rising','rainbow-six-mobile','rememento-white-shadow']){
     const item=report.rows.find(r=>r.slug===slug);
     assert.equal(item.status,'unsupported');
     assert.ok(!item.exposeLink);
@@ -52,10 +52,12 @@ test('known exclusion is enforced without guessing from the page language',()=>{
   }
 });
 
-test('review expiry and missing evidence fail closed',()=>{
+test('review dates produce a reminder and invalid time fails closed',()=>{
   const fresh=offerFor(sample,'',at);
   assert.equal(fresh.url,sample.url);
-  assert.equal(offerFor(sample,'',Date.parse(fresh.expiresAt)).url,null);
+  assert.equal(offerFor(sample,'',Date.parse(fresh.nextReviewAt)).url,sample.url);
+  assert.equal(offerFor(sample,'',Date.parse(fresh.nextReviewAt)).reviewStatus,'due');
+  assert.equal(offerFor(sample,'',NaN).url,null);
   assert.equal(offerFor(sample,'',at-3*86400000).url,null);
   assert.equal(offerFor('constructor','',at).url,null);
   assert.deepEqual(offerFor('nikke','',at).servers,['KR','JP','Global','NA','SEA']);
@@ -77,25 +79,25 @@ test('offline seller snapshot detects missing and redirected offers, duplicates 
 test('generated links must reference enabled games and carry sponsorship metadata',()=>{
   const link='<a data-game="'+sample.slug+'" rel="sponsored noopener" href="'+sample.url+'" data-outbound="lootbar">open</a>';
   assert.equal(scanHTML(link,at).unsafe,0);
-  assert.equal(scanHTML(link,at+20*86400000).unsafe,1);
+  assert.equal(scanHTML(link,at+20*86400000).unsafe,0);
   assert.equal(scanHTML(link.replace('sponsored ',''),at).unsafe,1);
   assert.equal(scanHTML(link.replaceAll(sample.slug,'kingshot'),at).unsafe,1);
   assert.equal(scanHTML(link.replace('ten','wrong'),at).unsafe,1);
   assert.ok(exportCSV([{name:'=test'}]).includes("'=test"));
 });
 
-test('indexing alone never opens a purchase link, and strict HTML checks exclusions and expiry',()=>{
+test('indexing alone never opens a purchase link, and strict HTML checks exclusions and review metadata',()=>{
   const indexed=catalog.items.filter(g=>discovered(g.slug,at));
   assert.equal(indexed.length,229);
   assert.equal(indexed.filter(g=>offerFor(g,'',at).enabled).length,11);
   assert.equal(discovered('kingshot',at),false);
-  assert.equal(discovered('genshin-impact',at+15*86400000),false);
+  assert.equal(discovered('genshin-impact',at+15*86400000),true);
   assert.equal(offerFor(sample,false,at).enabled,false);
   const g=item('pubg');
-  const tag='<a data-game="pubg" rel="sponsored noopener" href="'+g.url+'" data-outbound="lootbar" data-review-until="'+
-    offerFor(g,'',at).expiresAt+'" data-excluded="KR,JP,VN,TW" data-position="hero" target="_blank">Check</a>';
+  const tag='<a data-game="pubg" rel="sponsored noopener" data-market-url="'+g.url+'" aria-disabled="true" data-outbound="lootbar" data-link-type="regional" data-category="top-up" data-affiliate-status="referral_preserved" data-next-review="'+
+    offerFor(g,'',at).nextReviewAt+'" data-excluded="KR,JP,VN,TW" data-position="hero" target="_blank">Check</a>';
   assert.equal(scanHTML(tag,at,true).unsafe,0);
-  for(const bad of [tag.replace('KR,',''),tag.replace('2027','2030'),tag.replace('href=','href="/" href='),tag.replace('target','x')])
+  for(const bad of [tag.replace('KR,',''),tag.replace('2027','2030'),tag.replace('data-market-url=','href="/" data-market-url='),tag.replace('target','x')])
     assert.equal(scanHTML(bad,at,true).unsafe,1);
   assert.throws(()=>inspectInventory({...feed,checkedAt:'2026-12-24'},at));
 });

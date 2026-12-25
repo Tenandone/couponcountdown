@@ -1,10 +1,8 @@
 // A listed page is not proof of regional fulfillment. Keep product eligibility
 // separate from translated site text and never infer an account region from locale.
 const unsupported = new Set(['kingshot', 'whiteout-survival']); // Owner confirmed
-const review = new Set([
-  'neverness-to-everness', 'nte-neverness-to-everness', 'destiny-rising',
-  'land-of-jail', 'rainbow-six-mobile', 'wild-water-world', 'octopath-traveler'
-]); // 2026-12-24 catalog audit. Re-enable individually after a provider check.
+import policy from '../data/offers.json' with {type:'json'};
+const review = new Set(Object.keys(policy.products).filter(k=>policy.products[k].grade==='C'));
 
 const messages = {
   ko: {
@@ -56,10 +54,10 @@ export function underMaintenance(game) {
   return unsupported.has(slug) || review.has(slug);
 }
 
-export function availability(game, locale) {
+export function availability(game, locale, override=null) {
   const slug = slugOf(game);
-  const state = unsupported.has(slug) ? 'unsupported' : review.has(slug) ? 'review' :
-    slug === 'pubg' ? 'restricted' : 'listed';
+  const state = override || (unsupported.has(slug) ? 'unsupported' : review.has(slug) ? 'review' :
+    slug === 'pubg' ? 'restricted' : 'listed');
   const [label, note] = messages[locale][state] || ['', ''];
   return {state, label, note};
 }

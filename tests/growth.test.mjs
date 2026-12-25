@@ -72,9 +72,9 @@ test('operator controls accept only constrained SEO, campaign and publisher valu
  assert.ok(!fs.existsSync('dist/ads.txt')||publishing.publisher);
 });
 
-test('a review warning starts a week before expiry and rejects missing dates',async()=>{
+test('a review warning starts a week before the review date and rejects missing dates',async()=>{
  const {pendingReviews}=await import('../scripts/monitor.mjs');
- const p={products:{ok:{state:'listed',expiresAt:'2027-01-07T00:00:00+09:00'},other:{state:'review'},blocked:{state:'unsupported'},missing:{state:'restricted'}}};
+ const p={products:{ok:{state:'listed',nextReviewAt:'2027-01-07T00:00:00+09:00'},other:{state:'review'},blocked:{state:'unsupported'},missing:{state:'restricted'}}};
  assert.equal(pendingReviews(Date.parse('2026-12-30T23:59:59+09:00'),p),1);
  assert.equal(pendingReviews(Date.parse('2026-12-31T00:00:00+09:00'),p),2);
 });
@@ -89,6 +89,6 @@ test('unit notes require an explicit action, stay product-specific and are exclu
   ['130.71','500','500.1','2000'].forEach((v,i)=>put(i,v));assert.equal(f.w.localStorage.getItem(key),null);
   f.s('[data-keep]').click();assert.equal(JSON.parse(f.w.localStorage.getItem(key)).currency,'USD');
   put(0,'100');f.s('[data-recall]').click();assert.equal(inputs[0].value,'130.71');
-  assert.ok(!JSON.stringify(f.w.dataLayer).includes('130.71'));assert.equal(f.s('.product a[data-outbound]'),null);
+  assert.ok(!JSON.stringify(f.w.dataLayer).includes('130.71'));assert.equal(f.s('.product a[data-outbound]').dataset.linkType,'info');assert.ok(!f.s('.product a[data-outbound]').href.includes('130.71'));
  }finally{f.close();}
 });

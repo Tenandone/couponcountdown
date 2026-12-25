@@ -62,7 +62,15 @@
     "use": "한국어로 보기",
     "seller": "충전처",
     "safety": "구매 전 확인",
-    "findDeal": "가격과 할인 조건 확인"
+    "findDeal": "가격과 할인 조건 확인",
+    "product": "상품 보기",
+    "productNote": "판매 여부와 지역 조건은 LootBar에서 확인하세요.",
+    "accountRisk": "지역·계정 확인",
+    "editionRisk": "지역·에디션 확인",
+    "giftRisk": "사용 국가 확인",
+    "sellerRisk": "공식 판매처 여부 확인",
+    "sunset": "서비스 종료일 2027.01.15",
+    "topupClosed": "게임 내 충전 종료"
   },
   "en": {
     "coupons": "Codes",
@@ -127,7 +135,15 @@
     "use": "View in English",
     "seller": "Seller",
     "safety": "Before you pay",
-    "findDeal": "Check prices and deals"
+    "findDeal": "Check prices and deals",
+    "product": "View product",
+    "productNote": "Check availability and regional terms on LootBar.",
+    "accountRisk": "Check region & account",
+    "editionRisk": "Check region & edition",
+    "giftRisk": "Check redemption region",
+    "sellerRisk": "Check seller authorization",
+    "sunset": "Service end · Jan 15, 2027",
+    "topupClosed": "In-game top-ups closed"
   },
   "ja": {
     "coupons": "コード",
@@ -192,7 +208,15 @@
     "use": "日本語で表示",
     "seller": "販売サイト",
     "safety": "購入前の確認",
-    "findDeal": "価格と割引条件を確認"
+    "findDeal": "価格と割引条件を確認",
+    "product": "商品を見る",
+    "productNote": "販売状況と対象地域はLootBarでご確認ください。",
+    "accountRisk": "地域・アカウント確認",
+    "editionRisk": "地域・版を確認",
+    "giftRisk": "利用地域を確認",
+    "sellerRisk": "販売者の公認状況を確認",
+    "sunset": "サービス終了日 2027年1月15日",
+    "topupClosed": "ゲーム内課金終了"
   },
   "zh-tw": {
     "coupons": "兌換碼",
@@ -257,7 +281,15 @@
     "use": "使用繁體中文",
     "seller": "儲值平台",
     "safety": "儲值前須知",
-    "findDeal": "查看價格和優惠條件"
+    "findDeal": "查看價格和優惠條件",
+    "product": "查看商品",
+    "productNote": "請在 LootBar 確認供應狀況與地區限制。",
+    "accountRisk": "確認地區與帳號",
+    "editionRisk": "確認地區與版本",
+    "giftRisk": "確認兌換地區",
+    "sellerRisk": "確認賣家授權",
+    "sunset": "服務終止日 2027/1/15",
+    "topupClosed": "遊戲內儲值已停止"
   },
   "es-419": {
     "coupons": "Códigos",
@@ -322,7 +354,15 @@
     "use": "Español latinoamericano",
     "seller": "Tienda",
     "safety": "Antes de pagar",
-    "findDeal": "Consulta precios y descuentos"
+    "findDeal": "Consulta precios y descuentos",
+    "product": "Ver producto",
+    "productNote": "Consulta la disponibilidad y las condiciones por región en LootBar.",
+    "accountRisk": "Revisa región y cuenta",
+    "editionRisk": "Revisa región y edición",
+    "giftRisk": "Revisa la región de canje",
+    "sellerRisk": "Verifica la autorización",
+    "sunset": "Cierre el 15/01/2027",
+    "topupClosed": "Recargas suspendidas"
   },
   "es-es": {
     "coupons": "Códigos",
@@ -387,7 +427,15 @@
     "use": "Español de España",
     "seller": "Tienda",
     "safety": "Antes de pagar",
-    "findDeal": "Consulta precios y ofertas"
+    "findDeal": "Consulta precios y ofertas",
+    "product": "Ver producto",
+    "productNote": "Consulta la disponibilidad y las condiciones por región en LootBar.",
+    "accountRisk": "Revisa región y cuenta",
+    "editionRisk": "Revisa región y edición",
+    "giftRisk": "Revisa la región de canje",
+    "sellerRisk": "Verifica la autorización",
+    "sunset": "Cierre el 15/01/2027",
+    "topupClosed": "Recargas suspendidas"
   },
   "pt-br": {
     "coupons": "Códigos",
@@ -452,7 +500,15 @@
     "use": "Português do Brasil",
     "seller": "Loja",
     "safety": "Antes de pagar",
-    "findDeal": "Confira preços e descontos"
+    "findDeal": "Confira preços e descontos",
+    "product": "Ver produto",
+    "productNote": "Confira a disponibilidade e as condições por região na LootBar.",
+    "accountRisk": "Confira região e conta",
+    "editionRisk": "Confira região e edição",
+    "giftRisk": "Veja a região de resgate",
+    "sellerRisk": "Confira a autorização",
+    "sunset": "Encerramento em 15/01/2027",
+    "topupClosed": "Recargas suspensas"
   },
   "ru": {
     "coupons": "Промокоды",
@@ -517,6 +573,14 @@
     "use": "Перейти на русский",
     "seller": "Магазин",
     "safety": "Перед оплатой",
-    "findDeal": "Цены и условия скидок"
+    "findDeal": "Цены и условия скидок",
+    "product": "К товару",
+    "productNote": "Уточните наличие и региональные ограничения на LootBar.",
+    "accountRisk": "Регион и аккаунт",
+    "editionRisk": "Регион и издание",
+    "giftRisk": "Регион активации",
+    "sellerRisk": "Проверьте продавца",
+    "sunset": "Закрытие 15.01.2027",
+    "topupClosed": "Пополнение закрыто"
   }
 }

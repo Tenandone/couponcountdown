@@ -13,8 +13,8 @@ const overrides = JSON.parse(await fs.readFile('data/game-content.json', 'utf8')
 const games = catalog.map(g => ({...g, ...overrides[g.slug]}));
 const unsupported = ['kingshot', 'whiteout-survival'];
 const review = [
-  'neverness-to-everness', 'nte-neverness-to-everness', 'destiny-rising',
-  'land-of-jail', 'rainbow-six-mobile', 'wild-water-world', 'octopath-traveler'
+  'neverness-to-everness', 'nte-neverness-to-everness',
+  'land-of-jail', 'wild-water-world', 'pubgcoins'
 ];
 const blocked = [...unsupported, ...review];
 const origin = 'https://couponcountdown.com';
@@ -36,7 +36,7 @@ test('eligibility distinguishes unsupported products, links under review and reg
       assert.ok(offer.note && offer.label);
     }
     assert.notEqual(availability('kingshot', locale).label, availability('octopath-traveler', locale).label);
-    assert.equal(availability('pubgcoins', locale).state, 'listed');
+    assert.equal(availability('pubgcoins', locale).state, 'review');
     assert.equal(availability('pubg', locale).state, 'restricted');
     assert.equal(availability('genshin-impact', locale).state, 'listed');
   }
@@ -90,9 +90,10 @@ test('blocked products remain searchable without purchase links or contradictory
         const card = doc.querySelector(`#all-grid [data-slug="${slug}"]`);
         assert.equal(doc.querySelector(`#popular [data-slug="${slug}"]`), null);
         if(review.includes(slug)){
-          const target=card.querySelector('[data-discovery]')||doc.querySelector('#catalog-row').content.querySelector('[data-discovery]');
+          const target=card.querySelector('[data-discovery]');
+          assert.equal(doc.querySelector('#catalog-row').content.querySelector('a[data-product-template]').hasAttribute('href'),false);
           assert.ok(browseUrl(slug));
-          assert.equal(target.href,browseUrl(slug));
+          assert.equal(target?.href||card.dataset.destination,browseUrl(slug));
           if(!card.querySelector('[data-discovery]'))assert.equal(card.querySelector('h3 a').getAttribute('href'),'/'+locale+'/games/'+slug+'/');
         }
         else assert.equal(card.querySelector('[data-maintenance]').getAttribute('href'),'/'+locale+'/games/'+slug+'/');
