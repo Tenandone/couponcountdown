@@ -722,6 +722,7 @@
     "checkedAt": "2026-12-25T05:57:52.780Z"
   },
   "magic-the-gathering-arena": {
+    "published": "2026-12-25",
     "name": "MTG Arena",
     "sources": [
       {
@@ -787,6 +788,7 @@
     "checkedAt": "2026-12-25T05:57:52.780Z"
   },
   "war-robots-multiplayer-battles": {
+    "published": "2026-12-25",
     "name": "War Robots",
     "sources": [
       {
@@ -856,6 +858,7 @@
     "checkedAt": "2026-12-25T05:57:52.780Z"
   },
   "crimson-desert": {
+    "published": "2026-12-25",
     "name": "Crimson Desert",
     "sources": [
       {
@@ -930,6 +933,7 @@
     }
   },
   "summoners-war": {
+    "published": "2026-12-25",
     "name": "Summoners War: Sky Arena",
     "names": {
       "ko": "서머너즈 워: 천공의 아레나",
@@ -1000,6 +1004,7 @@
     "checkedAt": "2026-12-25T05:57:52.780Z"
   },
   "dead-by-daylight": {
+    "published": "2026-12-25",
     "name": "Dead by Daylight",
     "names": {
       "ko": "데드 바이 데이라이트",
@@ -1073,6 +1078,7 @@
     "checkedAt": "2026-12-25T05:57:52.780Z"
   },
   "arc-raiders": {
+    "published": "2026-12-25",
     "name": "ARC Raiders",
     "names": {
       "ko": "아크 레이더스",

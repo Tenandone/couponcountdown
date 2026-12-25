@@ -1,0 +1,1234 @@
+{
+  "genshin-impact": {
+    "checked": "2026-12-26",
+    "sources": [
+      [
+        "HoYoverse · Welkin Moon",
+        "https://support.hoyoverse.com/hc/en-us/articles/52089442214809-What-happens-to-my-Blessing-of-the-Welkin-Moon-Primogems-if-I-don-t-log-in"
+      ],
+      [
+        "HoYoverse · Genesis Crystals",
+        "https://support.hoyoverse.com/hc/en-us/articles/50333903392153-How-does-the-First-Purchase-Bonus-work"
+      ]
+    ],
+    "en": {
+      "title": "Genshin Impact top-up | Genesis Crystals or Welkin Moon?",
+      "description": "Check the first top-up bonus for your Crystal pack and see which Welkin Moon rewards arrive in time for your next Wish.",
+      "heading": "How many Crystals do you need today?",
+      "intro": "If a banner is about to end, separate the Genesis Crystals credited on purchase from Primogems you can only claim on later days. Match the UID and server to the Traveler you intend to use.",
+      "questions": [
+        [
+          "How do I check my first top-up bonus?",
+          "Open the Paimon menu, choose Shop, then Crystal Top-Up. Look at the bonus in the upper corner of the exact pack you want. A different pack’s badge tells you nothing about this one."
+        ],
+        [
+          "What if I miss a day of Welkin Moon?",
+          "You still get the initial 300 Genesis Crystals. Each daily grant of 90 Primogems requires a login that day. Missed grants cannot be collected later."
+        ]
+      ]
+    },
+    "ja": {
+      "title": "原神の課金ガイド｜創世結晶の初回特典と空月の祝福",
+      "description": "祈願の終了日に間に合うのはどの分？ 創世結晶の初回特典をゲーム内で調べる手順と、空月の祝福で原石を受け取る条件を確認できます。",
+      "heading": "祈願の最終日に使える分を確認",
+      "intro": "「空月の祝福」で購入時に手に入るのは創世結晶300個です。翌日以降のログインで受け取る原石は、今日の祈願には使えません。",
+      "questions": [
+        [
+          "初回の増量はどこで分かる？",
+          "パイモンメニューからショップを開き、創世結晶の購入画面で希望する個数の枠を見ます。右上のボーナス表示は価格帯ごとに確認しましょう。"
+        ],
+        [
+          "日本円で表示されていればアジアサーバー用？",
+          "表示通貨だけでは受け取り先を判断できません。普段遊ぶサーバー名と画面のUIDを照合してください。別サーバーにも旅人がいる場合は特に注意が必要です。"
+        ]
+      ]
+    },
+    "pt-br": {
+      "title": "Recarga de Genshin Impact | Cristais Gênesis e Bênção da Lua",
+      "description": "Veja onde conferir o bônus do seu pacote de Cristais Gênesis e quais Gemas Essenciais da Bênção da Lua Nova dependem de login.",
+      "heading": "O que entra no saldo antes do fim do banner?",
+      "intro": "A Bênção da Lua Nova entrega 300 Cristais Gênesis na compra. As 90 Gemas Essenciais diárias exigem login. Se perder um dia, não dá para resgatar essa parcela depois.",
+      "questions": [
+        [
+          "Como confiro o bônus da recarga?",
+          "Abra a Loja pelo menu da Paimon e entre na área de recarga de cristais. Confira o bônus no canto do pacote escolhido. Uma oferta de outra quantidade pode ter um bônus diferente."
+        ],
+        [
+          "O preço em reais identifica meu servidor?",
+          "Não. Entre com o Viajante que vai receber os cristais e copie o UID. Escolha America apenas se esse for o servidor da partida, mesmo que o pagamento esteja em reais."
+        ]
+      ]
+    },
+    "ko": {
+      "title": "원신 창세의 결정 충전과 공월 축복 수령 조건",
+      "description": "창세의 결정 수량별 첫 충전 보너스를 확인하고 기원 마감 전에 받을 수 있는 공월 축복 원석을 구분하세요.",
+      "heading": "기원 마감 전에 쓸 수 있는 재화",
+      "intro": "공월 축복을 구입할 때 받는 창세의 결정은 300개입니다. 매일 원석 90개는 해당 날짜에 접속해야 받을 수 있으며 놓친 날의 보상은 소급되지 않습니다.",
+      "questions": [
+        [
+          "첫 충전 보너스가 남았는지 어디서 보나요?",
+          "페이몬 메뉴에서 상점을 열고 창세의 결정 충전 화면으로 이동하세요. 구입할 수량의 우측 상단에 표시된 보너스를 확인하세요. 다른 수량의 보너스와 다를 수 있습니다."
+        ],
+        [
+          "원화 가격이 보이면 아시아 서버인가요?",
+          "가격이 표시되는 통화만으로 서버를 판단할 수 없습니다. 기원할 여행자의 UID와 접속 서버를 대조한 뒤 같은 서버가 선택되는지 확인하세요."
+        ]
+      ]
+    },
+    "es-419": {
+      "title": "Recarga de Genshin Impact | Cristales Génesis y Bendición",
+      "description": "Consulta la bonificación de tus Cristales Génesis y separa las Protogemas de la Bendición Lunar que alcanzarás a usar en el gachapón.",
+      "heading": "¿Cuánto puedes usar antes de que cambie el gachapón?",
+      "intro": "La Bendición Lunar entrega 300 Cristales Génesis al comprarla. Para recibir las 90 Protogemas diarias debes entrar al juego ese día. Las que dejes pasar no se recuperan.",
+      "questions": [
+        [
+          "¿Dónde reviso el extra de la primera recarga?",
+          "En el menú de Paimon abre la tienda y elige la recarga de cristales. Fíjate en la esquina superior del paquete exacto. La bonificación puede variar según la cantidad."
+        ],
+        [
+          "¿El símbolo $ confirma el precio en pesos mexicanos?",
+          "Busca el código MXN o USD en el resumen. Luego coteja el UID y el servidor del Viajero. La moneda que aparece en la tienda no determina en qué partida se acreditan los cristales."
+        ]
+      ]
+    },
+    "es-es": {
+      "title": "Genshin Impact | Recarga de Cristales Génesis en euros",
+      "description": "Compara la cantidad de Cristales Génesis del lote con las entregas de la Bendición Lunar y localiza la bonificación en el menú de Paimon.",
+      "heading": "¿Buscas cristales para un atuendo o para pedir deseos?",
+      "intro": "Si el atuendo se paga con Cristales Génesis, aparta esa cantidad antes de canjearlos por Protogemas. Para un deseo de hoy, deja fuera los días futuros de la Bendición Lunar.",
+      "questions": [
+        [
+          "¿Se puede recuperar la entrega de un día sin conexión?",
+          "La entrega inicial de 300 cristales se mantiene. En cambio, pierdes las 90 Protogemas de cada día que no inicies sesión. Revisa cuánto te falta con ese calendario en mente."
+        ],
+        [
+          "¿Cómo comparo dos lotes en euros?",
+          "Entra en la tienda desde el menú de Paimon y busca la recarga de cristales. Comprueba el extra del lote elegido y verifica si la cifra del vendedor ya lo incluye antes de comparar el importe final."
+        ]
+      ]
+    },
+    "zh-tw": {
+      "title": "原神儲值｜創世結晶首儲與空月祝福領取方式",
+      "description": "購買創世結晶前，先查遊戲內各面額的首儲獎勵。祈願即將結束時，分清空月祝福當下可用的結晶和每日原石。",
+      "heading": "祈願結束前可以領到多少？",
+      "intro": "空月祝福購買時可獲得300個創世結晶。每天登入可領90個原石，漏登的部分無法補領。若祈願今天結束，請先扣除之後才會入帳的原石。",
+      "questions": [
+        [
+          "怎麼查這個面額還有沒有首儲獎勵？",
+          "從派蒙選單打開商城，進入結晶儲值頁。查看要購買的面額右上角顯示的獎勵，各面額需分開確認。"
+        ],
+        [
+          "看到新臺幣就選台港澳服嗎？",
+          "先從登入畫面確認平常遊玩的伺服器。台港澳服和亞洲服是不同選項，請將畫面的UID與訂單逐一核對。"
+        ]
+      ]
+    },
+    "ru": {
+      "title": "Пополнение Genshin Impact | Кристаллы и Луна",
+      "description": "Где в меню Паймон посмотреть бонус кристаллов сотворения и сколько камней истока можно получить до конца молитвы.",
+      "heading": "Какая часть Благословения доступна сразу?",
+      "intro": "При покупке Благословения полой луны вы получаете 300 кристаллов сотворения. Ещё 90 камней истока начисляются за каждый день входа. Если пропустить день, забрать его награду позже не получится.",
+      "questions": [
+        [
+          "Где посмотреть бонус за первое пополнение?",
+          "Откройте магазин через меню Паймон и перейдите к покупке кристаллов. Посмотрите на верхний угол карточки с нужным количеством. Для соседнего набора бонус может отличаться."
+        ],
+        [
+          "Как выбрать сервер для русскоязычной учётной записи?",
+          "Сверьте сервер на экране входа и UID нужного Путешественника. Язык интерфейса сам по себе не определяет сервер или доступные способы оплаты."
+        ]
+      ]
+    }
+  },
+  "kingshot": {
+    "checked": "2026-12-26",
+    "sources": [
+      [
+        "Century Games",
+        "https://centurygames.helpshift.com/hc/en/140-kingshot/faq/9013-how-to-use-the-ultra-value-monthly-card-voucher/"
+      ]
+    ],
+    "en": {
+      "title": "Kingshot top-up | Match a BuffHub pack to your game",
+      "description": "Use the pack name, duration and contents to match a Kingshot offer. Check a monthly card voucher in the game before comparing the total in USD.",
+      "heading": "Which Kingshot pack matches the one in your city?",
+      "intro": "Open the offer on the Governor you play. Note the pack name, each item count and any claim period. Two offers at the same dollar price can give you different rewards.",
+      "questions": [
+        [
+          "Does “Any Pack” identify my exact bundle?",
+          "The price tier alone cannot identify a pack. Confirm the same contents and duration with the seller. Skip the purchase if you cannot distinguish the weekly card from the monthly one."
+        ],
+        [
+          "Where can I check a monthly card voucher?",
+          "Look for the Ultra Value Monthly Card Voucher in your Backpack. Tap Gems on the home screen and open the weekly and monthly cards. Compare the eligible first purchase there with the seller’s final quote. An in-game voucher may not carry over."
+        ]
+      ]
+    },
+    "ja": {
+      "title": "キングショットの課金｜BuffHubのパックと月間カードの見分け方",
+      "description": "キングショットのパックを購入する前に、ゲーム内の内容と受取日数を照合。月間カードの割引券を持っている場合の確認手順も紹介します。",
+      "heading": "同じ価格帯に複数のパックがあるとき",
+      "intro": "購入したいパックをゲーム内で開き、名前、アイテムの個数、受け取れる日数を控えます。販売先が外貨表示なら、円換算した金額の近さだけで商品を選ぶのは避けましょう。",
+      "questions": [
+        [
+          "月間カードの割引券は外部でも使える？",
+          "Century Gamesが案内しているのはゲーム内での初回購入です。バッグに対象の券があるときは、ホームの宝石をタップして週間・月間カードの画面で適用後の金額を確認します。外部決済で同じ割引が付くとは限りません。"
+        ],
+        [
+          "「Any Pack」を選ぶ前に確認することは？",
+          "毎日受け取るカードと一括で受け取るアイテムを区別し、希望するパックを指定できるか確かめます。中身が特定できなければ決済を見送りましょう。"
+        ]
+      ]
+    },
+    "pt-br": {
+      "title": "Recarga de Kingshot | Como escolher seu pacote na BuffHub",
+      "description": "Compare os itens e a duração do pacote de Kingshot com a oferta no jogo. Confira onde ver o desconto do cartão mensal antes de pagar em reais.",
+      "heading": "Como identificar o pacote certo de Kingshot",
+      "intro": "Abra a oferta na cidade em que pretende jogar. Anote o nome, as quantidades e quantos dias de resgate estão incluídos. Converter um preço em dólar para reais ajuda a comparar custos, mas não identifica o pacote.",
+      "questions": [
+        [
+          "Tenho um vale para o cartão mensal. Onde vejo o valor?",
+          "Procure o vale na mochila. Na tela inicial, toque nas gemas e abra a área dos cartões semanal e mensal. A orientação da Century Games vale para a primeira compra elegível dentro do jogo."
+        ],
+        [
+          "Posso descontar o valor do vale da oferta externa?",
+          "Use apenas o desconto exibido no fechamento do pedido. Antes de escolher “Any Pack”, confirme se o vendedor permite indicar o cartão correto e se o total em reais já inclui as tarifas."
+        ]
+      ]
+    },
+    "ko": {
+      "title": "킹샷 버프허브 충전과 월간 카드 할인권 확인 방법",
+      "description": "킹샷 패키지 가격대와 구성품, 보상 수령 일수를 대조하고 월간 카드 할인권이 적용되는 게임 내 가격을 확인하세요.",
+      "heading": "킹샷 패키지 이름과 수령 일수 확인하기",
+      "intro": "구매하려는 영주의 도시에서 패키지 이름과 구성품 수량을 먼저 확인하세요. 한 번에 지급되는 상품과 여러 날 접속해서 받는 카드는 같은 가격이어도 사용 시점이 다릅니다.",
+      "questions": [
+        [
+          "버프허브의 Any Pack에서 가격만 고르면 되나요?",
+          "원화 가격과 비슷한 금액을 골라도 다른 패키지일 수 있습니다. 정해진 가격대 안에서 원하는 상품명과 기간을 지정할 수 있는지 확인한 뒤 결제를 결정하세요."
+        ],
+        [
+          "월간 카드 할인권은 어디서 확인하나요?",
+          "가방에 해당 할인권이 있다면 홈 화면의 보석을 눌러 주간·월간 카드 메뉴를 여세요. 게임에서 첫 구매 할인이 적용된 금액과 외부 결제 총액을 비교하세요. 외부 판매처에 동일한 할인권이 적용된다고 볼 수는 없습니다."
+        ]
+      ]
+    },
+    "es-419": {
+      "title": "Recarga de Kingshot | Paquetes de BuffHub y tarjeta mensual",
+      "description": "Identifica el paquete de tu ciudad en BuffHub y compara el total con la tarjeta mensual de Kingshot si tienes un cupón en la mochila.",
+      "heading": "¿Qué paquete quieres recibir en tu ciudad?",
+      "intro": "Anota el nombre de la oferta, los ítems y los días de entrega. Si juegas desde México, verifica si el símbolo $ corresponde a dólares o a pesos antes de buscar el mismo paquete en otra tienda.",
+      "questions": [
+        [
+          "¿Basta con elegir un precio en “Any Pack”?",
+          "Confirma que puedas especificar el contenido. Una tarjeta semanal y una mensual se distinguen por la duración. Si no puedes identificar la que necesitas, deja el pedido pendiente."
+        ],
+        [
+          "¿El cupón de la tarjeta mensual sirve en BuffHub?",
+          "Century Games explica el canje dentro del juego. Toca las gemas en la pantalla principal y busca las tarjetas con el cupón en la mochila. Compara el primer pago elegible con el total externo sin descontar el cupón otra vez."
+        ]
+      ]
+    },
+    "es-es": {
+      "title": "Kingshot | Recarga de packs en BuffHub y tarjeta mensual",
+      "description": "Consulta cuánto cuesta la tarjeta mensual en el juego con tu vale y qué debes comprobar al elegir un pack de Kingshot por tramo de precio.",
+      "heading": "Cómo comparar un pack de Kingshot con el de tu partida",
+      "intro": "Abre la oferta en tu ciudad y apunta los artículos incluidos y el plazo para recogerlos. Si la tienda externa cobra en otra divisa, compara el total en euros con las comisiones incluidas.",
+      "questions": [
+        [
+          "¿Dónde se aplica el vale de la tarjeta mensual?",
+          "Con el vale en la mochila, pulsa las gemas de la pantalla principal y abre las tarjetas semanales y mensuales. La guía de Century Games explica el descuento de la primera compra válida en el juego."
+        ],
+        [
+          "¿Qué hago si en BuffHub solo aparece el importe?",
+          "Busca la opción para indicar el pack exacto. No elijas una tarjeta por precio si no puedes comprobar su duración. El vale del juego tampoco garantiza una rebaja en la tienda externa."
+        ]
+      ]
+    },
+    "zh-tw": {
+      "title": "Kingshot 儲值｜BuffHub 禮包與月卡優惠券怎麼選",
+      "description": "比較 Kingshot 遊戲內月卡與 BuffHub 禮包，先看價格級距、領取天數和內容物，再查看背包內月卡優惠券適用的位置。",
+      "heading": "選禮包前先記下內容物",
+      "intro": "在要收取獎勵的城鎮打開商品，記下禮包名稱、各項道具數量和領取天數。外幣換算成新臺幣後金額接近，仍可能是不同禮包。",
+      "questions": [
+        [
+          "看到 Any Pack 就能任選禮包嗎？",
+          "先確認該價格級距是否能指定你看到的商品。特別是週卡、月卡與一次領取的禮包，若無法指定期間和內容，請先暫停付款。"
+        ],
+        [
+          "月卡優惠券在哪裡使用？",
+          "背包有對應優惠券時，點主畫面的寶石進入週卡與月卡頁面。Century Games 說明的是遊戲內首次符合條件的購買，外部訂單需另看結帳金額。"
+        ]
+      ]
+    },
+    "ru": {
+      "title": "Пополнение Kingshot | Наборы BuffHub и месячная карта",
+      "description": "Как сопоставить набор Kingshot на BuffHub с предложением в городе и где проверить действие купона на месячную карту.",
+      "heading": "Как отличить два набора одной цены?",
+      "intro": "Откройте предложение в нужном городе. Запишите название, число предметов и срок выдачи. Обратите внимание на разницу между разовой выдачей и наградами за несколько дней.",
+      "questions": [
+        [
+          "Что означает выбор цены в Any Pack?",
+          "Цена задаёт категорию. Проверьте, можно ли указать нужный набор и срок действия карты. Если видна только сумма в другой валюте, после пересчёта всё ещё нельзя однозначно определить содержимое."
+        ],
+        [
+          "Где проверить купон на месячную карту?",
+          "Проверьте рюкзак, нажмите на самоцветы на главном экране и откройте раздел карт. Century Games описывает скидку на первую подходящую покупку в игре. Внешний магазин может показать другую сумму."
+        ]
+      ]
+    }
+  },
+  "nikke": {
+    "checked": "2026-12-26",
+    "sources": [
+      [
+        "NIKKE · Re:White Memory",
+        "https://nikke-en.com/events/whitememory/"
+      ]
+    ],
+    "en": {
+      "title": "NIKKE Gems top-up | NA, Global and Recruit Vouchers",
+      "description": "Match your NIKKE Commander to the right server and check the Gems, voucher type and bonus items included in a pack before paying.",
+      "heading": "Choose the Commander who will receive the Gems",
+      "intro": "If you play on more than one server, reopen the account with the squad you want to use. Copy the player ID from that profile and check the server before selecting a pack.",
+      "questions": [
+        [
+          "Should I choose NA or Global for a US payment?",
+          "NA and Global are separate server choices. A US card or USD price does not locate your Commander. Use the game’s server label and stop if the seller shows a different nickname."
+        ],
+        [
+          "Does an Advanced Recruit Voucher add to my Gem balance?",
+          "The Re:White Memory event listed Gems and Advanced Recruit Vouchers as separate rewards. Count only the Gems listed for the pack. If you want to recruit, check the ticket icon on that specific banner too."
+        ]
+      ]
+    },
+    "ja": {
+      "title": "勝利の女神：NIKKE ジュエル課金｜サーバーと募集チケットの確認",
+      "description": "ニケでジュエルを購入する際のJPとGlobalの選び方、指揮官IDの照合、募集画面でチケットの種類を確認する手順を紹介します。",
+      "heading": "ジュエルを受け取る指揮官を確認",
+      "intro": "日本語で遊んでいてもサーバーがJPとは限りません。欲しいニケの募集画面を開いたデータで、指揮官のプロフィールとサーバー名を確認しておきましょう。",
+      "questions": [
+        [
+          "JPとGlobalはどう選ぶ？",
+          "ログイン時のサーバー名に合わせます。日本円の表示や端末の言語は判断材料になりません。販売先に表示される指揮官名が違う場合はいったん中断してください。"
+        ],
+        [
+          "高級募集チケットはジュエルに含めていい？",
+          "公式イベント「Re:White Memory」でも高級募集チケットとジュエルは別の報酬です。目当ての募集で使える券の絵柄を確認し、ジュエルの不足分は別に計算しましょう。"
+        ]
+      ]
+    },
+    "pt-br": {
+      "title": "Recarga de NIKKE | Gemas, servidor e cupons de recrutamento",
+      "description": "Confira o ID do Comandante e a diferença entre NA e Global. Veja como separar as Gemas de NIKKE dos cupons incluídos em um pacote.",
+      "heading": "Em qual servidor está o seu Comandante?",
+      "intro": "Abra o perfil da conta em que montou o esquadrão e copie o ID. Se você mantém personagens com apelidos parecidos, confira o servidor antes de sair do jogo.",
+      "questions": [
+        [
+          "Quem joga no Brasil deve selecionar Global?",
+          "Global e NA são opções distintas. O preço em reais não indica onde está seu progresso. Escolha o servidor usado para entrar no jogo e confira o apelido se ele aparecer na loja."
+        ],
+        [
+          "As recompensas de recrutamento entram no total de Gemas?",
+          "No evento Re:White Memory, Gemas e cupons de recrutamento avançado eram prêmios separados. Para usar um cupom, confira o ícone no banner desejado. Ao comparar recargas, some apenas as Gemas indicadas como tal."
+        ]
+      ]
+    },
+    "ko": {
+      "title": "승리의 여신 니케 쥬얼 충전과 모집 티켓 구분",
+      "description": "니케 쥬얼을 받을 지휘관의 서버와 ID를 대조하고 모집 화면에서 사용할 수 있는 티켓과 패키지 구성을 확인하세요.",
+      "heading": "쥬얼을 받을 지휘관 선택하기",
+      "intro": "여러 서버에서 플레이한다면 원하는 스쿼드가 있는 계정으로 접속해 프로필의 ID와 닉네임을 확인하세요. 판매처에서 같은 지휘관이 조회되는지 대조하세요.",
+      "questions": [
+        [
+          "한국어로 플레이하면 KR을 고르면 되나요?",
+          "게임 언어와 서버 선택은 별개입니다. KR과 Global에 모두 지휘관을 만들었다면 모집에 사용할 계정의 접속 서버를 기준으로 선택하세요."
+        ],
+        [
+          "고급 모집 티켓도 쥬얼 수량에 합산하나요?",
+          "니케 공식 이벤트 Re:White Memory에서도 쥬얼과 고급 모집 티켓은 별도로 지급됐습니다. 목표 모집 화면의 티켓 아이콘을 확인한 뒤 패키지에서 실제로 지급되는 쥬얼 수량을 따로 비교하세요."
+        ]
+      ],
+      "sources": [
+        [
+          "NIKKE · Re:White Memory",
+          "https://nikke-kr.com/events/whitememory/"
+        ]
+      ]
+    },
+    "es-419": {
+      "title": "Recarga de NIKKE | Gemas y servidores Global y NA",
+      "description": "Identifica al Comandante que recibirá tus Gemas de NIKKE y revisa si tu paquete trae cupones de reclutamiento avanzado por separado.",
+      "heading": "¿Juegas en NA o en Global?",
+      "intro": "Abre el perfil del Comandante con el escuadrón que usas y copia su ID. Si tienes dos partidas con el mismo apodo, anota también el servidor de la que recibirá las Gemas.",
+      "questions": [
+        [
+          "¿Qué servidor elijo desde Latinoamérica?",
+          "Elige el que muestra el juego al entrar. Global y NA son opciones distintas. Ni la ubicación de tu banco ni el cobro en pesos permiten saber dónde está guardada tu partida."
+        ],
+        [
+          "¿Un cupón de reclutamiento equivale a Gemas?",
+          "En Re:White Memory, NIKKE entregaba por separado Gemas y cupones de reclutamiento avanzado. Mira el símbolo que acepta el banner y cuenta solo las Gemas que la tienda detalla como tales."
+        ]
+      ]
+    },
+    "es-es": {
+      "title": "Recargar Gemas en NIKKE | Cuenta y vales de reclutamiento",
+      "description": "Comprueba el servidor de tu Comandante y distingue las Gemas de los vales de reclutamiento al comparar dos lotes de NIKKE en euros.",
+      "heading": "Identifica la cuenta de tu escuadrón",
+      "intro": "Antes de mirar los lotes, abre el perfil con el que vas a reclutar. Copia el identificador y comprueba el nombre de tu servidor. El mismo apodo puede llevarte a confundir dos partidas.",
+      "questions": [
+        [
+          "¿Debo marcar Global por jugar desde España?",
+          "Comprueba el servidor al iniciar sesión, aunque el precio aparezca en euros. Si el vendedor muestra otro Comandante tras introducir los datos, interrumpe el pedido."
+        ],
+        [
+          "¿Cómo comparo un lote con vales y otro con Gemas?",
+          "En el evento Re:White Memory, los vales avanzados y las Gemas figuraban como premios distintos. Comprueba si la convocatoria que te interesa admite esos vales antes de valorar el lote mixto."
+        ]
+      ]
+    },
+    "zh-tw": {
+      "title": "勝利女神：妮姬儲值｜珠寶、招募券與伺服器選擇",
+      "description": "在妮姬購買珠寶前，核對指揮官資料與伺服器，分清珠寶與高級招募券，避免選錯版本或把票券算進珠寶餘額。",
+      "heading": "台港澳版本先核對商品適用範圍",
+      "intro": "開啟要招募的指揮官資料，記下帳號識別碼、暱稱與伺服器。繁體中文介面或新臺幣標價都不能證明商店支援你的版本。",
+      "questions": [
+        [
+          "只看到 Global、NA 或 SEA 怎麼辦？",
+          "不要用所在國家猜測伺服器。若平常登入的版本沒有列在商品適用範圍，請先停止下單，向販售方確認。"
+        ],
+        [
+          "高級招募券能算進珠寶數量嗎？",
+          "官方 Re:White Memory 活動曾分別列出珠寶與高級招募券。先看目標招募畫面的票券圖案，再比較禮包實際增加的珠寶數量。"
+        ]
+      ],
+      "sources": [
+        [
+          "NIKKE · Re:White Memory",
+          "https://nikke.hotcool.tw/events/whitememory/"
+        ]
+      ]
+    },
+    "ru": {
+      "title": "Пополнение NIKKE | Самоцветы, сервер и билеты найма",
+      "description": "Как найти сервер нужного Командира, сверить ID и отличить самоцветы NIKKE от билетов продвинутого найма в составе набора.",
+      "heading": "На какого Командира поступят самоцветы?",
+      "intro": "Откройте профиль отряда, для которого будете нанимать бойцов. Скопируйте ID и запишите сервер из меню входа. Одного имени может быть недостаточно для выбора между двумя профилями.",
+      "questions": [
+        [
+          "Можно ли выбрать Global по языку игры?",
+          "У Global и NA разные варианты входа. Выберите точное обозначение своего сервера. Если продавец показывает другое имя, перепроверьте связку сервера и ID до оплаты."
+        ],
+        [
+          "Как учесть билеты в смешанном наборе?",
+          "В событии Re:White Memory самоцветы и билеты продвинутого найма выдавались отдельно. Уточните, принимает ли нужный баннер эти билеты. В баланс самоцветов включайте только указанное количество валюты."
+        ]
+      ]
+    }
+  },
+  "wuthering-waves": {
+    "checked": "2026-12-26",
+    "sources": [
+      [
+        "Kuro Games · PlayStation",
+        "https://store.playstation.com/en-us/product/EB1238-PPSA24686_00-0039297268247085/"
+      ]
+    ],
+    "en": {
+      "title": "Wuthering Waves top-up | Lunites and daily Astrites",
+      "description": "Compare a Lunite pack with the Lunite Subscription in Wuthering Waves. Check which currency a bundle needs and how much arrives today.",
+      "heading": "Lunites for a bundle or Astrites for a Convene?",
+      "intro": "Open the bundle you want before exchanging Lunites. If its price is in Lunites, set those aside first. Astrites can be exchanged for Convene items, so check the Tide shown on the banner.",
+      "questions": [
+        [
+          "What does the Lunite Subscription deliver?",
+          "The US PlayStation listing describes 300 Lunites up front and 90 Astrites per day for 30 days. Only the initial amount is in Lunites. Use those terms to identify the product and check the seller’s edition separately."
+        ],
+        [
+          "Can I pick America because I pay in USD?",
+          "Confirm the server that holds your Rover’s progress. America, SEA and Asia are separate choices. Compare the UID on that save with the order before you pay."
+        ]
+      ]
+    },
+    "ja": {
+      "title": "鳴潮の課金｜月相と月相観測パスの違い",
+      "description": "鳴潮のパック購入に必要な月相と集音に使う星声を区別。月相観測パスの受取時期とアジア・東南アジアのサーバー選択を確認できます。",
+      "heading": "パックの購入に必要な月相を残す",
+      "intro": "パックの価格欄に月相が表示されている場合は、購入分を確保してから星声に交換しましょう。集音が目的なら、該当する集音画面で必要なアイテムを確認します。",
+      "questions": [
+        [
+          "月相観測パスなら毎日月相が届く？",
+          "日本のPlayStation版では購入時に月相300個を獲得し、30日間にわたって毎日受け取るのは星声90個です。月相だけのパックとは受け取るものが異なります。"
+        ],
+        [
+          "AsiaとSEAのどちらを選ぶ？",
+          "タイトル画面で普段の漂泊者がいるサーバー名を確認します。日本からの決済でも、遊んでいるのがSEAならAsiaを選ばないようにしましょう。"
+        ]
+      ],
+      "sources": [
+        [
+          "Kuro Games · PlayStation",
+          "https://store.playstation.com/ja-jp/product/EB1238-PPSA24686_00-0039297268247085"
+        ]
+      ]
+    },
+    "pt-br": {
+      "title": "Recarga de Wuthering Waves | Lunitas ou assinatura?",
+      "description": "Veja o que a Assinatura de Lunita entrega por dia e como separar o saldo para pacotes das Astritas usadas na Invocação.",
+      "heading": "Quando guardar Lunitas em vez de trocá-las",
+      "intro": "Confira a moeda indicada no pacote. Se o preço estiver em Lunitas, reserve essa parte do saldo antes da troca por Astritas. Para uma Invocação, veja qual Maré aparece no banner desejado.",
+      "questions": [
+        [
+          "O que recebo na compra da assinatura?",
+          "A edição brasileira da PlayStation informa 300 Lunitas na compra e 90 Astritas por dia durante 30 dias. As parcelas diárias não aumentam seu saldo de Lunitas."
+        ],
+        [
+          "O pacote em reais inclui a assinatura?",
+          "O preço em reais não identifica a modalidade. Procure o nome “Assinatura de Lunita” e a duração na descrição. Se a loja indicar só uma quantidade de Lunitas, não conte com os bônus diários."
+        ]
+      ],
+      "sources": [
+        [
+          "Kuro Games · PlayStation",
+          "https://store.playstation.com/pt-br/product/EB1238-PPSA24686_00-0039297268247085"
+        ]
+      ]
+    },
+    "ko": {
+      "title": "명조 달빛 충전과 달빛 관측 카드 지급 방식",
+      "description": "명조 보급 패키지용 달빛과 튜닝에 쓸 별의 소리를 구분하고 달빛 관측 카드의 구매 즉시 지급분과 일일 지급분을 비교하세요.",
+      "heading": "보급 패키지를 살 때 남겨 둘 달빛",
+      "intro": "원하는 패키지가 달빛으로 표시된다면 그만큼을 먼저 남겨 두세요. 튜닝이 목적이라면 해당 화면에서 필요한 아이템을 확인한 뒤 별의 소리로 교환할 분량을 정하세요.",
+      "questions": [
+        [
+          "관측 카드를 사면 달빛을 매일 받나요?",
+          "한국 PlayStation 상품 안내 기준으로 구매 시 달빛 300개를 받고, 30일간 매일 지급되는 재화는 별의 소리 90개입니다. 일일 보상을 달빛 수량에 더하면 안 됩니다."
+        ],
+        [
+          "원화로 표시되면 어느 서버를 선택하나요?",
+          "플레이하는 방랑자의 접속 서버를 기준으로 고르세요. Asia와 SEA는 다른 선택지입니다. 서버 선택 후 표시되는 UID까지 맞는지 확인하세요."
+        ]
+      ],
+      "sources": [
+        [
+          "Kuro Games · PlayStation",
+          "https://store.playstation.com/ko-kr/product/EB1238-PPSA24686_00-0039297268247085"
+        ]
+      ]
+    },
+    "es-419": {
+      "title": "Recarga de Wuthering Waves | Lunitas y Astritas",
+      "description": "Distingue la Suscripción Lunita de una compra de Lunitas y revisa las Astritas disponibles para la próxima invocación en Wuthering Waves.",
+      "heading": "¿Qué necesitas para el paquete de suministros?",
+      "intro": "Abre el paquete que quieres comprar. Si aparece el ícono de Lunitas, guarda esa cantidad antes de canjear el resto por Astritas. Para una invocación, revisa primero el objeto que pide el banner.",
+      "questions": [
+        [
+          "¿La suscripción entrega Lunitas todos los días?",
+          "Según la ficha de PlayStation México, al comprar recibes 300 Lunitas. El beneficio diario es de 90 Astritas por 30 días. No sumes las entregas diarias al saldo de Lunitas."
+        ],
+        [
+          "¿La tienda en pesos selecciona el servidor America?",
+          "Entra al juego y copia el UID del personaje que usas. Verifica el servidor en la pantalla de inicio, incluso si la tienda muestra un precio en MXN."
+        ]
+      ],
+      "sources": [
+        [
+          "Kuro Games · PlayStation",
+          "https://store.playstation.com/es-mx/product/EB1238-PPSA24686_00-0039297268247085"
+        ]
+      ]
+    },
+    "es-es": {
+      "title": "Wuthering Waves | Comprar Lunitas o la suscripción",
+      "description": "Comprueba las Lunitas que recibirás hoy y las Astritas diarias de la suscripción. Revisa qué moneda pide el lote antes de hacer un canje.",
+      "heading": "Cómo comparar una recarga con la Suscripción Lunita",
+      "intro": "Reserva las Lunitas del lote que quieres comprar. Si vas a usar Astritas para conseguir objetos de invocación, mira el tipo que acepta el banner antes de canjear el resto.",
+      "questions": [
+        [
+          "¿En qué cambia el saldo al adquirir la suscripción?",
+          "PlayStation España indica que al comprarla se reciben 300 Lunitas. Durante 30 días se añaden 90 Astritas diarias. Esas entregas no aumentan el número de Lunitas disponibles para el lote."
+        ],
+        [
+          "¿Cómo distingo dos ofertas en euros?",
+          "Comprueba si la descripción incluye el periodo de 30 días. Si el vendedor solo muestra el número de Lunitas, no presupongas que el producto incluye la suscripción."
+        ]
+      ],
+      "sources": [
+        [
+          "Kuro Games · PlayStation",
+          "https://store.playstation.com/es-es/product/EB1238-PPSA24686_00-0039297268247085/"
+        ]
+      ]
+    },
+    "zh-tw": {
+      "title": "鳴潮儲值｜月相、星聲與月相觀測卡的差別",
+      "description": "購買鳴潮月相前確認禮包需要的數量、月相觀測卡的每日星聲及 HMT 與 Asia 伺服器選擇方式。",
+      "heading": "月相要先留給補給禮包嗎？",
+      "intro": "若禮包價格以月相計算，先保留足額月相，再考慮兌換星聲。想喚取角色或武器時，請先看喚取畫面需要的是浮金波紋還是鑄潮波紋。",
+      "questions": [
+        [
+          "月相觀測卡每天能領多少月相？",
+          "臺灣 PlayStation 商品頁列出購買時獲得300月相，接下來30天每日額外取得90星聲。每日領取的星聲不會增加可用的月相數量。"
+        ],
+        [
+          "HMT 和 Asia 怎麼選？",
+          "先在登入畫面確認漂泊者所在的伺服器。HMT 與 Asia 是不同選項，請核對伺服器和 UID，不要只看結帳頁面使用的幣別。"
+        ]
+      ],
+      "sources": [
+        [
+          "Kuro Games · PlayStation",
+          "https://store.playstation.com/zh-hant-tw/product/EB1238-PPSA24686_00-0039297268247085/"
+        ]
+      ]
+    },
+    "ru": {
+      "title": "Wuthering Waves | Пополнение Lunites и подписка",
+      "description": "Как отличить набор Lunites от подписки в Wuthering Waves и определить, какая часть награды выдаётся в Astrites по дням.",
+      "heading": "Какую валюту требует набор?",
+      "intro": "Посмотрите на значок возле цены. Если для набора нужны Lunites, оставьте их на балансе перед обменом на Astrites. Для созыва проверьте нужный тип предмета на самом баннере.",
+      "questions": [
+        [
+          "Что зачисляют при покупке Lunite Subscription?",
+          "По описанию PlayStation в США при покупке выдаются 300 Lunites. Ещё 90 Astrites выдаются ежедневно в течение 30 дней. Эти суммы относятся к разным валютам."
+        ],
+        [
+          "Подходит ли эта версия моему аккаунту?",
+          "Сверьте платформу, регион учётной записи и сервер персонажа. Американская карточка описывает состав подписки. Доступность оплаты в вашем регионе нужно проверить у продавца."
+        ]
+      ]
+    }
+  },
+  "honkai-star-rail": {
+    "checked": "2026-12-26",
+    "sources": [
+      [
+        "HoYoverse · PlayStation",
+        "https://store.playstation.com/en-us/product/UP7478-PPSA08459_00-HSRPSMC000TIER05"
+      ]
+    ],
+    "en": {
+      "title": "Honkai Star Rail top-up | Oneiric Shards and Supply Pass",
+      "description": "Find out how many Oneiric Shards the Express Supply Pass grants and when its Stellar Jade arrives. Check what you need for a bundle or Warp.",
+      "heading": "Which balance will pay for your next purchase?",
+      "intro": "For a bundle priced in Oneiric Shards, compare its cost with your Shard balance. If you want a Warp, open that banner first to see whether it takes a Star Rail Pass or a Star Rail Special Pass.",
+      "questions": [
+        [
+          "Can I spend all 30 days of the Express Supply Pass today?",
+          "The US PlayStation description lists 300 Oneiric Shards on purchase. You receive 90 Stellar Jade when you log in each day during the 30-day term. Tomorrow’s Jade cannot help with a Warp that closes today."
+        ],
+        [
+          "Does a “Global” label select my character?",
+          "Open the Trailblazer profile you play and compare the UID. A product region alone does not identify which save should receive the Shards."
+        ]
+      ]
+    },
+    "ja": {
+      "title": "崩壊：スターレイルの課金｜往日の夢華と列車補給標章",
+      "description": "列車補給標章で受け取る往日の夢華と毎日の星玉を整理。跳躍に必要なチケットとパック購入時に残す残高の確認方法を案内します。",
+      "heading": "跳躍とパック購入で残高を使い分ける",
+      "intro": "欲しいパックの価格が往日の夢華で表示されていれば、その分を確保してから星玉に交換します。跳躍に使う場合は「星軌チケット」と「星軌専用チケット」のどちらが必要か確認しましょう。",
+      "questions": [
+        [
+          "列車補給標章の購入日に受け取れるものは？",
+          "日本のPlayStation版の案内では購入時に往日の夢華300個が付与されます。星玉は30日間、ログインした日に90個ずつ受け取る仕組みです。"
+        ],
+        [
+          "日本円の価格が同じなら同じ商品？",
+          "往日の夢華の数量だけが書かれた商品と、30日間の列車補給標章を区別します。商品名に加えて、受取期間と対象プラットフォームを照合してください。"
+        ]
+      ],
+      "sources": [
+        [
+          "HoYoverse · PlayStation",
+          "https://store.playstation.com/ja-jp/product/EP7476-PPSA08458_00-HSRPSMC000TIER05"
+        ]
+      ]
+    },
+    "pt-br": {
+      "title": "Recarga de Honkai Star Rail | Fragmentos Oníricos e Passe",
+      "description": "Entenda como o Passe de Suprimento do Expresso distribui Jade Estelar por login e quando vale conferir o saldo de Fragmentos Oníricos.",
+      "heading": "O que dá para gastar antes do próximo Salto?",
+      "intro": "Se a meta é um pacote, confira se a loja pede Fragmentos Oníricos. Reserve esse saldo antes de trocar por Jade Estelar. Para um Salto, veja se o banner exige o Passe Especial ou o Passe de Star Rail comum.",
+      "questions": [
+        [
+          "Quantos Fragmentos recebo com o Passe de Suprimento?",
+          "Na descrição brasileira da PlayStation, o Passe de Suprimento do Expresso concede 300 Fragmentos na compra. Durante 30 dias, cada login diário rende 90 unidades de Jade Estelar."
+        ],
+        [
+          "Dois pacotes com o mesmo preço em reais são equivalentes?",
+          "Compare a quantidade disponível no ato da compra e os dias de resgate. Se o Salto termina hoje, as parcelas futuras de Jade não entram na conta para esse banner."
+        ]
+      ],
+      "sources": [
+        [
+          "HoYoverse · PlayStation",
+          "https://store.playstation.com/pt-br/product/UP7478-PPSA08459_00-HSRPSMC000TIER05"
+        ]
+      ]
+    },
+    "ko": {
+      "title": "붕괴 스타레일 오래된 꿈 충전과 열차 보급 허가증",
+      "description": "오래된 꿈으로 패키지를 구매하거나 성옥으로 교환하기 전에 열차 보급 허가증 지급 시점과 워프에 필요한 티켓 종류를 확인하세요.",
+      "heading": "패키지와 워프에 쓸 재화 구분하기",
+      "intro": "패키지 가격이 오래된 꿈으로 표시된다면 해당 수량을 남겨 두고 나머지를 성옥으로 교환하세요. 워프 화면에서는 별의 궤도 티켓과 별의 궤도 전용티켓 중 무엇이 필요한지 확인하세요.",
+      "questions": [
+        [
+          "열차 보급 허가증을 구입하면 성옥을 한 번에 받나요?",
+          "한국 PlayStation 상품 설명에 따르면 구매 시 오래된 꿈 300개가 지급됩니다. 성옥은 30일 동안 매일 접속할 때 90개씩 받을 수 있습니다."
+        ],
+        [
+          "워프가 오늘 끝나면 어떤 수량을 비교해야 하나요?",
+          "현재 보유량과 오늘 받을 수 있는 재화만 계산하세요. 오래된 꿈 단품과 허가증의 가격이 비슷해도 내일 이후의 성옥을 오늘 워프에 쓸 수는 없습니다."
+        ]
+      ],
+      "sources": [
+        [
+          "HoYoverse · PlayStation",
+          "https://store.playstation.com/ko-kr/product/EP7476-PPSA08458_00-HSRPSMC000TIER05"
+        ]
+      ]
+    },
+    "es-419": {
+      "title": "Recarga de Honkai Star Rail | Esquirlas y Pase del Expreso",
+      "description": "Consulta cuándo llegan las Esquirlas oníricas y el Jade estelar del Pase de suministros del Expreso antes de usar un Salto.",
+      "heading": "¿Te alcanza para el Salto de hoy?",
+      "intro": "Si necesitas Jade estelar para un Salto que termina hoy, fíjate en lo que recibirás al comprar. Antes de cambiar Esquirlas oníricas, reserva las que necesites para los paquetes que llevan su ícono.",
+      "questions": [
+        [
+          "¿Qué incluye el Pase de suministros del Expreso?",
+          "En la ficha de PlayStation México figuran 300 Esquirlas oníricas al comprar. El Jade estelar se entrega al iniciar sesión, 90 unidades por día durante 30 días. El saldo de las próximas semanas no se adelanta."
+        ],
+        [
+          "¿Un precio en pesos confirma el destino de la recarga?",
+          "Verifica el UID de tu Trazacaminos. Un paquete con la etiqueta Global y un importe en pesos aún necesita una cuenta de destino que coincida con la partida que usas."
+        ]
+      ],
+      "sources": [
+        [
+          "HoYoverse · PlayStation",
+          "https://store.playstation.com/es-mx/product/UP7478-PPSA08459_00-HSRPSMC000TIER05"
+        ]
+      ]
+    },
+    "es-es": {
+      "title": "Honkai Star Rail | Comprar Esquirlas o el Pase del Expreso",
+      "description": "Revisa qué aporta el Pase de suministros del Expreso a tu saldo de Esquirlas oníricas y qué parte recibes como Jade estelar al entrar.",
+      "heading": "¿Necesitas un lote o un pase para el Salto?",
+      "intro": "Si el lote se paga con Esquirlas oníricas, comprueba tu saldo antes de cambiarlas por Jade estelar. Para un Salto, fíjate en el icono del pase que aparece en el banner.",
+      "questions": [
+        [
+          "¿Cuántas Esquirlas incluye el Pase de suministros?",
+          "La ficha española de PlayStation indica una entrega inicial de 300 Esquirlas. Al iniciar sesión cada día durante 30 días, se reciben 90 unidades de Jade estelar."
+        ],
+        [
+          "¿Por qué dos productos de precio parecido dan saldos distintos?",
+          "El pase reparte una parte de las recompensas a lo largo del mes. Cuando compares precios en euros, distingue los lotes de Esquirlas de la entrega diaria y comprueba en qué plataforma se activa cada producto."
+        ]
+      ],
+      "sources": [
+        [
+          "HoYoverse · PlayStation",
+          "https://store.playstation.com/es-es/product/EP7476-PPSA08458_00-HSRPSMC000TIER05"
+        ]
+      ]
+    },
+    "zh-tw": {
+      "title": "崩壞：星穹鐵道儲值｜古老夢華與列車補給憑證",
+      "description": "列車補給憑證購買時可領多少古老夢華？查看每日星瓊的領取條件、剩餘天數和續購前應核對的項目。",
+      "heading": "想續購列車補給憑證，先看剩餘天數",
+      "intro": "列車補給憑證購買時可領300古老夢華，有效期增加30天。期間每天登入可領90星瓊。若躍遷即將結束，之後的每日星瓊無法提前使用。",
+      "questions": [
+        [
+          "剩餘時間很長還能繼續買嗎？",
+          "Epic Games 商店的商品說明列出，剩餘時間需短於179天，購買後才能正常延長。若接近上限，先核對遊戲內天數與該平台規則。"
+        ],
+        [
+          "有一天忘記登入，能補領星瓊嗎？",
+          "該憑證未登入當天的星瓊不會補發。續購前請先確認接下來能登入的天數，再比較直接購買古老夢華的方案。"
+        ]
+      ],
+      "sources": [
+        [
+          "HoYoverse · Epic Games",
+          "https://store.epicgames.com/p/honkai-star-rail-express-supply-pass-b72410?lang=zh-Hant"
+        ]
+      ]
+    },
+    "ru": {
+      "title": "Honkai Star Rail | Пополнение и пропуск снабжения",
+      "description": "Что выдаётся при покупке пропуска снабжения экспресса, как получить звёздный нефрит и когда проверить остаток дней перед продлением.",
+      "heading": "Сколько дней осталось у пропуска?",
+      "intro": "При покупке пропуска снабжения экспресса вы сразу получаете 300 единиц сущности древних снов. К сроку действия добавляется 30 дней. Ежедневная награда за вход составляет 90 единиц звёздного нефрита.",
+      "questions": [
+        [
+          "Когда пропуск можно продлить?",
+          "В описании Epic Games указано, что до конца действия должно оставаться меньше 179 дней. Сверьте срок в игре и правила своей платформы до повторной покупки."
+        ],
+        [
+          "Можно ли забрать нефрит за пропущенный день?",
+          "Пропущенную награду не возвращают. Учтите ежедневный сброс по времени сервера, если рассчитываете на нефрит для Прыжка, который скоро завершится."
+        ]
+      ],
+      "sources": [
+        [
+          "HoYoverse · Epic Games",
+          "https://store.epicgames.com/p/honkai-star-rail-express-supply-pass-b72410?lang=ru"
+        ]
+      ]
+    }
+  },
+  "tiles-survive": {
+    "checked": "2026-12-26",
+    "sources": [
+      [
+        "FunPlus · Tiles Survive",
+        "https://tilessurvive.com/en/blog/1213"
+      ]
+    ],
+    "en": {
+      "title": "Tiles Survive Waypoints | Check your State and upgrade needs",
+      "description": "Check your State’s upgrade screen and see how to tell a Waypoints top-up from a pack containing Power Plant materials in Tiles Survive.",
+      "heading": "What is blocking the next Power Plant upgrade?",
+      "intro": "Open the Power Plant in the Settlement you play. Check whether the next step needs a resource, a building prerequisite or a feature that has yet to open in your State. A Waypoints balance alone does not resolve every requirement.",
+      "questions": [
+        [
+          "Is a level 30 Power Plant enough for Nuclear Age upgrades?",
+          "In its October 30 developer update, FunPlus described a rollout by State as well as the level requirement. Check the upgrade button in your own State before buying supplies based on a screenshot from another server."
+        ],
+        [
+          "Does a Waypoints listing include Nuclear Fuel?",
+          "Only count materials that appear in the item list. The developer also described a Nuclear Fuel Factory. If yours is available, check production there before deciding how much fuel you still need."
+        ]
+      ]
+    },
+    "ja": {
+      "title": "タイルズ・サバイブの課金｜Waypointsと発電所の強化素材",
+      "description": "発電所がレベル30になったら確認したい解放条件と必要素材。Waypointsの購入前に、自分の州で使えるパックの中身を見分けます。",
+      "heading": "発電所の強化画面で不足分を特定する",
+      "intro": "発電所の強化条件を開き、素材が足りないのか、次の段階が未開放なのかを確認します。他の州の攻略画像と同じ画面が出ない場合は、先に自分の州の進行状況を調べましょう。",
+      "questions": [
+        [
+          "レベル30ならすぐに次の段階に進める？",
+          "10月30日の開発者回答では、発電所レベル30に加えて州ごとに「Nuclear Age」を順次開放する計画が紹介されました。現在の対象かどうかはゲーム内で確認してください。"
+        ],
+        [
+          "Waypointsを買うと核燃料も届く？",
+          "Waypointsの数量だけでは素材の同梱を判断できません。核燃料が必要ならパックの内訳と、利用できる場合は核燃料工場の生産量も確認しましょう。"
+        ]
+      ]
+    },
+    "pt-br": {
+      "title": "Recarga de Tiles Survive | Waypoints e melhorias da usina",
+      "description": "Veja como identificar a etapa liberada no seu Estado e distinguir uma recarga de Waypoints de um pacote de materiais para a usina.",
+      "heading": "Qual requisito falta na sua usina?",
+      "intro": "Abra a próxima melhoria no assentamento que quer desenvolver. Se o bloqueio for uma etapa ainda indisponível no seu Estado, comprar materiais pode deixar o recurso parado no inventário.",
+      "questions": [
+        [
+          "Cheguei ao nível 30. Já posso avançar?",
+          "Na resposta de 30 de outubro, a FunPlus descreveu a liberação gradual da era nuclear por Estado. Consulte o painel da sua usina antes de usar um guia de outro servidor como lista de compras."
+        ],
+        [
+          "Como saber se o pacote contém combustível nuclear?",
+          "Procure o material na lista de itens. O número de Waypoints indica outra coisa. Se a fábrica de combustível já estiver disponível, confira quanto ela produz antes de completar o saldo com um pacote."
+        ]
+      ]
+    },
+    "ko": {
+      "title": "타일즈 서바이브 Waypoints 충전 전 발전소 조건 확인",
+      "description": "발전소 30레벨 이후 다음 단계가 열렸는지 살펴보고 Waypoints 상품과 핵연료가 포함된 패키지를 구분하세요.",
+      "heading": "발전소 업그레이드가 막힌 이유부터 확인하세요",
+      "intro": "발전소 화면에서 다음 단계의 조건을 펼쳐 보세요. 보유 재료가 부족한 경우와 현재 서버에서 콘텐츠가 아직 열리지 않은 경우는 준비할 항목이 다릅니다.",
+      "questions": [
+        [
+          "30레벨이 되면 바로 다음 시대에 들어갈 수 있나요?",
+          "FunPlus는 10월 30일 개발자 답변에서 발전소 30레벨과 서버별 순차 적용 계획을 함께 안내했습니다. 다른 서버 공략에서 본 패키지를 구매하기 전에 내 정착지 화면에서 이용 가능 여부를 확인하세요."
+        ],
+        [
+          "Waypoints 수량으로 핵연료 지급량을 알 수 있나요?",
+          "핵연료가 상품의 구성품에 따로 나오는지 확인하세요. 핵연료 공장이 개방됐다면 자체 생산으로 채울 수 있는 양을 먼저 파악한 뒤 부족분을 비교하세요."
+        ]
+      ]
+    },
+    "es-419": {
+      "title": "Recarga de Tiles Survive | Waypoints y planta de energía",
+      "description": "Comprueba qué nivel de la planta está disponible en tu Estado y cómo distinguir una recarga de Waypoints de un paquete de combustible.",
+      "heading": "¿Qué falta para mejorar tu planta de energía?",
+      "intro": "Abre la planta en tu asentamiento. Si ves una condición de avance del Estado, revisa cuándo se habilita esa etapa antes de comprar materiales que no podrás usar todavía.",
+      "questions": [
+        [
+          "¿Al llegar al nivel 30 ya puedo seguir mejorando?",
+          "En la respuesta del 30 de octubre, FunPlus describió un lanzamiento gradual de la era nuclear por Estado. Comprueba si en el tuyo aparece la mejora antes de comparar paquetes de otro servidor."
+        ],
+        [
+          "¿Los Waypoints traen combustible nuclear?",
+          "Busca el combustible como artículo en la lista del paquete. Si ya tienes la fábrica de combustible, consulta su producción para saber cuánto faltaría conseguir por otra vía."
+        ]
+      ]
+    },
+    "es-es": {
+      "title": "Tiles Survive | Recargar Waypoints y mejorar la central",
+      "description": "Identifica el material que te falta para mejorar la central y comprueba si tu Estado ya permite avanzar en Tiles Survive.",
+      "heading": "¿Compensa adquirir materiales ahora?",
+      "intro": "Mira el requisito de la siguiente mejora de la central. Si te falta un edificio o tu Estado aún no ha desbloqueado la fase, puede que las existencias de materiales no sean el problema.",
+      "questions": [
+        [
+          "¿Qué ocurre después del nivel 30?",
+          "FunPlus explicó el 30 de octubre que la era nuclear se incorporaría de forma gradual según el progreso de cada Estado. Comprueba tu propia central antes de seguir una guía de otro servidor."
+        ],
+        [
+          "¿Cómo comparo los Waypoints con un lote de combustible?",
+          "Examina el desglose del lote y busca el combustible nuclear por su nombre. Si puedes producirlo en la fábrica, descuenta esa cantidad de tus necesidades antes de elegir una oferta en euros."
+        ]
+      ]
+    },
+    "zh-tw": {
+      "title": "Tiles Survive 儲值｜Waypoints 與發電廠升級需求",
+      "description": "檢查發電廠達到30級後的開放條件、核燃料來源和禮包內容，區分 Waypoints 儲值與升級所需的物資。",
+      "heading": "升級卡關，缺的是資源還是開放條件？",
+      "intro": "先查看聚落中發電廠的下一階段需求。若目前所在的州尚未開放該階段，即使買齊物資也不一定能立即升級。",
+      "questions": [
+        [
+          "發電廠達到30級就能進入核能時代嗎？",
+          "FunPlus 在10月30日的開發者回覆中說明，這項內容預計依各州進度逐步開放。請先查看自己的升級介面，不要直接照著其他州的進度購買。"
+        ],
+        [
+          "Waypoints 禮包有附核燃料嗎？",
+          "要看商品明細是否列出核燃料和數量。若已能建造核燃料工廠，先查看自身產量，再決定還缺哪些資源。"
+        ]
+      ]
+    },
+    "ru": {
+      "title": "Tiles Survive | Пополнение Waypoints и электростанция",
+      "description": "Проверьте требования к улучшению электростанции в своём штате и состав набора, если для перехода нужно ядерное топливо.",
+      "heading": "Что мешает улучшить электростанцию?",
+      "intro": "Откройте требования следующего этапа в своём поселении. Прежде чем пополнять Waypoints, посмотрите, нужен ли конкретный ресурс, другое здание или доступ к новому этапу развития.",
+      "questions": [
+        [
+          "Достаточно ли электростанции 30-го уровня?",
+          "В ответах от 30 октября FunPlus сообщила о планах открывать ядерную эпоху постепенно, с учётом развития штатов. Проверьте доступность в своей игре до покупки по совету из другого штата."
+        ],
+        [
+          "Как определить количество топлива в наборе?",
+          "Найдите отдельную строку с ядерным топливом. По числу Waypoints его количество определить нельзя. Если завод уже открыт, сначала проверьте собственную выработку."
+        ]
+      ]
+    }
+  },
+  "last-war-survival": {
+    "checked": "2026-12-26",
+    "sources": [
+      [
+        "Last War · Gold Brick",
+        "https://store.lastwar.com/"
+      ]
+    ],
+    "en": {
+      "title": "Last War Survival top-up | Gold Bricks and event points",
+      "description": "Check which Last War packs accept Gold Bricks, when event points count and how to match the purchase to the correct Commander UID.",
+      "heading": "Will this purchase count toward a pack event?",
+      "intro": "Check whether the order delivers Gold Bricks or the pack itself. Last War’s Gold Brick rules tie eligible pack points to spending the Bricks in the game. Funding the balance alone will not earn those points.",
+      "questions": [
+        [
+          "Can I redeem them in the Gift Store?",
+          "The publisher excludes Gift Store packs from Gold Brick redemption. Open your target pack before ordering, look for the Brick payment option and check the full amount required."
+        ],
+        [
+          "What if I have two Commanders?",
+          "Match the UID with the Commander whose event you are playing. Gold Bricks cannot be moved to another character. If you are paying in USD, verify the currency on the final order as a separate step."
+        ]
+      ]
+    },
+    "ja": {
+      "title": "ラストウォーの課金｜金塊の使い方とイベントポイント",
+      "description": "ラストウォーで金塊を使えるパック、交換に必要な残高、VIPポイントが付くタイミングを購入前に確認できます。",
+      "heading": "金塊を買う日と使う日が違うとき",
+      "intro": "公式の金塊購入案内では、対象パックのポイントが付くのはゲーム内で金塊を使った時点です。イベント終了までに交換できるか、先に対象パックを開いて確認しましょう。",
+      "questions": [
+        [
+          "ギフトストアのパックにも使える？",
+          "ギフトストアのパックは金塊での交換対象外です。他のパックでも必要数に満たない場合は金塊で交換できません。残高と必要数を見比べてください。"
+        ],
+        [
+          "別のキャラクターに移すことはできる？",
+          "金塊は他のキャラクターに移せません。日本円での支払額を確認する前に、イベントに参加する指揮官のUIDと注文先のUIDを照合しましょう。"
+        ]
+      ],
+      "sources": [
+        [
+          "Last War · Gold Brick",
+          "https://store.lastwar.com/ja"
+        ]
+      ]
+    },
+    "pt-br": {
+      "title": "Recarga de Last War Survival | Gold Bricks e pontos de evento",
+      "description": "Confira quando o gasto de Gold Bricks rende pontos em Last War, quais pacotes ficam de fora e qual UID deve receber o saldo.",
+      "heading": "Quando os pontos da compra entram no evento?",
+      "intro": "Pelas regras de Gold Bricks de Last War, os pontos de pacotes elegíveis entram quando você gasta o saldo no jogo. Se pretende usar os itens durante um evento, confira também o prazo de troca do pacote.",
+      "questions": [
+        [
+          "Posso usar parte do saldo em qualquer pacote?",
+          "A loja de presentes, identificada como Gift Store, fica de fora. Nos pacotes elegíveis, é preciso ter Gold Bricks suficientes para cobrir a troca inteira."
+        ],
+        [
+          "Como evitar uma recarga no personagem errado?",
+          "Copie o UID do Comandante que vai usar o pacote. O saldo não pode ser transferido para outro personagem. Se você já pagou em outra moeda, confira se o novo pedido está em reais antes de aprovar."
+        ]
+      ]
+    },
+    "ko": {
+      "title": "라스트 워 골드블록 충전과 이벤트 포인트 적립 시점",
+      "description": "골드블록으로 교환할 수 있는 패키지와 선물 상점 예외, 이벤트 포인트가 지급되는 시점과 사령관 UID 확인 방법을 살펴보세요.",
+      "heading": "골드블록을 구매한 날과 사용한 날이 다르다면",
+      "intro": "라스트 워 공식 상점 안내에 따르면 대상 패키지의 이벤트 포인트는 게임 안에서 골드블록을 사용할 때 지급됩니다. 잔액만 충전해 두면 교환 전까지 해당 포인트가 쌓이지 않습니다.",
+      "questions": [
+        [
+          "선물 상점의 패키지에도 쓸 수 있나요?",
+          "선물 상점의 패키지는 골드블록 교환 대상에서 제외됩니다. 다른 패키지도 교환에 필요한 골드블록 전액이 있어야 하므로 보유량과 필요량을 비교하세요."
+        ],
+        [
+          "다른 사령관에게 잔액을 옮길 수 있나요?",
+          "다른 캐릭터로 골드블록을 이전할 수 없습니다. 참여하는 이벤트가 열린 사령관의 UID를 확인하고, 마지막 주문에 사용한 통화가 남아 있다면 이번 결제 통화도 다시 확인하세요."
+        ]
+      ],
+      "sources": [
+        [
+          "Last War · Gold Brick",
+          "https://store.lastwar.com/ko"
+        ]
+      ]
+    },
+    "es-419": {
+      "title": "Recarga de Last War | Ladrillos de Oro y puntos VIP",
+      "description": "Revisa cuándo se acreditan los puntos de un paquete en Last War y qué confirmar antes de recargar Ladrillos de Oro para un evento.",
+      "heading": "¿En qué momento cuenta la recarga para el evento?",
+      "intro": "La guía de Last War indica que los puntos de paquetes elegibles se asignan cuando gastas los Ladrillos de Oro en el juego. Si solo recargas el saldo, la compra del paquete sigue pendiente.",
+      "questions": [
+        [
+          "¿Puedo usar los Ladrillos en la Tienda de Regalo?",
+          "Los paquetes de esa tienda quedan fuera del canje. En los demás, confirma que aparezca la opción de pagar con Ladrillos y revisa si tienes saldo para el total."
+        ],
+        [
+          "¿Qué verifico si pago desde México?",
+          "Copia el UID del Comandante inscrito en el evento. No puedes transferir los Ladrillos a otro personaje. Si la tienda muestra un símbolo de pesos, verifica también el código de la moneda antes de pagar."
+        ]
+      ],
+      "sources": [
+        [
+          "Last War · Ladrillos de Oro",
+          "https://store.lastwar.com/es/order"
+        ]
+      ]
+    },
+    "es-es": {
+      "title": "Last War Survival | Comprar Ladrillos de Oro para eventos",
+      "description": "Comprueba la diferencia entre recargar Ladrillos de Oro y canjearlos por un lote de Last War. Revisa los puntos del evento y los packs excluidos.",
+      "heading": "Qué mirar si compras para un evento de Last War",
+      "intro": "Abre el pack que puntúa y comprueba si acepta Ladrillos de Oro. Según la política de Last War, los puntos asociados al pack se otorgan al gastar los Ladrillos en el juego.",
+      "questions": [
+        [
+          "¿Puedo completar el canje con parte del saldo?",
+          "Necesitas el importe íntegro en Ladrillos. Los packs de la tienda de regalos están excluidos incluso si dispones del saldo suficiente."
+        ],
+        [
+          "¿Qué pasa si tengo varios personajes?",
+          "Comprueba el UID del personaje antes de elegir el importe en euros. Una vez ingresados, los Ladrillos no se pueden trasladar al personaje de otro servidor."
+        ]
+      ],
+      "sources": [
+        [
+          "Last War · Ladrillos de Oro",
+          "https://store.lastwar.com/es/order"
+        ]
+      ]
+    },
+    "zh-tw": {
+      "title": "Last War 儲值｜金磚兌換與活動積分入帳時間",
+      "description": "確認 Last War 金磚可以兌換哪些禮包、活動積分何時入帳，以及儲值前如何核對收取金磚的指揮官 UID。",
+      "heading": "購買金磚時就有活動積分嗎？",
+      "intro": "依 Last War 官方商店的金磚規則，符合資格的禮包積分會在遊戲內使用金磚時發放。若只完成金磚儲值，尚未兌換禮包，該筆積分就還沒入帳。",
+      "questions": [
+        [
+          "禮物商店的禮包也能換嗎？",
+          "禮物商店的禮包不適用金磚兌換。其他禮包也要先查看可用的支付方式，並確認餘額足以支付整筆兌換。"
+        ],
+        [
+          "不同伺服器的角色可以共用嗎？",
+          "金磚無法轉移給其他角色。請從參加活動的指揮官資料複製 UID，再核對訂單。若曾用外幣付款，請一併確認當次結帳幣別。"
+        ]
+      ]
+    },
+    "ru": {
+      "title": "Пополнение Last War | Gold Bricks и очки события",
+      "description": "Какие наборы в Last War можно получить за Gold Bricks, когда начислят очки и зачем сверять UID Командира перед оплатой.",
+      "heading": "Когда покупка принесёт очки события?",
+      "intro": "По правилам Last War очки за подходящий набор начисляют в момент обмена Gold Bricks на этот набор в игре. Если вы только пополнили баланс, проверьте, успеете ли вы провести обмен до конца события.",
+      "questions": [
+        [
+          "Подойдут ли Gold Bricks для магазина подарков?",
+          "На наборы из Gift Store обмен не распространяется. Для остальных найдите этот способ оплаты в карточке товара. На балансе должна быть вся сумма для обмена."
+        ],
+        [
+          "Можно ли перенести баланс на другой сервер?",
+          "Gold Bricks нельзя передать другому персонажу. Сначала скопируйте UID Командира, который участвует в событии, затем сверьте его с получателем в заказе."
+        ]
+      ]
+    }
+  },
+  "zenless-zone-zero": {
+    "checked": "2026-12-26",
+    "sources": [
+      [
+        "HoYoverse · 3.1",
+        "https://zenless.hoyoverse.com/en-us/news/165365?id=124310"
+      ]
+    ],
+    "en": {
+      "title": "Zenless Zone Zero top-up | Monochrome bonus by pack",
+      "description": "Check the Monochrome tier you plan to buy in Zenless Zone Zero and see why an old first-purchase reset cannot confirm your bonus today.",
+      "heading": "Read the exact tier in the Monochrome Market",
+      "intro": "If you want an outfit, open its price panel before selecting a top-up. Compare the Monochrome required with your existing balance. Check whether the seller’s total already includes any extra Monochrome.",
+      "questions": [
+        [
+          "Does a past bonus reset mean my next pack is doubled?",
+          "HoYoverse’s version 3.1 notice described a separate first-purchase reset for each tier. Your current in-game shop is the place to check the tier you want today. A past announcement cannot confirm a live offer."
+        ],
+        [
+          "Can I add an unused bonus from the previous period?",
+          "The announced reset did not carry unused bonuses over. If the game and the seller show different totals, compare the base quantities first and clarify the remaining difference before checkout."
+        ]
+      ]
+    },
+    "ja": {
+      "title": "ゼンレスゾーンゼロの課金｜モノクロームの初回特典",
+      "description": "ゼンゼロのモノクロストアで価格ごとの初回特典を確認。衣装の購入に必要なモノクロームとボーナス込みの表示を見分けます。",
+      "heading": "衣装の購入に足りないモノクロームを確認",
+      "intro": "まず購入したい衣装の画面で、必要なモノクロームと所持数を見比べます。日本円での価格を比較するときは、購入先の表示が基本個数かボーナス込みかをそろえましょう。",
+      "questions": [
+        [
+          "別の価格で購入済みなら初回特典は使えない？",
+          "Ver.2.0の公式案内では価格ごとに初回特典がリセットされました。過去の告知だけでは今の対象は分かりません。モノクロストアで欲しい個数の枠を開いてください。"
+        ],
+        [
+          "初回分を残しておくと次のリセット時に増える？",
+          "この告知では未使用分の持ち越しはできませんでした。販売先の合計欄に追加分が含まれている場合は、そこに同じ特典を再度足さないようにしましょう。"
+        ]
+      ],
+      "sources": [
+        [
+          "HoYoverse · 2.0",
+          "https://zenless.hoyoverse.com/ja-jp/news/156694"
+        ]
+      ]
+    },
+    "pt-br": {
+      "title": "Recarga de Zenless Zone Zero | Bônus de Monocromos",
+      "description": "Confira o bônus por quantidade de Monocromos em ZZZ e compare o total do pacote com o custo de um traje sem somar o mesmo extra duas vezes.",
+      "heading": "De quantos Monocromos você precisa para o traje?",
+      "intro": "Abra o traje na loja e desconte o saldo que já tem. Ao comparar preços em reais, confira se o vendedor exibe a quantidade básica ou o total com bônus incluído.",
+      "questions": [
+        [
+          "Uma compra anterior elimina todos os bônus?",
+          "O anúncio da versão 3.1 tratou cada faixa de Monocromos separadamente. Verifique a faixa desejada na loja do jogo. O histórico de outra quantidade não confirma o benefício disponível hoje."
+        ],
+        [
+          "Posso acumular um bônus antigo com o novo?",
+          "Naquela atualização, o bônus não utilizado não passou para o período seguinte. Se o anúncio do pacote incluir um extra, confira como ele aparece no total antes de somar qualquer outra quantidade."
+        ]
+      ]
+    },
+    "ko": {
+      "title": "젠레스 존 제로 모노크롬 충전과 첫 구매 보너스",
+      "description": "젠존제 의상 구매에 필요한 모노크롬을 확인하고 충전 수량별 보너스와 과거 초기화 공지의 적용 범위를 구분하세요.",
+      "heading": "의상 구매에 부족한 모노크롬 확인하기",
+      "intro": "의상 화면에서 필요한 모노크롬과 현재 보유량을 먼저 비교하세요. 원화 가격을 비교할 때는 판매처에 표시된 수량이 기본 지급량인지 보너스가 포함된 합계인지 확인하세요.",
+      "questions": [
+        [
+          "다른 수량을 충전했다면 첫 구매 혜택이 끝난 건가요?",
+          "3.1 버전 공지는 모노크롬 상품별로 첫 충전 보너스가 초기화된다고 안내했습니다. 현재 적용 여부는 상점의 모노크롬 구매 화면에서 구입할 수량을 직접 확인하세요."
+        ],
+        [
+          "이전에 남긴 보너스도 함께 받을 수 있나요?",
+          "해당 업데이트에서는 쓰지 않은 보너스가 다음 회차로 누적되지 않았습니다. 판매처에 추가 수량이 이미 포함됐다면 같은 보너스를 또 더하지 않도록 주의하세요."
+        ]
+      ],
+      "sources": [
+        [
+          "HoYoverse · 3.1",
+          "https://zenless.hoyoverse.com/m/ko-kr/news/165365"
+        ]
+      ]
+    },
+    "es-419": {
+      "title": "Recarga de Zenless Zone Zero | Bonos de Fotogramas",
+      "description": "Consulta el extra de tu recarga de Fotogramas en ZZZ y comprueba cuánto te falta para un atuendo sin duplicar la bonificación.",
+      "heading": "¿Cuántos Fotogramas faltan para el atuendo?",
+      "intro": "Abre el atuendo en la tienda y resta los Fotogramas que ya tienes. Si vas a comparar un paquete en MXN con otro en USD, verifica qué cantidad incluye cada uno antes de convertir los precios.",
+      "questions": [
+        [
+          "¿Qué pasa si ya hice otra recarga?",
+          "El aviso de la versión 3.1 explicó que el bono se reiniciaba por cada cantidad de Fotogramas. Abre la opción que necesitas hoy y mira si aparece un extra en esa cantidad en particular."
+        ],
+        [
+          "¿Se guardó el bono que no usé?",
+          "En ese reinicio los extras pendientes no se acumulaban. Si el vendedor ya muestra el total con bono, no vuelvas a agregarlo al calcular si te alcanza."
+        ]
+      ]
+    },
+    "es-es": {
+      "title": "Zenless Zone Zero | Recargar Fotogramas y revisar el bono",
+      "description": "Localiza el extra de la primera recarga en ZZZ y comprueba si el lote de Fotogramas cubre el precio del atuendo que buscas.",
+      "heading": "Cómo leer la cantidad de Fotogramas de un lote",
+      "intro": "En la tienda de revelado, busca el lote que quieres comprar. Anota la cantidad básica y el extra por separado. Al comparar dos precios en euros, comprueba si las tiendas ya han sumado el extra.",
+      "questions": [
+        [
+          "¿Un anuncio de reinicio garantiza el bono de hoy?",
+          "La actualización 3.1 contempló un reinicio por tramo de recarga. Para saber qué tienes disponible, revisa el tramo concreto en tu cuenta en lugar de basarte en un anuncio anterior."
+        ],
+        [
+          "¿Se conserva una bonificación pendiente?",
+          "En aquel reinicio el extra sin utilizar no se acumuló. Si quieres un atuendo concreto, compara su precio con tu saldo y con la cantidad que el vendedor te permite confirmar."
+        ]
+      ]
+    },
+    "zh-tw": {
+      "title": "絕區零儲值｜菲林底片首儲獎勵與商品數量",
+      "description": "購買造型前查看菲林底片餘額、各面額的首儲狀態，以及商品標示是否已經把額外贈送的底片算入。",
+      "heading": "購買造型還差幾張菲林底片？",
+      "intro": "先打開目標造型，確認標價與現有底片。比較新臺幣價格時，請分清基本張數與加贈後的總數，避免多算一次獎勵。",
+      "questions": [
+        [
+          "其他面額買過，這個面額還有首儲嗎？",
+          "3.1 版本的商店公告曾按面額重設首次儲值獎勵。要知道今天是否適用，請進入自己的商店查看該面額，其他面額的購買紀錄不足以判斷。"
+        ],
+        [
+          "上次沒用到的首儲可以保留嗎？",
+          "當次公告說明未使用的次數不會累積。若販售頁面與遊戲中的總張數不同，請先核對兩邊的基本張數與贈送條件。"
+        ]
+      ]
+    },
+    "ru": {
+      "title": "Zenless Zone Zero | Монохромы и бонус пополнения",
+      "description": "Как проверить бонус для нужного набора монохромов в ZZZ и сопоставить итоговое количество с ценой костюма.",
+      "heading": "Сколько монохромов не хватает на костюм?",
+      "intro": "Откройте карточку костюма и вычтите из цены текущий баланс. Сравните базовое количество монохромов в игре и на сайте продавца. Проверьте, входит ли бонус в итоговую цифру.",
+      "questions": [
+        [
+          "Что означает перезапуск бонуса?",
+          "В объявлении версии 3.1 HoYoverse описала перезапуск для каждого варианта пополнения. Возможность получить бонус сегодня проверяйте в своём магазине на карточке нужного номинала."
+        ],
+        [
+          "Сохранилась ли неиспользованная награда?",
+          "При том обновлении бонусы за один и тот же номинал не накапливались. Если продавец указывает сумму с учётом награды, не прибавляйте её повторно."
+        ]
+      ],
+      "sources": [
+        [
+          "HoYoverse · 3.1",
+          "https://zenless.hoyoverse.com/ru-ru/news/165365"
+        ]
+      ]
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import {shareBar,buyerIndex} from './share.mjs';
+import {buyerNotes,buyerTitle,buyerDescription} from './buyer-notes.mjs';
 import ui from '../data/home-ux.json' with {type:'json'};
 import {catalogTemplate,holdFor,browseUrl,discovery,icon,storefrontCard,storefrontOrder} from './storefront.mjs';
 import {partnerFor,partnerPanel,partnerJump} from './partners.mjs';
@@ -16,7 +18,7 @@ import guideSources from '../data/guide-sources.json' with {type:'json'};
 const eligible=(g)=>offerFor(g).enabled;
 const status=(g,l)=>availability(offerFor(g).state==='review'?'octopath-traveler':g,l);
 import {viewCounter} from './page-views.mjs';
-export function iconHead(origin){return `<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml"><link rel="icon" href="/icons/favicon-32x32.png?v=4" sizes="32x32" type="image/png"><link rel="icon" href="/icons/favicon-16x16.png?v=4" sizes="16x16" type="image/png"><link rel="shortcut icon" href="/favicon.ico?v=4"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=4"><meta name="theme-color" content="#3449e6"><meta property="og:image" content="${origin}/icons/topup-4.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Coupon Countdown · Game top-ups and codes">`;}
+export function iconHead(origin,custom=false){return `<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml"><link rel="icon" href="/icons/favicon-32x32.png?v=4" sizes="32x32" type="image/png"><link rel="icon" href="/icons/favicon-16x16.png?v=4" sizes="16x16" type="image/png"><link rel="shortcut icon" href="/favicon.ico?v=4"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=4" sizes="180x180"><link rel="manifest" href="/site.webmanifest?v=4"><meta name="theme-color" content="#3449e6">${custom?'':`<meta property="og:image" content="${origin}/icons/topup-4.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Coupon Countdown · Game top-ups and codes">`}`;}
 import {copy} from './guide-copy.mjs';
 import {guide,guideSlugs,helpLink,helpSection,interactionLabels,schedule} from './guides.mjs';
 
@@ -37,7 +39,7 @@ function productCTA(g,l,label,pos){
   const state=status(g,l),offer=offerFor(g);
   const attrs=`data-game="${g.slug}" data-name="${escape(gameName(g,l))}"`;
   if(!eligible(g))return `<button class="button maintenance" disabled data-maintenance="true" ${attrs}>${state.label}</button>`;
-  const link=outbound(offer.url,escape(label),'lootbar',pos,g.slug,gameName(g,l)).replace('data-outbound=',`data-alternative="${escape(wording(l))}" data-review-until="${offer.expiresAt}" data-excluded="${offer.excluded.join(',')}" data-outbound=`);
+  const link=outbound(offer.url,escape(label),'lootbar',pos,g.slug,gameName(g,l)).replace('data-outbound=',`data-alternative="${escape(wording(l))}" inert data-review-until="${offer.expiresAt}" data-excluded="${offer.excluded.join(',')}" data-outbound=`);
   return state.state==='restricted'?link.replace(' href=', ' role="button" aria-disabled="true" data-market-url='):link;
 }
 function adLabel(l){return `<span class="ad-label">${locales[l].adLabel}</span>`;}
@@ -70,7 +72,11 @@ else if(l==='es-419'&&path){
   if(path==='privacy/')description='Revisa qué se guarda en tu navegador, cómo desactivar las estadísticas y qué datos evitar al pedir ayuda por Discord.';
   if(path==='terms/')description='Condiciones de uso de las guías para Latinoamérica. Consulta los límites de las promociones, los reclamos al vendedor y el canal de correcciones.';
 }
-return `<!doctype html><html lang="${t.tag}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)} | Coupon Countdown</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${origin}/${l}/${path}">${alternates(origin,path)}${extra.noindex?'<meta name="robots" content="noindex,follow">':''}<meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${origin}/${l}/${path}">${iconHead(origin)}<link rel="stylesheet" href="${assets.css}"><script type="module" src="${assets.js}"></script>${assets.stats?`<script type="module" src="${assets.stats}"></script>`:''}</head><body data-locale="${l}" data-game-slugs="${path==='community/'?articles.join(' '):''}" ${campaign(l,path)} data-local-label="${deviceTime(l)}" data-expired-label="${network[l].offerEnd}" data-excluded-label="${network[l].excluded}" ${interactionLabels(l)} data-results="${escape(t.searchCount)}" data-filtered-title="${escape(t.filteredTitle)}" data-all-title="${escape(t.all)}" data-ga="${escape(extra.ga||'')}">${['privacy/','community/','about/','terms/','events/','guides/','top-up/'].includes(path)?ld({'@context':'https://schema.org','@type':path==='about/'?'AboutPage':path==='community/'?'ContactPage':path==='guides/'?'CollectionPage':'WebPage',name:title,inLanguage:t.tag,url:origin+'/'+l+'/'+path,description}):''}`;}
+const game=extra.game;
+if(game&&buyerTitle(l,game)){title=game.content?.[l]?.title||buyerTitle(l,game);description=game.content?.[l]?.description||buyerDescription(l,game);}
+const card=game?origin+'/icons/share/'+game.slug+'.jpg':'';
+const social=card?`<meta property="og:image" content="${card}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(gameName(game,l))}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${card}"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}">`:'';
+return `<!doctype html><html lang="${t.tag}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)} | Coupon Countdown</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${origin}/${l}/${path}">${alternates(origin,path)}${extra.noindex?'<meta name="robots" content="noindex,follow">':''}<meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${origin}/${l}/${path}">${social}${iconHead(origin,!!card)}<link rel="stylesheet" href="${assets.css}"><script type="module" src="${assets.js}"></script>${assets.stats?`<script type="module" src="${assets.stats}"></script>`:''}</head><body data-locale="${l}" data-game-slugs="${path==='community/'?articles.join(' '):''}" ${campaign(l,path)} data-local-label="${deviceTime(l)}" data-expired-label="${network[l].offerEnd}" data-excluded-label="${network[l].excluded}" ${interactionLabels(l)} data-results="${escape(t.searchCount)}" data-filtered-title="${escape(t.filteredTitle)}" data-all-title="${escape(t.all)}" data-ga="${escape(extra.ga||'')}">${['privacy/','community/','about/','terms/','events/','guides/','top-up/'].includes(path)?ld({'@context':'https://schema.org','@type':path==='about/'?'AboutPage':path==='community/'?'ContactPage':path==='guides/'?'CollectionPage':'WebPage',name:title,inLanguage:t.tag,url:origin+'/'+l+'/'+path,description}):''}`;}
 function ld(data){return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>`;}
 export function home(l,games,origin,assets,ga,root=false){
  const t=locales[l],c=ui[l],ks=games.find(g=>g.slug==='kingshot'),events=schedule(l,'kingshot',Date.now(),true);
@@ -108,6 +114,7 @@ export function home(l,games,origin,assets,ga,root=false){
   ${root?'<p class="purchase-note"><strong>Buying from another country?</strong> Choose the region of your game account, even when travelling. The currency shown at checkout can differ from the one you use at home. Compare the final price with your in-game store, including exchange fees. <a href="/en/top-up/">Top-up guide →</a></p>':''}
   <section class="recent-section" hidden><h2>${t.recent}</h2><div class="recent-list"></div></section>
  </section>
+ ${buyerIndex(l,games,escape)}
  <div class="shell home-news">
   <div class="spotlight" ${events?'':'hidden'}><a href="/${l}/games/kingshot/"><img src="${ks?.smallImage||'/icons/icon-192.png'}" width="52" height="52" loading="lazy" alt="">${escape(gameName(ks||{name:'Kingshot'},l))} →</a>${events}</div>
   <div class="home-more">${latest(l,games,(g,x)=>escape(gameName(g,x)))}
@@ -124,19 +131,19 @@ export function detail(l,g,games,origin,assets,ga){
   const top=g.category==='top-up', key=g.category==='game-key';
   const offerTitle=fill(top?t.gameTitle:key?t.keyTitle:t.giftTitle,name);
   const subject=offer.state==='review'?name+' · '+t[top?'topups':key?'keys':'gifts']:name;
-  const heading=hold?name+' · '+ui[l][hold.reason]:browse&&!hasGuide?subject:(!blocked&&over.h1)|| (hasGuide?name+' · '+(partner||!blocked?ui[l].topup+' · ':'')+c.codes:blocked?subject+' · '+offer.label:fill(top?t.gameH1:key?t.keyTitle:t.giftTitle,name));
+  const heading=buyerTitle(l,g)&&(partner||!blocked)&&!over.cta?name+' · '+ui[l].topup:hold?name+' · '+ui[l][hold.reason]:browse&&!hasGuide?subject:(!blocked&&over.h1)|| (hasGuide?name+' · '+(partner||!blocked?ui[l].topup+' · ':'')+c.codes:blocked?subject+' · '+offer.label:fill(top?t.gameH1:key?t.keyTitle:t.giftTitle,name));
   const sku=ui[l].items[g.slug]||'';
   const productName=[name,sku].filter(Boolean).join(' ');
-  const title=(!blocked&&over.title)||(partner||!blocked?productName+' · '+ui[l].intent+(hasGuide?' · '+c.codes:'') :heading);
-  const description=hold?heading+' · '+ui[l].conditions:(partner||!blocked)&&!over.description?[productName,partner?.name||"LootBar",ui[l].savings,ui[l].risks[g.slug]].join(" · "):browse&&!hasGuide?subject+' · '+ui[l].browseNote:(!blocked&&!restricted&&over.description)||(hasGuide?name+' · '+reviewText(l,g.slug).about:blocked||restricted?subject+' · '+offer.note:
-    (top?fill(t.gameDescription,name):title+'. '+t.keyIntro));
+  const title=(!blocked&&over.title)||buyerTitle(l,g)||(partner||!blocked?productName+' · '+ui[l].intent+(hasGuide?' · '+c.codes:'') :heading);
+  const description=(!blocked&&over.description)||buyerDescription(l,g)||(hold?heading+' · '+ui[l].conditions:(partner||!blocked)&&!over.description?[productName,partner?.name||"LootBar",ui[l].savings,ui[l].risks[g.slug]].join(" · "):browse&&!hasGuide?subject+' · '+ui[l].browseNote:(!blocked&&!restricted&&over.description)||(hasGuide?name+' · '+reviewText(l,g.slug).about:blocked||restricted?subject+' · '+offer.note:
+    (top?fill(t.gameDescription,name):title+'. '+t.keyIntro)));
   const faqs=blocked||restricted?[]:over.faq||(top?t.gameFaq.map(x=>x.map(y=>fill(y,name))):t.faqItems);
   const intro=hold?ui[l][hold.reason]:browse?ui[l].browseNote:offer.note||(top?t.gameIntro:t.keyIntro);
   const recommended=games.filter(x=>x.category===g.category&&x.slug!==g.slug&&eligible(x));
   // Rotate through the category instead of always recommending the first five listings.
   const offset=games.findIndex(x=>x.slug===g.slug)%Math.max(1,recommended.length);
   const related=[...recommended.slice(offset),...recommended.slice(0,offset)].slice(0,6);
-  const html=head(l,title,description,`games/${g.slug}/`,origin,assets,{ga})+header(l,g)+
+  const html=head(l,title,description,`games/${g.slug}/`,origin,assets,{ga,game:g})+header(l,g)+
     `<main id="main" class="detail-main" data-game-page="${g.slug}"><div class="shell">
       <a class="breadcrumb" href="/${l}/#games">← ${t.back}</a>
       <section class="detail-heading"><img class="product-art" src="${g.localImage}" srcset="${g.smallImage} 160w${g.artWidth>160?`, ${g.localImage} ${g.artWidth}w`:''}" sizes="158px" alt="${escape(name)}" width="158" height="158" fetchpriority="high">
@@ -145,6 +152,8 @@ export function detail(l,g,games,origin,assets,ga){
       </section>
       ${purchaseBar(l,g,'detail_top')}
       ${(!blocked||hasGuide)?`<div class="fast-path">${hasGuide?`<a href="#codes">${c.codes}</a>`:''}${partner?partnerJump(l,g.slug,'detail_nav'):!blocked?`<a href="#offers">${ui[l].conditions} ↓</a>`:''}${hold?'':`<a href="#compare">${network[l].compare} ↓</a>`}</div>`:''}
+      ${shareBar(l)}
+      ${buyerNotes(l,g)}
       ${hasGuide?reviewGame(l,g.slug):''}
       ${guide(l,g.slug)}
       ${hasGuide?sourcesPanel(l,g.slug):''}
@@ -197,7 +206,7 @@ export function extraPage(l,key,games,origin,assets,ga) {
    <section id="choose-game"><h2>${ui[l].topup}</h2>
    <label class="offer-filter">${locales[l].search}<input type="search" data-offer-search autocomplete="off"></label>
    <p data-offer-empty role="status" hidden>${locales[l].noResults}</p>
-   <p class="collection-fee">${ui[l].fee}</p><div class="store-grid offer-list">${available.map((g,i)=>storefrontCard(l,g,'topup',i)).join('')}</div></section>${compare(l)}`;
+   <p class="collection-fee">${ui[l].fee}</p><div class="store-grid offer-list">${available.map((g,i)=>storefrontCard(l,g,'topup',i)).join('')}</div></section>${buyerIndex(l,games,escape)}${compare(l)}`;
  }
  if(key==='terms'||key==='about')html=`<p>${key==='about'?t.editorial:t.termsBody}</p><h2>${c.help}</h2><p>${c.request}</p>
   <p>${locales[l].affiliate}</p>${helpLink(l,key,'',c.help+' →')}${links(l,['guides','events'])}`;
@@ -207,11 +216,11 @@ export function extraPage(l,key,games,origin,assets,ga) {
 export function standalone(l,slug,origin,assets,ga){
  const name=gameName(editorial[slug],l),title=name+' · '+(['arc-raiders','crimson-desert'].includes(slug)?network[l].guides:copy[l].codes);
  const path='games/'+slug+'/';
- return head(l,title,reviewText(l,slug).about,path,origin,assets,{ga})+header(l,{slug})+
+ return head(l,title,reviewText(l,slug).about,path,origin,assets,{ga,game:{...editorial[slug],slug}})+header(l,{slug})+
  `<main id="main" class="shell hub-section" data-game-page="${slug}"><a class="breadcrumb" href="/${l}/guides/">← ${network[l].guides}</a>
  <h1>${escape(title)}</h1>${saveButton(slug,l)}${reviewGame(l,slug)}${guide(l,slug)}${sourcesPanel(l,slug)}
  <details class="cost-tools"><summary>${network[l].compare} · ${escape(name)}</summary>${desk(l,slug)}</details>
- ${links(l,['guides','events'])}</main>`+footer(l)+ld({'@context':'https://schema.org','@type':'Article',headline:title,url:origin+'/'+l+'/'+path,inLanguage:locales[l].tag,author:{'@type':'Organization',name:'Coupon Countdown'}})+'</body></html>';
+ ${shareBar(l)}${links(l,['guides','events'])}</main>`+footer(l)+ld({'@context':'https://schema.org','@type':'Article',headline:title,...(editorial[slug].published?{datePublished:editorial[slug].published,dateModified:editorial[slug].published}:{}),url:origin+'/'+l+'/'+path,inLanguage:locales[l].tag,author:{'@type':'Organization',name:'Coupon Countdown'}})+'</body></html>';
 }
 
 function issuerTip(l,slug){

@@ -1,3 +1,7 @@
+import editorial from '../data/editorial.json' with {type:'json'};
+import {shareArt} from './share-art.mjs';
+import {buyerTitle} from '../src/buyer-notes.mjs';
+import notes from '../data/buyer-notes.json' with {type:'json'};
 import {sections,validateEditorial} from '../src/network.mjs';
 import sources from '../data/guide-sources.json' with {type:'json'};
 import {guideSlugs} from '../src/guides.mjs';
@@ -53,6 +57,7 @@ const marketCSS=await fs.readFile('public/markets.css');
 assets.marketsCss=`/assets/markets.${createHash('sha256').update(marketCSS).digest('hex').slice(0,10)}.css`;
 await write(assets.marketsCss.slice(1),marketCSS);
 await fs.cp('public/icons','dist/icons',{recursive:true});
+await shareArt([...games,...guideSlugs.filter(s=>!games.some(g=>g.slug===s)).map(slug=>({...editorial[slug],slug}))]);
 for(const name of ['favicon.ico','favicon-16x16.png','favicon-32x32.png','apple-touch-icon.png'])await fs.copyFile('public/icons/'+name,'dist/'+name);
 await fs.copyFile('public/reminders.js','dist/reminders.js');
 await fs.copyFile('public/site.webmanifest','dist/site.webmanifest');
@@ -90,7 +95,15 @@ for(const l of localeOrder.filter(x=>locales[x])){
 await write('index.html',home('en',games,origin,assets,ga,true));
 await write('404.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Coupon Countdown</title>${iconHead(origin)}<link rel="stylesheet" href="${assets.css}"></head><body><main class="language-landing"><p>404</p><h1>Let's find your game.</h1><p>This page is no longer available.</p><a class="button" href="/">Find your game →</a></main></body></html>`);
 await write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>${origin}/</loc>${alternates(origin,'',true)}</url>${urls.map(({l,path})=>`<url><loc>${origin}/${l}/${path}</loc>${alternates(origin,path,true)}</url>`).join('')}</urlset>`);
-await write('robots.txt',`User-agent: *\nAllow: /\nDisallow: /dist/\nDisallow: /src/\nDisallow: /public/\nDisallow: /data/\nDisallow: /docs/\nDisallow: /tests/\nDisallow: /scripts/\nSitemap: ${origin}/sitemap.xml\n`);
+// Subset for tracking substantive buyer articles in Search Console, independent of the full inventory.
+const highlights=urls.filter(({l,path})=>path.startsWith('games/')&&buyerTitle(l,path.split('/')[1]));
+const entries=highlights.map(({l,path})=>{
+ const modified=notes[path.split('/')[1]].checked;
+ if(!/^20\d\d-\d\d-\d\d$/.test(modified))throw Error('Missing buyer article date');
+ return `<url><loc>${origin}/${l}/${path}</loc><lastmod>${modified}</lastmod>${alternates(origin,path,true)}</url>`;
+});
+await write('sitemap-topups.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${entries.join('')}</urlset>`);
+await write('robots.txt',`User-agent: *\nAllow: /\nDisallow: /dist/\nDisallow: /src/\nDisallow: /public/\nDisallow: /data/\nDisallow: /docs/\nDisallow: /tests/\nDisallow: /scripts/\nSitemap: ${origin}/sitemap.xml\nSitemap: ${origin}/sitemap-topups.xml\n`);
 const redirects=JSON.parse(await fs.readFile('data/redirects.json','utf8'));
 await write('_redirects',Object.entries(redirects).map(([from,to])=>`${from} ${to} 301`).join('\n')+'\n');
 await write('_headers','/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/games/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n');

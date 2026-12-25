@@ -37,7 +37,7 @@ export function referralStatus(g) {
   if(!/^[a-z0-9-]+$/.test(g.slug)||g.url!=='https://www.lootbar.com/ko/shop/ten/'+g.category+'/'+g.slug||g.url!==original.url)
     return 'url-mismatch';
   if(!proof||proof.sourceUrl!==g.url||proof.httpStatus!==200||proof.httpFinalUrl!==g.url||
-    proof.renderedFinalUrl!==g.url||proof.referralRetained!==true||!proof.renderedTitle||
+    !matchesReferral(g,proof.renderedFinalUrl)||proof.referralRetained!==true||!proof.renderedTitle||
     !matchesReferral(g,original.renderedVerification?.finalUrl)||!original.renderedVerification?.referralRetained)
     return 'unverified-referral';
   return 'archived-match';
@@ -57,7 +57,7 @@ export function createOfferAdapter({provider,products,lookup,verify,publicSource
     const excludedRegion=excluded.includes(region);
     const base={provider,source,excluded,servers,checkedAt:p?.checkedAt??null,expiresAt:p?.expiresAt??null,
       regionStatus:excludedRegion?'excluded':'unknown',regionSource:excluded.length||servers.length?'server':'none'};
-    const reject=(reason,state='review')=>({...base,state,reason,enabled:false,url:null});
+    const reject=(reason,state='review')=>({...base,state,reason,enabled:false,actionable:false,url:null});
     if(!g||!p)return reject('missing-review');
     if(blocked(g)==='unsupported'||p.state==='unsupported')return reject('unsupported','unsupported');
     const status=verify(g);
@@ -73,7 +73,7 @@ export function createOfferAdapter({provider,products,lookup,verify,publicSource
     if(region&&(!/^[A-Z]{2}$/.test(region)||!Object.hasOwn(deals.countryReferences,region)))return reject('invalid-country');
     if(excludedRegion)return reject('excluded-server','restricted');
     if(p.state==='restricted'&&!excluded.length)return reject('missing-exclusions');
-    return {...base,state:p.state,reason:p.reason,enabled:true,url:g.url};
+    return {...base,state:p.state,reason:p.reason,enabled:true,actionable:p.state!=='restricted'||!!region,url:g.url};
   };
 }
 const lootbar=createOfferAdapter({
@@ -88,6 +88,6 @@ const lootbar=createOfferAdapter({
 export function offerFor(game,country='',now=Date.now()){
   const result=lootbar(game,country,now);
   if(result.enabled&&!discovered(typeof game==='string'?game:game.slug,now))
-    return {...result,state:'review',reason:'missing-public-listing',enabled:false,url:null};
+    return {...result,state:'review',reason:'missing-public-listing',enabled:false,actionable:false,url:null};
   return result;
 }

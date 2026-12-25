@@ -1,3 +1,4 @@
+import {digest} from './growth-review.mjs';
 // Fixed network perimeter. No account, session, template scripts, page resources or redirects.
 import config from '../data/community.json' with {type:'json'};
 import {indexes} from './monitor-sources.mjs';
@@ -96,12 +97,14 @@ export async function health(check,now,cfg=config){
    requireValid(/^user-agent:\s*\*\s*$/im.test(rules)&&!/^disallow:\s*\/\s*$/im.test(rules),'ROBOTS_BLOCKED');
    requireValid(rules.split('\n').some(line=>/^sitemap:/i.test(line)&&line.replace(/^sitemap:/i,'').trim()===origin+'/sitemap.xml'),'ROBOTS_SITEMAP');
  });
+ let mappedDigest='';
  const mapped=await check('site.sitemap',origin+'/sitemap.xml',({body})=>{
    const urls=[...body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map(m=>m[1]);
    requireValid(/<urlset\b/i.test(body)&&/<\/urlset>/i.test(body)&&urls.includes(origin+route)&&
      urls.every(url=>url.startsWith(origin+'/'))&&new Set(urls).size===urls.length,'SITEMAP');
+   mappedDigest=digest(body);
    return urls.length;
  });
  const discord=await check('discord.welcome',inviteBase+token,({body})=>verifyInvite(JSON.parse(body),cfg,now));
- return {mapped:mapped??null,discord:discord??null};
+ return {mapped:mapped??null,mappedDigest,discord:discord??null};
 }

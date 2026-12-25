@@ -1,3 +1,4 @@
+import {growthReview} from './growth-review.mjs';
 import offerPolicy from '../data/offers.json' with {type:'json'};
 export function pendingReviews(now=Date.now(),policy=offerPolicy){
  return Object.values(policy.products).filter(o=>['listed','restricted'].includes(o.state)&&
@@ -144,13 +145,17 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
      feed:{type:'string'},decisions:{type:'string'}}});
    if(!values.storage)throw Error('USE_PRIVATE_PATH');
    const result=await monitor({...values,includeArchive:values['include-archive']});
-   const counts={...publicSummary(result),reviewDue:pendingReviews()};
+   const {counts:watch}=growthReview(Date.now(),result.site.mappedDigest);
+   const counts={...publicSummary(result),reviewDue:pendingReviews(),...watch};
    console.log(JSON.stringify(counts));
    if(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_STEP_SUMMARY){
      await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,'## Coupon Countdown · review only\n\n| Category | Count |\n|---|---:|\n'+
       Object.entries(counts).map(([k,v])=>'| '+k+' | '+v+' |').join('\n')+'\n');
    }
    if(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'hashes_ready=true\n');
+   if(watch.sitemapDrift||watch.trackingErrors||watch.staleListings||watch.missingNotes||watch.expiredPromotions){
+     console.error('::error::Check referral integrity, locale evidence, promotions and served sitemap.');process.exitCode=1;
+   }
    if(counts.reviewDue){console.error('::error::Merchant reviews due within 7 days or overdue. No automatic extension.');process.exitCode=1;}
    if(result.blocked){
      console.error('::error::Monitor failed or renewal due. Site '+counts.site+' / Discord '+counts.discord+' / source '+counts.feed);

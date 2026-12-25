@@ -4,7 +4,7 @@ import holds from '../data/merchant-holds.json' with {type:'json'};
 import policy from '../data/offers.json' with {type:'json'};
 import ui from '../data/home-ux.json' with {type:'json'};
 import {partnerFor} from './partners.mjs';
-import {offerFor} from './offers.mjs';
+import {offerFor,referralStatus} from './offers.mjs';
 import {localeOrder} from './locales.mjs';
 import {cardBenefits} from './deal.mjs';
 import {guideSlugs} from './guides.mjs';
@@ -18,7 +18,7 @@ export function browseUrl(slug){
   // suspended, excluded or expired direct link, or a product missing from the register.
   const game=bySlug.get(slug);
   return game&&!Object.hasOwn(holds,slug)&&slug!=='kingshot'&&slug!=='whiteout-survival'&&policy.products[slug]?.state==='review'&&
-    game.url===shop+'/'+game.category+'/'+slug?shop:null;
+    referralStatus(game)==='archived-match'&&game.url===shop+'/'+game.category+'/'+slug?shop:null;
 }
 for(const l of localeOrder){
   for(const key of Object.keys(ui.ko))if(!ui[l]?.[key])throw Error('Missing storefront copy '+l+' '+key);
@@ -63,7 +63,7 @@ export function storefrontCard(l,g,position='catalog',index=0){
     <a href="${detail}">${esc(c.read)}</a>
     ${hasGuide?`<a class="code-action" data-intent="coupon" href="${detail}#codes">${esc(c.view)}</a><a class="read-guide" data-intent="guide" href="${detail}#guide">${esc(c.guide)}</a>`:''}
     ${direct?`<a class="store-terms" href="${detail}#offers">${esc(c.conditions)}</a>`:''}</div></details>`;
- const gate=deal.enabled?`data-review-until="${deal.expiresAt}" data-excluded="${deal.excluded.join(',')}"`:'';
+ const gate=deal.enabled?`inert data-review-until="${deal.expiresAt}" data-excluded="${deal.excluded.join(',')}"`:'';
  const attr=`data-game="${slug}" data-name="${name}" data-position="${position}"`;
  const url=esc(p?.url||deal.url||explore||detail);
  const target=market?`data-market-url="${url}" role="button" aria-disabled="true"`:`href="${url}"`;

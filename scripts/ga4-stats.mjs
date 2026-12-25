@@ -55,7 +55,7 @@ const trustedErrors=new WeakSet();
 
 // Only locally created, allowlisted diagnostics may reach workflow logs.
 export function collectionError(stage,code,attempts){
- const error=new Error(MESSAGES[code]||MESSAGES.UNKNOWN_FAILURE);
+ const error=/** @type {Error & {stage:string,code:string,attempts?:number}} */ (new Error(MESSAGES[code]||MESSAGES.UNKNOWN_FAILURE));
  error.name='GA4CollectionError';
  error.stage=STAGES.has(stage)?stage:'collection';
  error.code=Object.hasOwn(MESSAGES,code)?code:'UNKNOWN_FAILURE';
@@ -176,6 +176,7 @@ function validCalendarDate(value){
  const date=new Date(value+'T00:00:00Z');
  return Number.isFinite(+date)&&date.toISOString().slice(0,10)===value;
 }
+/** @param {any} report @param {{startDate?:string,endDate?:string,lifetime?:number}} [range] */
 export function verifyDailyReport(report,{startDate,endDate,lifetime}={}){
  const stage='daily_report';
  validateReportMetadata(report,stage);
@@ -205,6 +206,7 @@ export function publicStats(stats){
  const {totalPageViews,todayPageViews,updatedAt,reportingDate,source,metric,propertyTimeZone,totalStartDate}=stats;
  return {totalPageViews,todayPageViews,updatedAt,reportingDate,source,metric,propertyTimeZone,totalStartDate,staleAfterHours:3};
 }
+/** @param {string} token @param {{request?:typeof fetch,now?:Date,sleep?:typeof wait,clock?:typeof Date.now,timeoutMs?:number,onDiagnostic?:(record:object)=>void}} [options] */
 export async function collectStats(token,{request=fetch,now=new Date(),sleep=wait,clock=Date.now,timeoutMs=30000,onDiagnostic}={}){
  const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'},options={request,sleep,clock,timeoutMs};
  const property=await requestJSON(`https://analyticsadmin.googleapis.com/v1beta/properties/${PROPERTY}`,{headers},{...options,stage:'property'});

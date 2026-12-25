@@ -54,6 +54,7 @@ function display(element,stats,now,locale){
  element.removeAttribute('aria-hidden');
 }
 
+/** @param {any} element @param {{request?:typeof fetch,now?:number,locale?:string}} [options] */
 export async function loadViews(element,{request=fetch,now,locale='en'}={}){
  try{
   const r=await request('/data/stats.json?h='+Math.floor((now??Date.now())/HOUR),{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(5000)});
