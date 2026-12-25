@@ -35,7 +35,7 @@ for(const l of localeOrder)test(l+' routes Kingshot only and preserves local anc
     try{
       const d=dom.window.document;
       const direct=d.querySelectorAll('a[href*="buffhub.com"]');
-      const count=!position?0:(!route||position==='topup')?4:position==='detail_hero'?3:1;
+      const count=!position?0:position==='detail_hero'?3:1;
       assert.equal(direct.length,count);
       for(const link of direct){
         assert.equal(link.getAttribute('href'),url);assert.equal(link.dataset.outbound,'buffhub');
@@ -64,7 +64,9 @@ for(const l of localeOrder)test(l+' routes Kingshot only and preserves local anc
       }
       else{
         assert.equal(panel.querySelector('.store-terms[href$="#offers"]').getAttribute('href'),detail+'#offers');
-        for(const word of [ui[l].fee,ui[l].risks.kingshot,ui[l].buy,'BuffHub'])assert.ok(panel.textContent.includes(word));
+        assert.ok(d.querySelector('.grid-caption, .collection-fee').textContent.includes(ui[l].fee));
+        assert.equal(panel.querySelectorAll('[data-outbound]').length,1);
+        for(const word of [ui[l].risks.kingshot,ui[l].buy,'BuffHub'])assert.ok(panel.textContent.includes(word));
       }
       if(position==='detail_hero'){
         assert.ok(d.querySelector('#codes a[data-partner=buffhub]'));

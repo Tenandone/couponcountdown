@@ -118,16 +118,16 @@ test('delayed consent reports only one view, and sustained visible impressions a
     await new Promise(resolve=>setTimeout(resolve,20));
     f.show(a,0.6);f.show(a,0.49);
     await new Promise(resolve=>setTimeout(resolve,1050));
-    assert.equal(sent('affiliate_impression').length,0);
+    assert.equal(sent('topup_cta_view').length,0);
     f.show(a,0.5);
     await new Promise(resolve=>setTimeout(resolve,1050));
-    assert.equal(sent('affiliate_impression').length,1);
+    assert.equal(sent('topup_cta_view').length,1);
     f.show(a,1);
     f.d.querySelector('[data-consent=no]').click();
     a.click();
     assert.equal(sent('outbound_recharge_click').length,0);
     assert.equal(f.w['ga-disable-G-TEST'],true);
-    assert.equal(sent('affiliate_impression').length,1);
+    assert.equal(sent('topup_cta_view').length,1);
   }finally{f.close();}
 });
 

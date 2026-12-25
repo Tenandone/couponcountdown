@@ -8,7 +8,7 @@ test('all generated local links and icon assets resolve; TikTok and LootBar dest
  const catalog=JSON.parse(await fs.readFile('data/catalog.json','utf8')).items;const allowed=new Set(catalog.map(g=>g.url));const ten='https://www.lootbar.com/ko/shop/ten';const targets=new Set();let tiktokCount=0,lootbarCount=0;
  for(const file of await htmlFiles('dist')){const h=await fs.readFile(file,'utf8');
   for(const [,v]of h.matchAll(/(?:href|src)="([^"#]+)"/g)){const u=new URL(v,'https://couponcountdown.com');if(u.hostname==='couponcountdown.com'){targets.add('dist'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));}else if(u.hostname.includes('tiktok.com')){assert.equal(v,TIKTOK,file);tiktokCount++;}else if(v===ten){assert.ok(h.includes('data-discovery="lootbar"'));}else if(u.hostname.includes('lootbar.com')){assert.ok(allowed.has(v),file+':'+v);lootbarCount++;}}
-  if(/data-locale=/.test(h)){assert.ok(h.includes('data-ga="G-1TS6F1NK5K"'));assert.ok(h.includes('https://couponcountdown.com/icons/recharge-og-v3.png'));assert.ok(!h.includes('chatgpt.site'));}
+  if(/data-locale=/.test(h)){assert.ok(h.includes('data-ga="G-1TS6F1NK5K"'));assert.ok(h.includes('https://couponcountdown.com/icons/topup-4.png'));assert.ok(!h.includes('chatgpt.site'));}
  }
  for(const p of targets)await fs.access(p);assert.ok(tiktokCount>=8);assert.ok(lootbarCount>238);
  console.log(JSON.stringify({localTargets:targets.size,tiktokCTAInstances:tiktokCount,lootbarCTAInstances:lootbarCount}));

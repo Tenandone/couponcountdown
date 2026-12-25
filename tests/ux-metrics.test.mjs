@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 
-const js=readFileSync('public/site.js','utf8');
+const js=readFileSync('dist'+readFileSync('dist/index.html','utf8').match(/src="(\/assets\/site\.[0-9a-f]+\.js)"/)[1],'utf8');
 const origin='https://couponcountdown.com',handoff='cc-home-route',now=Date.parse('2026-12-26T03:00:00Z');
 const game='#all-grid [data-slug=kingshot] ',out=game+'.topup-action[data-outbound=buffhub]';
 // No script, image or other resource loading. All link navigation is cancelled.
@@ -16,6 +16,8 @@ function fixture(t,route='ko/',opts={}){
   w.Date.now=()=>opts.time??now;
   w.matchMedia=()=>({matches:false});
   w.localStorage.setItem('cc-consent',JSON.stringify(opts.consent??'yes'));
+  // Exercise the queued variant in isolation. No live assignment is running.
+  if(d.querySelector('#game-search'))d.body.dataset.experiment='E01';
   w.localStorage.setItem('cc-'+d.body.dataset.experiment,JSON.stringify(opts.arm??'B'));
   if(opts.pending)w.sessionStorage.setItem(handoff,opts.pending);
   if(opts.unavailable)Object.defineProperty(w,'sessionStorage',{get(){throw Error('disabled');}});
@@ -38,7 +40,7 @@ test('one activated affiliate button is one step and one common outbound, with t
       assert.equal(p.home_experiment,id+'_'+arm);assert.equal(p.provider,'buffhub');assert.equal(p.game_slug,'kingshot');
     }
     assert.equal(f.events('game_card_click')[0].interaction,'recharge');
-    assert.equal(f.events('recharge_button_click').length,1);
+    assert.equal(f.events('topup_cta_click').length,1);
     assert.equal(f.events('purchase').length,0);
   }
 });
@@ -46,7 +48,7 @@ test('one activated affiliate button is one step and one common outbound, with t
 test('filter, search and CTA count activations, not characters or private text',t=>{
   const f=fixture(t);
   const input=f.d.querySelector('#game-search');
-  assert.ok(input.closest('.search-zone').compareDocumentPosition(f.d.querySelector('.dispatch'))&f.w.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.ok(input.closest('.search-zone').compareDocumentPosition(f.d.querySelector('#all-grid'))&f.w.Node.DOCUMENT_POSITION_FOLLOWING);
   f.click('[data-filter=all]');f.click('#game-search');
   for(const text of ['untracked-entry','k','king','kingshot']){
     input.value=text;input.dispatchEvent(new f.w.Event('input',{bubbles:true}));
@@ -67,7 +69,7 @@ test('same-tab product handoff preserves home assignment separately from the gam
   assert.ok(pending&&!pending.includes('untracked-test-value'));
   assert.equal(f.events('game_card_click')[0].interaction,'coupon');
   assert.equal(f.events('coupon_intent')[0].game_slug,'kingshot');
-  assert.equal(f.events('recharge_button_click').length,0);
+  assert.equal(f.events('topup_cta_click').length,0);
   assert.equal(f.events('outbound_recharge_click').length,0);
   const detail=fixture(t,'ko/games/kingshot/',{arm:'A',pending,referrer:f.w.location.href});
   assert.equal(detail.w.sessionStorage.getItem(handoff),null);
@@ -108,11 +110,11 @@ test('catalogue-only links never enter recharge, recent-game or transaction metr
   a.href='https://www.lootbar.com/';f.d.querySelector(game.trim()).append(a);
   a.click();assert.equal(f.w.dataLayer.length,0);
   f.click('[data-consent=yes]');a.click();
-  const observed=f.events('lootbar_catalog_click');assert.equal(observed.length,1);
+  const observed=f.events('catalog_click');assert.equal(observed.length,1);
   assert.equal(observed[0].game_slug,'unconfirmed-game');assert.equal(observed[0].interaction,'catalog_search');
   assert.equal(observed[0].cta_position,'search');
   assert.equal(f.w.localStorage.getItem('cc-recent'),null);
   for(const name of ['lootbar_click','game_card_click','outbound_recharge_click','purchase'])assert.equal(f.events(name).length,0);
   a.removeAttribute('href');a.click();
-  assert.equal(f.events('lootbar_catalog_click').length,1);
+  assert.equal(f.events('catalog_click').length,1);
 });

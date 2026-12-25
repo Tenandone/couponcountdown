@@ -89,7 +89,12 @@ test('blocked products remain searchable without purchase links or contradictory
       for (const slug of blocked.filter(x=>x!=='kingshot')) {
         const card = doc.querySelector(`#all-grid [data-slug="${slug}"]`);
         assert.equal(doc.querySelector(`#popular [data-slug="${slug}"]`), null);
-        if(review.includes(slug))assert.equal(card.querySelector('[data-discovery]').href,browseUrl(slug));
+        if(review.includes(slug)){
+          const target=card.querySelector('[data-discovery]')||doc.querySelector('#catalog-row').content.querySelector('[data-discovery]');
+          assert.ok(browseUrl(slug));
+          assert.equal(target.href,browseUrl(slug));
+          if(!card.querySelector('[data-discovery]'))assert.equal(card.querySelector('h3 a').getAttribute('href'),'/'+locale+'/games/'+slug+'/');
+        }
         else assert.equal(card.querySelector('[data-maintenance]').getAttribute('href'),'/'+locale+'/games/'+slug+'/');
         assert.equal(card.querySelector('[data-outbound], [data-destination]'), null);
         assert.ok(!listing.includes(game(slug).url));

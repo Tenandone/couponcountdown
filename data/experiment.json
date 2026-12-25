@@ -11,9 +11,7 @@
     "E40": "account-market-emphasis",
     "E41": "discount-notice"
   },
-  "live": [
-    "E01"
-  ],
+  "live": [],
   "start": "2026-12-25T09:00:00Z",
   "until": "2027-01-22T09:00:00Z"
 }

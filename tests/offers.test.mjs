@@ -19,10 +19,15 @@ test('archived referrals preserve the exact storefront or documented Ten UTM',()
   assert.equal(report.counts.referralMatches,238);
   assert.equal(report.counts.archivedUtm,48);
   assert.equal(report.counts.eligible,11);
-  assert.equal(report.counts.unsupported,2);
-  assert.equal(report.counts.reviewOnly,225);
+  assert.equal(report.counts.unsupported,5);
+  assert.equal(report.counts.reviewOnly,222);
   assert.equal(report.counts.restricted,1);
   assert.equal(report.rows.filter(r=>r.exposeLink&&r.status==='review').length,0);
+  for(const slug of ['squad-busters','aniimo','fortnite']){
+    const item=report.rows.find(r=>r.slug===slug);
+    assert.equal(item.status,'unsupported');
+    assert.ok(!item.exposeLink);
+  }
   const ff=item('free-fire');
   assert.ok(matchesReferral(ff,ff.renderedVerification.finalUrl));
   assert.ok(!matchesReferral(ff,ff.renderedVerification.finalUrl.replace('campaign=ten','campaign=other')));

@@ -1,0 +1,651 @@
+{
+  "aliases": {
+    "genshin-impact": [
+      "genshin",
+      "겐신",
+      "原神",
+      "げんしん",
+      "Геншин",
+      "Геншин Импакт"
+    ],
+    "kingshot": [
+      "King Shot",
+      "킹샷",
+      "킹숏",
+      "キングショット",
+      "Кингшот",
+      "Кинг шот"
+    ],
+    "tiles-survive": [
+      "Tiles Survive",
+      "Tile Survive",
+      "Tiles Survival",
+      "Tile Survival",
+      "타일 서바이벌",
+      "타일즈 서바이벌",
+      "타일 서바이브",
+      "타일즈 서바이브",
+      "タイルズサバイブ",
+      "Тайлс Сурвайв"
+    ],
+    "pubg": [
+      "PUBG Mobile",
+      "PUBGM",
+      "배그",
+      "배그 모바일",
+      "모배",
+      "배틀그라운드 모바일",
+      "PUBGモバイル",
+      "絶地求生M",
+      "絕地求生M",
+      "Пабг",
+      "Пабг мобайл",
+      "Пубг",
+      "Пубг мобайл"
+    ],
+    "pubgcoins": [
+      "PUBG G-Coin",
+      "PUBG Gcoin"
+    ],
+    "brawl-stars": [
+      "Brawl Stars",
+      "Supercell Brawl Stars",
+      "브롤스타즈",
+      "브롤",
+      "ブロスタ",
+      "ブロールスターズ",
+      "荒野亂鬥",
+      "Бравл Старс",
+      "Бравл"
+    ],
+    "nikke": [
+      "Nikke",
+      "Goddess of Victory",
+      "니케",
+      "ニケ",
+      "妮姬",
+      "Никке"
+    ],
+    "wuthering-waves": [
+      "WuWa",
+      "워더링 웨이브",
+      "명조",
+      "鳴潮",
+      "めいちょう",
+      "Вува",
+      "Вузеринг Вейвс"
+    ],
+    "whiteout-survival": [
+      "WOS",
+      "White Out Survival",
+      "화서",
+      "화이트아웃",
+      "화아웃",
+      "寒霜啟示錄",
+      "ホワサバ"
+    ],
+    "honkai-star-rail": [
+      "HSR",
+      "Star Rail",
+      "스타레일",
+      "붕스",
+      "星穹鐵道",
+      "星鐵",
+      "スターレイル",
+      "スタレ",
+      "ХСР",
+      "Хонкай Стар Рейл"
+    ],
+    "zenless-zone-zero": [
+      "ZZZ",
+      "젠존제",
+      "絕區零",
+      "ゼンゼロ",
+      "ЗЗЗ"
+    ],
+    "dark-war-survival": [
+      "Dark War",
+      "Dark War Survival",
+      "DW Survival",
+      "다크워",
+      "다크워 서바이벌",
+      "ダークウォー",
+      "ダークウォーサバイバル"
+    ],
+    "afk-journey": [
+      "AFK Journey",
+      "AFK 여정",
+      "AFKジャーニー",
+      "劍與遠征啟程"
+    ],
+    "rise-of-kingdoms": [
+      "ROK",
+      "라이즈 오브 킹덤즈",
+      "라오킹",
+      "萬國覺醒",
+      "ライキン"
+    ],
+    "last-war-survival": [
+      "last war",
+      "lastwar",
+      "라스트 워",
+      "라스트워 서바이벌",
+      "ラストウォー",
+      "Last War Survival Game"
+    ],
+    "gossip-harbor-merge-story": [
+      "Gossip Harbor",
+      "가십하버",
+      "고십 하버",
+      "ゴシップハーバー"
+    ],
+    "sword-of-justice": [
+      "역수한",
+      "逆水寒",
+      "Sword of Justice"
+    ],
+    "taka": [
+      "Taka Live",
+      "타카"
+    ],
+    "pokemon-go": [
+      "PoGo",
+      "포켓몬 고",
+      "ポケモン GO",
+      "寶可夢GO"
+    ],
+    "pokemon-tcg-pocket": [
+      "PTCGP",
+      "포켓몬 카드 포켓",
+      "ポケポケ"
+    ],
+    "mobile-legends-bang-bang": [
+      "MLBB",
+      "ML",
+      "Mobile Legends",
+      "모바일 레전드"
+    ],
+    "clash-of-clans": [
+      "CoC",
+      "클래시 오브 클랜",
+      "클오클",
+      "クラッシュオブクラン",
+      "部落衝突"
+    ],
+    "clash-royale": [
+      "클래시 로얄",
+      "클로",
+      "クラロワ",
+      "皇室戰爭"
+    ],
+    "roblox-robux": [
+      "Roblox",
+      "로블록스",
+      "로벅스",
+      "ロブロックス",
+      "Роблокс"
+    ],
+    "free-fire": [
+      "Garena Free Fire",
+      "프리파이어",
+      "フリーファイア",
+      "Фри Фаер"
+    ],
+    "valorant": [
+      "발로란트",
+      "ヴァロラント",
+      "特戰英豪",
+      "Валорант"
+    ],
+    "arknights": [
+      "명일방주",
+      "明日方舟",
+      "アークナイツ"
+    ],
+    "arknights-endfield": [
+      "엔드필드",
+      "エンドフィールド",
+      "終末地"
+    ],
+    "love-and-deepspace": [
+      "러브앤딥스페이스",
+      "恋と深空",
+      "戀與深空"
+    ],
+    "league-of-legends-wild-rift": [
+      "Wild Rift",
+      "와일드 리프트",
+      "와리",
+      "激鬥峽谷"
+    ],
+    "marvel-rivals": [
+      "마블 라이벌즈",
+      "マーベルライバルズ",
+      "漫威爭鋒"
+    ],
+    "honor-of-kings": [
+      "HOK",
+      "王者榮耀",
+      "아너 오브 킹즈"
+    ],
+    "fortnite": [
+      "포트나이트",
+      "フォートナイト",
+      "Фортнайт"
+    ],
+    "tft-teamfight-tactics": [
+      "TFT",
+      "전략적 팀 전투",
+      "롤토체스",
+      "戰棋"
+    ],
+    "ea-sports-fc-mobile-soccer-26": [
+      "FC Mobile",
+      "FC모바일"
+    ],
+    "seven-knights-re-birth": [
+      "세나 리버스",
+      "세븐나이츠 리버스"
+    ],
+    "last-z-survival-shooter": [
+      "last z",
+      "라스트 제트",
+      "라스트 Z"
+    ],
+    "mabinogi-mobile": [
+      "마비노기 모바일",
+      "마비 모바일"
+    ],
+    "maplestory-idle-rpg": [
+      "메이플 키우기",
+      "메이플스토리 아이들 RPG"
+    ]
+  },
+  "currencies": {
+    "genshin-impact": [
+      "Genesis Crystals",
+      "Genesis Crystal",
+      "crystals",
+      "창세의 결정",
+      "創世結晶",
+      "创世结晶",
+      "Cristales Génesis",
+      "Cristais Gênesis",
+      "Кристаллы Сотворения",
+      "Кристаллов Сотворения",
+      "crystal"
+    ],
+    "kingshot": [
+      "Any Pack",
+      "Pack",
+      "Packs",
+      "패키지",
+      "パック",
+      "禮包",
+      "paquetes",
+      "pacotes",
+      "наборы"
+    ],
+    "tiles-survive": [
+      "Waypoints",
+      "Waypoint",
+      "웨이포인트"
+    ],
+    "pubg": [
+      "UC",
+      "Unknown Cash",
+      "유씨",
+      "點數"
+    ],
+    "pubgcoins": [
+      "G-Coin",
+      "G-Coins"
+    ],
+    "nikke": [
+      "Gems",
+      "Jewel",
+      "Jewels",
+      "쥬얼",
+      "주얼",
+      "ジュエル",
+      "珠寶",
+      "Gemas",
+      "Самоцветы"
+    ],
+    "brawl-stars": [
+      "Gems",
+      "보석",
+      "エメラルド",
+      "寶石",
+      "Gemas",
+      "Гемы"
+    ],
+    "wuthering-waves": [
+      "Lunite",
+      "Lunita",
+      "月相",
+      "월상",
+      "루나이트",
+      "달빛 관측 카드",
+      "Astrite"
+    ],
+    "honkai-star-rail": [
+      "Oneiric Shard",
+      "Oneiric Shards",
+      "꿈의 결정",
+      "夢華",
+      "往日の夢華"
+    ],
+    "zenless-zone-zero": [
+      "Monochrome",
+      "Monochromes",
+      "모노크롬",
+      "菲林底片",
+      "モノクローム"
+    ],
+    "dark-war-survival": [
+      "Dawn Badges",
+      "Dawn Badge"
+    ],
+    "afk-journey": [
+      "Dragon Crystals",
+      "Dragon Crystal",
+      "드래곤 크리스탈"
+    ],
+    "rise-of-kingdoms": [
+      "Flux Scrips",
+      "Flux Scrip"
+    ],
+    "gossip-harbor-merge-story": [
+      "Gems",
+      "Energy",
+      "에너지",
+      "보석"
+    ],
+    "taka": [
+      "coins",
+      "코인"
+    ],
+    "pokemon-go": [
+      "PokéCoins",
+      "포켓코인",
+      "ポケコイン"
+    ],
+    "mobile-legends-bang-bang": [
+      "Diamonds",
+      "다이아몬드"
+    ],
+    "roblox-robux": [
+      "Robux",
+      "로벅스"
+    ],
+    "fortnite": [
+      "V-Bucks",
+      "브이벅스"
+    ],
+    "valorant": [
+      "Valorant Points",
+      "VP",
+      "발로란트 포인트"
+    ],
+    "free-fire": [
+      "Diamonds",
+      "Diamantes"
+    ],
+    "league-of-legends-wild-rift": [
+      "Wild Cores",
+      "와일드 코어"
+    ],
+    "clash-of-clans": [
+      "Gems",
+      "보석"
+    ],
+    "clash-royale": [
+      "Gems",
+      "보석"
+    ]
+  },
+  "intents": {
+    "ko": {
+      "topup": [
+        "충전하기",
+        "충전",
+        "과금",
+        "결제",
+        "구매",
+        "구입",
+        "가격",
+        "요금",
+        "현질"
+      ],
+      "discount": [
+        "할인",
+        "할인율",
+        "특가",
+        "최저가",
+        "저렴한",
+        "싸게",
+        "혜택",
+        "프로모션",
+        "할인코드"
+      ],
+      "coupon": [
+        "쿠폰 코드",
+        "리딤 코드",
+        "무료 코드",
+        "쿠폰",
+        "교환코드"
+      ]
+    },
+    "en": {
+      "topup": [
+        "top up",
+        "topup",
+        "topups",
+        "top ups",
+        "recharge",
+        "recharges",
+        "recharging",
+        "buy",
+        "purchase",
+        "price",
+        "prices",
+        "cost",
+        "payment"
+      ],
+      "discount": [
+        "discount",
+        "discounts",
+        "discounted",
+        "cheap",
+        "cheapest",
+        "deal",
+        "deals",
+        "promo code",
+        "promotion",
+        "offer",
+        "offers",
+        "best price"
+      ],
+      "coupon": [
+        "redeem codes",
+        "redeem code",
+        "gift code",
+        "gift codes",
+        "coupons",
+        "coupon",
+        "free codes",
+        "codes",
+        "code"
+      ]
+    },
+    "ja": {
+      "topup": [
+        "チャージ",
+        "課金",
+        "購入",
+        "値段",
+        "価格",
+        "支払い"
+      ],
+      "discount": [
+        "割引",
+        "セール",
+        "格安",
+        "最安値",
+        "安い",
+        "お得",
+        "割引コード"
+      ],
+      "coupon": [
+        "交換コード",
+        "引換コード",
+        "クーポン"
+      ]
+    },
+    "zh-tw": {
+      "topup": [
+        "儲值",
+        "充值",
+        "購買",
+        "買",
+        "價格",
+        "課金",
+        "代儲",
+        "點數儲值"
+      ],
+      "discount": [
+        "折扣",
+        "優惠",
+        "便宜",
+        "特價",
+        "折扣碼"
+      ],
+      "coupon": [
+        "兌換碼",
+        "禮包碼",
+        "序號"
+      ]
+    },
+    "es-419": {
+      "topup": [
+        "recarga",
+        "recargas",
+        "recargar",
+        "comprar",
+        "compra",
+        "compras",
+        "precio",
+        "precios",
+        "pago",
+        "cargar"
+      ],
+      "discount": [
+        "descuento",
+        "descuentos",
+        "barato",
+        "barata",
+        "baratas",
+        "promoción",
+        "promociones",
+        "oferta",
+        "ofertas",
+        "código promocional"
+      ],
+      "coupon": [
+        "código de canje",
+        "códigos de canje",
+        "cupón",
+        "cupones",
+        "códigos"
+      ]
+    },
+    "es-es": {
+      "topup": [
+        "recarga",
+        "recargas",
+        "recargar",
+        "comprar",
+        "compra",
+        "precio",
+        "precios",
+        "coste"
+      ],
+      "discount": [
+        "descuento",
+        "descuentos",
+        "baratos",
+        "baratas",
+        "oferta",
+        "ofertas",
+        "código de descuento"
+      ],
+      "coupon": [
+        "código de canje",
+        "códigos de canje",
+        "cupón",
+        "cupones",
+        "códigos"
+      ]
+    },
+    "pt-br": {
+      "topup": [
+        "recarga",
+        "recargas",
+        "recarregar",
+        "comprar",
+        "compra",
+        "preço",
+        "preços",
+        "pagamento"
+      ],
+      "discount": [
+        "desconto",
+        "descontos",
+        "promoção",
+        "promoções",
+        "barato",
+        "barata",
+        "oferta",
+        "ofertas",
+        "cupom de desconto"
+      ],
+      "coupon": [
+        "cupom",
+        "cupons",
+        "código de resgate",
+        "códigos de resgate",
+        "códigos"
+      ]
+    },
+    "ru": {
+      "topup": [
+        "пополнить",
+        "пополнение",
+        "пополнения",
+        "покупка",
+        "купить",
+        "цена",
+        "цены",
+        "донат",
+        "задонатить",
+        "оплата"
+      ],
+      "discount": [
+        "скидка",
+        "скидки",
+        "дёшево",
+        "дешево",
+        "выгодно",
+        "акция",
+        "акции"
+      ],
+      "coupon": [
+        "промокод",
+        "промокоды",
+        "коды",
+        "код обмена"
+      ]
+    }
+  }
+}

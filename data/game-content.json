@@ -200,10 +200,10 @@
   },
   "dark-war-survival": {
     "names": {
-      "en": "DW: Survival",
+      "en": "Dark War Survival",
       "ko": "Dark War Survival"
     },
-    "aliases": [],
+    "aliases": ["DW: Survival"],
     "content": {}
   },
   "afk-journey": {
@@ -313,12 +313,13 @@
   },
   "brawl-stars": {
     "names": {
-      "en": "Brawl Game (BS)",
+      "en": "Brawl Stars",
       "ko": "브롤 스타즈",
       "ja": "ブロスタ",
       "zh-tw": "荒野亂鬥"
     },
     "aliases": [
+      "Brawl Game (BS)",
       "브롤",
       "ブロスタ",
       "荒野亂鬥"

@@ -4,6 +4,7 @@ import {guideSlugs} from '../src/guides.mjs';
 import {alternates} from '../src/seo.mjs';
 import {validStats,publicStats} from './ga4-stats.mjs';
 import fs from 'node:fs/promises';
+import sharp from 'sharp';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {locales,localeOrder} from '../src/locales.mjs';
@@ -22,6 +23,13 @@ const overrides=JSON.parse(await fs.readFile('data/game-content.json','utf8').ca
 const games=catalog.items.map(g=>({...g,...overrides[g.slug]}));
 const origin=(process.env.SITE_ORIGIN||'https://couponcountdown.com').replace(/\/$/,'');
 if(!/^https?:\/\/[a-zA-Z0-9.-]+(?::\d{1,5})?$/.test(origin)||new URL(origin).origin!==origin)throw new Error('Invalid SITE_ORIGIN');
+// Use the original asset's intrinsic width. Several supplied originals are smaller than 320px.
+for(const game of games){
+  if(!/^\/games\/[a-z0-9-]+\.webp$/.test(game.localImage))throw Error('Unexpected artwork path '+game.slug);
+  const {width}=await sharp('public'+game.localImage).metadata();
+  if(!width)throw Error('Image width missing '+game.slug);
+  game.artWidth=width;
+}
 const siteConfig=JSON.parse(await fs.readFile('data/site-config.json','utf8'));
 const ga=process.env.GA4_MEASUREMENT_ID||siteConfig.ga4MeasurementId;
 if(ga&&!/^G-[A-Z0-9]+$/.test(ga))throw new Error('Invalid GA4_MEASUREMENT_ID');
@@ -34,7 +42,10 @@ async function write(file,value){await fs.mkdir(path.dirname('dist/'+file),{recu
 const experiment=JSON.parse(await fs.readFile('data/experiment.json','utf8'));
 
 const assets={experiment:experiment.active};
-for(const [key,file] of [['css','site.css'],['js','site.js']]){const content=await fs.readFile('public/'+file);const hash=createHash('sha256').update(content).digest('hex').slice(0,10);assets[key]=`/assets/site.${hash}.${key}`;await write(assets[key].slice(1),content);}
+const words=JSON.parse(await fs.readFile('data/search-lexicon.json','utf8'));
+const matcher=(await fs.readFile('public/search-engine.js','utf8')).replace('/*CC_SEARCH_LEXICON*/{}',()=>JSON.stringify(words));
+if(!matcher.includes('ccSearch')||!matcher.includes('"aliases"'))throw Error('Incomplete search bundle');
+for(const [key,file] of [['css','site.css'],['js','site.js']]){const content=Buffer.from((key==='js'?matcher+';globalThis.ccLookup=ccSearch;\n':'')+await fs.readFile('public/'+file,'utf8'));const hash=createHash('sha256').update(content).digest('hex').slice(0,10);assets[key]=`/assets/site.${hash}.${key}`;await write(assets[key].slice(1),content);}
 const statsJS=await fs.readFile('public/page-views.mjs');
 assets.stats=`/assets/views.${createHash('sha256').update(statsJS).digest('hex').slice(0,10)}.js`;await write(assets.stats.slice(1),statsJS);
 try{const stats=JSON.parse(await fs.readFile('data/stats.json','utf8'));if(validStats(stats))await write('data/stats.json',JSON.stringify(publicStats(stats),null,2)+'\n');}catch{/* No real GA4 data: do not generate a placeholder. */}
@@ -50,7 +61,7 @@ for(const file of ['CNAME','naver7a9341e4440758476c83a2a85ef02628.html'])await f
 const urls=[];
 const utc=s=>new Date(s).toISOString().replaceAll(/[-:]/g,'').split('.')[0]+'Z';
 for(const [slug,row] of Object.entries(sources)){
- if(!row.events?.length)continue;
+ if(!('events' in row)||!row.events?.length)continue;
  const events=row.events.map(event=>{
    if(!/^[a-z0-9 -]+$/i.test(event.name)||!/^https:\/\/[^\s]+$/.test(event.source))throw Error('Invalid calendar data');
    return ['BEGIN:VEVENT','UID:'+slug+'-'+event.name.toLowerCase().replaceAll(' ','-')+'-'+utc(event.start)+'@couponcountdown.com',

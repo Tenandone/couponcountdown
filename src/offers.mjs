@@ -1,3 +1,4 @@
+import holds from '../data/merchant-holds.json' with {type:'json'};
 import catalog from '../data/catalog.json' with {type:'json'};
 import launch from '../data/launch-link-verification.json' with {type:'json'};
 import policy from '../data/offers.json' with {type:'json'};
@@ -79,6 +80,7 @@ const lootbar=createOfferAdapter({
   provider:'lootbar',products:policy.products,lookup:slug=>canonical.get(slug),verify:referralStatus,
   publicSource:g=>g.url.replace('/shop/ten',''),
   blocked:g=>{
+    if(Object.hasOwn(holds,g.slug))return 'unsupported';
     if(g.slug==='pubg'&&(!['KR','JP','VN','TW'].every(v=>policy.products.pubg?.excluded?.includes(v))||policy.products.pubg.state!=='restricted'))return 'review';
     return underMaintenance(g)?availability(g,'en').state:null;
   }

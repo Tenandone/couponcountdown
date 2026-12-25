@@ -128,6 +128,6 @@ export function deal(l,g,now=Date.now(),records=book.verifiedQuotes,promo=policy
  try{prices=checkedQuotes(records,now,promo).filter(r=>r.slug===slug).map(q=>quote(l,q)).join('');}catch{ /* Omit the entire quote set on conflict. CLI reports the error. */ }
  const product=Object.hasOwn(packages,slug)?'<p>'+esc(local(packages[slug],l))+'</p>':'';
  return '<section class="deal" data-deal data-excluded="'+offer.excluded.join(',')+'" data-currencies="'+currencies+'"><strong>'+t[0]+'</strong>'+text+product+
-  '<p hidden data-deal-blocked>'+t[3]+'</p><p data-deal-note>'+t[2]+'</p><strong data-deal-country aria-live="polite" aria-label="'+t[20]+'"></strong>'+prices+
+  '<p hidden data-deal-blocked>'+t[3]+'</p><p data-deal-note>'+t[2]+'</p><strong role="status" data-deal-country aria-live="polite" aria-label="'+t[20]+'"></strong>'+prices+
   '<small>LootBar · '+t[4]+' '+date(l,offer.checkedAt)+'</small></section>';
 }

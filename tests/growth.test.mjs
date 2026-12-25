@@ -20,7 +20,7 @@ const fixture=(path,consent,variant='B',clock='2026-12-26T00:00:00Z',queued='')=
 test('root is a consent-aware storefront, never an automatic redirect',()=>{
  const f=fixture('',false);try{
   assert.equal(f.d.querySelectorAll('.store-card').length,238);
-  assert.deepEqual(plan.live,['E01']);
+  assert.deepEqual(plan.live,[]);
   assert.equal(f.s('link[rel=canonical]').href,'https://couponcountdown.com/');
   assert.equal(f.s('script[src*="gtag"]'),null);assert.equal(f.d.querySelectorAll('[data-language]').length,8);
   f.s('[data-consent=yes]').click();f.s('[data-language=ko]').click();
@@ -62,7 +62,7 @@ test('a blocked country has no dealer link or discount and a known currency is n
   const region=f.s('[data-region]');region.value='KR';region.dispatchEvent(new f.w.Event('change'));
   assert.equal(f.s('[data-deal-blocked]').hidden,false);assert.match(f.s('[data-deal-country]').textContent,/KRW/);
   assert.equal(f.s('#offers [data-outbound][href]'),null);assert.equal(f.s('[data-deal-copy]'),null);
-  assert.equal(f.seen('market_selected')[0].account_market,'KR');
+  assert.equal(f.seen('country_change')[0].account_market,'KR');
  }finally{f.close();}
 });
 test('operator controls accept only constrained SEO, campaign and publisher values',()=>{

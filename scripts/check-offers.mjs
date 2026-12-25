@@ -72,8 +72,12 @@ export function scanHTML(html,now=Date.now(),strict=false){
     const href=attrs.get('href')||'';
     const rel=(attrs.get('rel')||'').split(/\s+/);
     if(attrs.has('data-discovery')){
+      // Only the inert, build-generated template has no game. All activated destinations require a specific eligible slug.
+      const template=!attrs.has('data-game')&&attrs.get('data-position')==='catalog'&&
+        html.slice(Math.max(0,match.index-100),match.index).trimEnd().endsWith('<template id="catalog-row"><div class="store-actions">')&&
+        html.indexOf('</template>',match.index)>match.index;
       if(attrs.size!==pairs.length||attrs.get('data-discovery')!=='lootbar'||attrs.has('data-outbound')||
-        !href||href!==browseUrl(attrs.get('data-game'))||attrs.has('data-market-url')||
+        !href||href!==(template?catalog.source:browseUrl(attrs.get('data-game')))||attrs.has('data-market-url')||
         !rel.includes('sponsored')||!rel.includes('noopener')||attrs.get('target')!=='_blank'||!attrs.get('data-position'))unsafe++;
       continue;
     }
