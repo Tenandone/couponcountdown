@@ -1,4 +1,25 @@
 const body=document.body;
+// A local, same-ratio fallback covers both SSR failures and lazy catalog rows.
+function replaceMissingArt(img){
+  if(!(img instanceof HTMLImageElement)||img.dataset.fallback)return;
+  img.dataset.fallback='true';
+  img.removeAttribute('srcset');
+  img.src='/favicon.svg';
+}
+document.addEventListener('error',e=>{
+  if(e.target instanceof HTMLImageElement)replaceMissingArt(e.target);
+},true);
+for(const img of document.images||[])if(img.complete&&img.src&&!img.naturalWidth)replaceMissingArt(img);
+function maintainAnchor(){
+  for(const a of document.querySelectorAll('a[data-language]')){
+    if(!(a instanceof HTMLAnchorElement))continue;
+    const u=new URL(a.href);
+    u.hash=/^#[a-z0-9_-]{1,96}$/i.test(location.hash)?location.hash:'';
+    a.href=u.href;
+  }
+}
+if(location.hash)maintainAnchor();
+window.addEventListener('hashchange',maintainAnchor);
 const locale=body.dataset.locale||'en';
 const safeStore={get(key,fallback=null){try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}},set(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{}}};
 const recentSlugs=()=>{const value=safeStore.get('cc-recent',[]);return Array.isArray(value)?value.filter(x=>typeof x==='string'):[];};
@@ -277,6 +298,21 @@ function runExperiment(){
 }
 
 const search=document.querySelector('#game-search');
+if(search&&window.matchMedia){
+ const compactWidth=window.matchMedia('(max-width:479px)');
+ const placeholder=search.placeholder;
+ const adapt=()=>{search.placeholder=compactWidth.matches?search.dataset.compact||placeholder:placeholder;};
+ adapt();compactWidth.addEventListener?.('change',adapt);
+}
+document.addEventListener('toggle',e=>{
+ const menu=e.target;
+ if(!(menu instanceof HTMLDetailsElement)||!menu.matches('.card-more'))return;
+ menu.removeAttribute('data-up');
+ const panel=menu.querySelector('div');
+ if(!menu.open||!panel)return;
+ const r=menu.getBoundingClientRect(),available=window.visualViewport?.height||innerHeight;
+ if(available-r.bottom<panel.offsetHeight&&r.top>available-r.bottom)menu.dataset.up='true';
+},true);
 const cards=[...document.querySelectorAll('#all-grid .game-card')];
 const typePicker=/** @type {HTMLSelectElement} */(document.querySelector('[data-kind]'));
 const catalog=document.querySelector('#all-grid'),suggest=document.querySelector('[data-suggestions]');
@@ -428,7 +464,7 @@ if(search){
 }
 function clear(){if(!search)return;forgetSelection();clearTimeout(searchTimer);lastSearch='';pendingSearch=false;visibleLimit=12;search.value='';category='all';filter();search.focus();}
 document.querySelector('.clear-search')?.addEventListener('click',clear);document.querySelector('[data-reset]')?.addEventListener('click',clear);
-document.addEventListener('keydown',e=>{if(e.key==='/'&&search&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!(document.activeElement instanceof HTMLElement&&document.activeElement.isContentEditable)){e.preventDefault();search.focus();}if(e.key==='Escape'){document.querySelectorAll('.language[open],.card-more[open]').forEach(x=>x.removeAttribute('open'));}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&search&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!(document.activeElement instanceof HTMLElement&&document.activeElement.isContentEditable)){e.preventDefault();search.focus();}if(e.key==='Escape'){document.querySelectorAll('.language[open],.card-more[open]').forEach(x=>{if(x.contains(document.activeElement))x.querySelector('summary')?.focus();x.removeAttribute('open');});}});
 document.querySelectorAll('[data-language]').forEach(a=>a.addEventListener('click',()=>{safeStore.set('cc-locale',a.dataset.language);track('language_change',{...dimensions(),game:location.pathname.match(/\/games\/([^/]+)/)?.[1]||'',target_locale:a.dataset.language,cta_position:'language_menu',destination:a.origin+a.pathname});}));
 // The language selector is a stable x-default page. Pass inbound campaign data to the chosen path only.
 if(body.dataset.root==='true'){
@@ -572,15 +608,25 @@ window.addEventListener('pageshow',showRecent);
 const primaryCTA=document.querySelector('[data-game-page] .quick-charge [data-outbound]');
 const stickyCTA=document.querySelector('.mobile-sticky');
 if(primaryCTA&&stickyCTA&&'IntersectionObserver' in window){
-  let passed=false,productVisible=false;
+  let passed=false,productVisible=false,atEnd=false;
+  const footer=document.querySelector('footer');
   const visibility=new IntersectionObserver(entries=>{
     for(const entry of entries){
       if(entry.target===primaryCTA)passed=!entry.isIntersecting&&entry.boundingClientRect?.bottom<0;
+      else if(entry.target===footer)atEnd=entry.isIntersecting;
       else productVisible=entry.isIntersecting;
     }
-    stickyCTA.hidden=!passed||productVisible;
+    stickyCTA.hidden=!passed||productVisible||atEnd;
   },{threshold:0});
   visibility.observe(primaryCTA);
+  if(footer)visibility.observe(footer);
+  const sizeSticky=()=>{
+    stickyCTA.removeAttribute('data-oversize');
+    if(stickyCTA.offsetHeight>innerHeight*.4)stickyCTA.dataset.oversize='true';
+    if(stickyCTA.offsetHeight)document.documentElement.style.setProperty('--sticky-clearance',(stickyCTA.offsetHeight+16)+'px');
+  };
+  window.addEventListener('resize',sizeSticky);
+  new MutationObserver(sizeSticky).observe(stickyCTA,{attributes:true,attributeFilter:['hidden']});
   const product=document.querySelector('.product .button[data-outbound]');
   if(product)visibility.observe(product);
 }
@@ -803,8 +849,20 @@ function placeConsent(){
    return;
  }
  const firstRow=[...catalog.querySelectorAll('.store-card:not([hidden])')];
- if(firstRow.length)firstRow[Math.min(firstRow.length,innerWidth>=1550?4:innerWidth<=720?3:innerWidth<=1190?2:3)-1].after(consent);
+ const columns=Number(window.getComputedStyle?.(catalog).getPropertyValue('--cols'))||1;
+ if(firstRow.length){
+   const prev=firstRow[Math.min(firstRow.length,columns===1?3:columns)-1];
+   if(prev.nextElementSibling!==consent)prev.after(consent);
+ }
  else document.querySelector('#all-games').after(consent);
+}
+if(catalog&&consent&&window.ResizeObserver){
+ let previous=0;
+ new ResizeObserver(([entry])=>{
+   if(entry.contentRect.width===previous)return;
+   previous=entry.contentRect.width;
+   if(!consent.hidden)requestAnimationFrame(()=>{if(!consent.hidden)placeConsent();});
+ }).observe(catalog);
 }
 if(consent&&body.dataset.ga&&!safeStore.get('cc-consent')){placeConsent();consent.hidden=false;}
 document.querySelectorAll('[data-analytics-settings]').forEach(b=>b.addEventListener('click',()=>{if(consent){placeConsent();consent.hidden=false;if(getComputedStyle(consent).position==='static')consent.scrollIntoView?.({block:'nearest'});}}));

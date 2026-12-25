@@ -49,7 +49,7 @@ export function saveButton(slug,l){
  return `<button class="save-game" type="button" data-save="${e(slug)}" aria-pressed="false" data-on="${network[l].unsave}" data-off="${network[l].save}">${network[l].save}</button>`;
 }
 export function links(l,keys,cls='utility'){
- return `<nav class="${cls}" aria-label="${network[l].guides}">${keys.map(k=>`<a href="/${l}/${k}/">${label(l,k)}</a>`).join('')}</nav>`;
+ return `<nav class="${cls}" aria-label="${keys.map(k=>label(l,k)).join(' · ')}">${keys.map(k=>`<a href="/${l}/${k}/">${label(l,k)}</a>`).join('')}</nav>`;
 }
 export function listing(l,games,slugs=articles,controls=true){
  const t=network[l];

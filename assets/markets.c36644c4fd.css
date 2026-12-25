@@ -1,0 +1,28 @@
+/* Weekly pages inherit the same shell, palette and controls as the store. */
+.market-main{font-variant-numeric:tabular-nums}
+.market-intro>p,.market-method,.market-disclaimer,.market-cross p,.market-status,.market-note,.weekly-metrics dt,.weekly-calendar time,.market-row small{color:var(--muted);font-size:var(--small)}
+.weekly-period strong{color:var(--ink);font-size:1rem}
+.market-list,.weekly-quote{display:grid;gap:var(--gap)}
+.weekly-asset,.market-quote,.market-cross{padding:var(--inset);background:var(--panel);border:var(--border);box-shadow:var(--shadow);border-radius:var(--radius)}
+.market-row,.weekly-archives a,.market-cross a,.weekly-context li>a{display:inline-flex;align-items:center;min-height:var(--touch);min-width:min(var(--touch),100%);padding-block:8px;font-size:var(--small);font-weight:600}
+.weekly-asset .market-row{width:100%;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:var(--name);color:var(--ink);padding-top:0}
+.market-row strong,.weekly-context .market-note,.weekly-calendar small{display:block}
+.market-row:hover strong,.market-cross a:hover{text-decoration:underline}
+.weekly-change{font-size:var(--heading);font-weight:700}
+.weekly-change.up{color:var(--deal)}
+.weekly-change.down{color:var(--warning)}
+.weekly-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--paper);padding:12px;border-radius:var(--control);margin-block:12px}
+.weekly-metrics dd{font-size:var(--name);font-weight:650}
+.weekly-metrics>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:4px}
+.market-method,.market-disclaimer,.market-note,.market-status{margin-block:8px}
+.market-row small,.market-note,.market-disclaimer{font-size:var(--note)}
+.weekly-context,.weekly-calendar,.weekly-archives,.market-coming{border-top:var(--border);padding-top:20px}
+.weekly-context ul,.weekly-calendar ul{margin:12px 0;list-style:none;padding:0}
+.weekly-context li,.weekly-calendar li{padding-block:12px;border-bottom:var(--border)}
+.weekly-calendar li,.market-cross{display:grid;gap:8px}
+.market-cross a,.weekly-archives a,.market-coming a{margin-right:12px}
+@media(min-width:720px){
+  .weekly-calendar li{grid-template-columns:160px minmax(0,1fr);gap:16px}
+  .market-cross{grid-template-columns:minmax(0,1fr) minmax(0,35%);gap:var(--gap)}
+  .weekly-asset,.market-quote{padding:24px}
+}
