@@ -1,8 +1,12 @@
+import {worksheet} from './worksheet.mjs';
+import {latest,cookies,deviceTime,compare,desk} from './growth.mjs';
+import {publishing,campaign} from './publishing.mjs';
+import {deal} from './deal.mjs';
 import {reviewDetails} from './catalog-review.mjs';
 import {wording} from './reminders.mjs';
 import {remindLink} from './support.mjs';
 import {network} from './network-copy.mjs';
-import {regionPicker,articles,reviewGame,sourcesPanel,detailsFor,listing,label,links,calculator,checkedGames,saveButton,reviewText} from './network.mjs';
+import {regionPicker,articles,reviewGame,sourcesPanel,detailsFor,listing,label,links,checkedGames,saveButton,reviewText} from './network.mjs';
 import editorial from '../data/editorial.json' with {type:'json'};
 import {offerFor} from './offers.mjs';
 import guideSources from '../data/guide-sources.json' with {type:'json'};
@@ -30,7 +34,7 @@ function productCTA(g,l,label,pos){
   const state=status(g,l),offer=offerFor(g);
   const attrs=`data-game="${g.slug}" data-name="${escape(gameName(g,l))}"`;
   if(!eligible(g))return `<button class="button maintenance" disabled data-maintenance="true" ${attrs}>${state.label}</button>`;
-  if(state.state==='restricted' && pos!=='detail_hero')return `<a class="button" href="${route(l,g)}" data-restricted ${attrs}>${state.label} →</a>`;
+  if((state.state==='restricted'||g.slug==='wuthering-waves') && pos!=='detail_hero')return `<a class="button" href="${route(l,g)}" data-restricted ${attrs}>${g.slug==='wuthering-waves'?network[l].check:state.label} →</a>`;
   return outbound(offer.url,escape(label),'lootbar',pos,g.slug,gameName(g,l)).replace('data-outbound=',`data-alternative="${escape(wording(l))}" data-review-until="${offer.expiresAt}" data-excluded="${offer.excluded.join(',')}" data-outbound=`);
 }
 function adLabel(l){return `<span class="ad-label">${locales[l].adLabel}</span>`;}
@@ -58,9 +62,15 @@ function linkReason(t){return `<aside class="link-reason"><h2>${t.whyTitle}</h2>
 function faq(t,items){return `<section class="faq shell"><div><span class="section-kicker">FAQ</span><h2>${t.faq}</h2></div><div>${items.map(([q,a])=>`<details><summary>${escape(q)}<span aria-hidden="true">+</span></summary><p>${escape(a)}</p></details>`).join('')}</div></section>`;}
 export function footer(l){const t=locales[l];return `<footer class="shell">${viewCounter(l)}${links(l,['guides','events','top-up','about','terms'],'footer-nav')}<div class="footer-top"><a class="brand" href="/${l}/">${bolt}<span>couponcountdown</span></a><span>${t.footer}</span></div><p>${t.affiliate}</p><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} Coupon Countdown</span>${helpLink(l,'footer','',copy[l].help+' · SLG NEXUS')}<a href="/${l}/markets/">${marketCopy[l].title}</a><a href="/${l}/privacy/">${t.privacy}</a><button class="text-button" data-analytics-settings>${t.settings}</button></div></footer><aside class="consent" hidden><p>${t.consent}</p><button data-consent="yes">${t.allow}</button><button data-consent="no">${t.decline}</button></aside>`;}
 function sticky(l,g){const t=locales[l];return `<aside class="mobile-sticky" hidden>${adLabel(l)}${g?productCTA(g,l,g.category==='top-up'?network[l].check:t.buy,'sticky'):outbound(TIKTOK,t.sticky,'tiktok','sticky')}</aside>`;}
-export function head(l,title,description,path,origin,assets,extra={}){const t=locales[l];return `<!doctype html><html lang="${t.tag}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)} | Coupon Countdown</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${origin}/${l}/${path}">${alternates(origin,path)}${extra.noindex?'<meta name="robots" content="noindex,follow">':''}<meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${origin}/${l}/${path}">${iconHead(origin)}<link rel="stylesheet" href="${assets.css}"><script type="module" src="${assets.js}"></script>${assets.stats?`<script type="module" src="${assets.stats}"></script>`:''}</head><body data-locale="${l}" data-game-slugs="${path==='community/'?articles.join(' '):''}" data-experiment="${assets.experiment||''}" data-expired-label="${network[l].offerEnd}" data-excluded-label="${network[l].excluded}" ${interactionLabels(l)} data-results="${escape(t.searchCount)}" data-filtered-title="${escape(t.filteredTitle)}" data-all-title="${escape(t.all)}" data-ga="${escape(extra.ga||'')}">${['privacy/','community/','about/','terms/','events/','guides/','top-up/'].includes(path)?ld({'@context':'https://schema.org','@type':path==='about/'?'AboutPage':path==='community/'?'ContactPage':path==='guides/'?'CollectionPage':'WebPage',name:title,inLanguage:t.tag,url:origin+'/'+l+'/'+path,description}):''}`;}
+export function head(l,title,description,path,origin,assets,extra={}){const t=locales[l],meta=publishing.seo[l+'/'+path];if(meta)({title,description}=meta);
+else if(l==='es-419'&&path){
+  title+=' · Latinoamérica';
+  if(path==='privacy/')description='Revisa qué se guarda en tu navegador, cómo desactivar las estadísticas y qué datos evitar al pedir ayuda por Discord.';
+  if(path==='terms/')description='Condiciones de uso de las guías para Latinoamérica. Consulta los límites de las promociones, los reclamos al vendedor y el canal de correcciones.';
+}
+return `<!doctype html><html lang="${t.tag}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)} | Coupon Countdown</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${origin}/${l}/${path}">${alternates(origin,path)}${extra.noindex?'<meta name="robots" content="noindex,follow">':''}<meta property="og:type" content="website"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${origin}/${l}/${path}">${iconHead(origin)}<link rel="stylesheet" href="${assets.css}"><script type="module" src="${assets.js}"></script>${assets.stats?`<script type="module" src="${assets.stats}"></script>`:''}</head><body data-locale="${l}" data-game-slugs="${path==='community/'?articles.join(' '):''}" ${campaign(l,path)} data-local-label="${deviceTime(l)}" data-expired-label="${network[l].offerEnd}" data-excluded-label="${network[l].excluded}" ${interactionLabels(l)} data-results="${escape(t.searchCount)}" data-filtered-title="${escape(t.filteredTitle)}" data-all-title="${escape(t.all)}" data-ga="${escape(extra.ga||'')}">${['privacy/','community/','about/','terms/','events/','guides/','top-up/'].includes(path)?ld({'@context':'https://schema.org','@type':path==='about/'?'AboutPage':path==='community/'?'ContactPage':path==='guides/'?'CollectionPage':'WebPage',name:title,inLanguage:t.tag,url:origin+'/'+l+'/'+path,description}):''}`;}
 function ld(data){return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>`;}
-export function home(l,games,origin,assets,ga){const t=locales[l];const popular=['kingshot','genshin-impact','whiteout-survival','last-war-survival','tiles-survive','honkai-star-rail'].map(slug=>games.find(g=>g.slug===slug)).filter(g=>g&&eligible(g));return head(l,t.title,t.description,'',origin,assets,{ga})+header(l)+`<main id="main">${gameMenu(l,games)}<section class="catalog shell" id="games"><div class="search-zone"><div class="search-top"><div><h2>${t.search}</h2></div><span class="catalog-total">${games.length} ${t.countLabel}</span></div><div class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.7"/></svg><input type="search" id="game-search" autocomplete="off" placeholder="${t.placeholder}" aria-label="${t.search}" aria-controls="all-grid"><button class="clear-search" hidden aria-label="${t.clear}">×</button><span class="search-key" aria-hidden="true">/</span></div><div class="inline-choices">${regionPicker(l)}<a href="/${l}/guides/#saved">${network[l].saved} →</a></div><div class="quick-picks"><span>${t.suggested}</span>${popular.slice(0,4).map(g=>`<button data-query="${escape(gameName(g,l))}">${escape(gameName(g,l))}</button>`).join('')}</div></div><section id="popular"><p class="disclosure">${adLabel(l)} ${t.affiliate}</p><div class="section-heading"><div><h2>${t.popular}</h2></div><a href="#all-games">${t.all} <span aria-hidden="true">↓</span></a></div><div class="game-grid popular-grid">${popular.map(g=>card(g,l,'popular')).join('')}</div></section><section class="recent-section" hidden><h2>${t.recent}</h2><p class="disclosure">${adLabel(l)} ${t.affiliate}</p><div class="recent-list"></div></section><section class="tiktok" aria-labelledby="tiktok-heading"><div class="tiktok-content">${adLabel(l)}<h2 id="tiktok-heading">${t.tiktok}</h2><p class="saving">${t.save}</p><div class="hero-actions">${outbound(TIKTOK,t.rechargeTikTok,'tiktok','hero')}</div><p class="offer-note">${t.offerNote}</p></div><div class="hero-service" aria-hidden="true"><span class="coin-symbol">♪</span><span>TikTok</span></div></section>${linkReason(t)}<section id="all-games"><p class="disclosure">${adLabel(l)} ${t.affiliate}</p><div class="section-heading"><h2 id="all-heading">${t.all}</h2><span id="result-count" role="status" aria-live="polite">${games.length} ${t.countLabel}</span></div><div class="filters" role="group" aria-label="${t.games}">${[['all',t.allTab],['top-up',t.topups],['game-key',t.keys],['gift-card',t.gifts]].map(([v,n])=>`<button data-filter="${v}" aria-pressed="${v==='all'}">${n}</button>`).join('')}</div><div class="game-grid" id="all-grid">${catalogOrder(games).map(g=>card(g,l,'catalog')).join('')}</div><button class="show-more" data-show-more hidden>${t.showMore}</button><div class="empty" hidden><h3>${t.noResults}</h3><button data-reset>${t.clear}</button>${helpLink(l,'request_game','',copy[l].help)}</div></section></section>${faq(t,t.faqItems)}</main>${footer(l)}${sticky(l)}${ld({'@context':'https://schema.org','@type':'WebSite',name:'Coupon Countdown',url:origin+'/'+l+'/',inLanguage:t.tag})}</body></html>`;}
+export function home(l,games,origin,assets,ga){const t=locales[l];const popular=['kingshot','genshin-impact','whiteout-survival','last-war-survival','tiles-survive','honkai-star-rail'].map(slug=>games.find(g=>g.slug===slug)).filter(g=>g&&eligible(g));return head(l,t.title,t.description,'',origin,assets,{ga})+header(l)+`<main id="main">${gameMenu(l,games)}${latest(l,games,(g,x)=>escape(gameName(g,x)))}<section class="catalog shell" id="games"><div class="search-zone"><div class="search-top"><div><h2>${t.search}</h2></div><span class="catalog-total">${games.length} ${t.countLabel}</span></div><div class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.7"/></svg><input type="search" id="game-search" autocomplete="off" placeholder="${t.placeholder}" aria-label="${t.search}" aria-controls="all-grid"><button class="clear-search" hidden aria-label="${t.clear}">×</button><span class="search-key" aria-hidden="true">/</span></div><div class="inline-choices">${regionPicker(l)}<a href="/${l}/guides/#saved">${network[l].saved} →</a></div><div class="quick-picks"><span>${t.suggested}</span>${popular.slice(0,4).map(g=>`<button data-query="${escape(gameName(g,l))}">${escape(gameName(g,l))}</button>`).join('')}</div></div><section id="popular"><p class="disclosure">${adLabel(l)} ${t.affiliate}</p><div class="section-heading"><div><h2>${t.popular}</h2></div><a href="#all-games">${t.all} <span aria-hidden="true">↓</span></a></div><div class="game-grid popular-grid">${popular.map(g=>card(g,l,'popular')).join('')}</div></section><section class="recent-section" hidden><h2>${t.recent}</h2><p class="disclosure">${adLabel(l)} ${t.affiliate}</p><div class="recent-list"></div></section><section class="tiktok" aria-labelledby="tiktok-heading"><div class="tiktok-content">${adLabel(l)}<h2 id="tiktok-heading">${t.tiktok}</h2><p class="saving">${t.save}</p><div class="hero-actions">${outbound(TIKTOK,t.rechargeTikTok,'tiktok','hero')}</div><p class="offer-note">${t.offerNote}</p></div><div class="hero-service" aria-hidden="true"><span class="coin-symbol">♪</span><span>TikTok</span></div></section>${linkReason(t)}<section id="all-games"><p class="disclosure">${adLabel(l)} ${t.affiliate}</p><div class="section-heading"><h2 id="all-heading">${t.all}</h2><span id="result-count" role="status" aria-live="polite">${games.length} ${t.countLabel}</span></div><div class="filters" role="group" aria-label="${t.games}">${[['all',t.allTab],['top-up',t.topups],['game-key',t.keys],['gift-card',t.gifts]].map(([v,n])=>`<button data-filter="${v}" aria-pressed="${v==='all'}">${n}</button>`).join('')}</div><div class="game-grid" id="all-grid">${catalogOrder(games).map(g=>card(g,l,'catalog')).join('')}</div><button class="show-more" data-show-more hidden>${t.showMore}</button><div class="empty" hidden><h3>${t.noResults}</h3><button data-reset>${t.clear}</button>${helpLink(l,'request_game','',copy[l].help)}</div></section></section>${faq(t,t.faqItems)}</main>${footer(l)}${publishing.placement==='inline'?'':sticky(l)}${ld({'@context':'https://schema.org','@type':'WebSite',name:'Coupon Countdown',url:origin+'/'+l+'/',inLanguage:t.tag})}</body></html>`;}
 export function detail(l,g,games,origin,assets,ga){
   const t=locales[l],c=copy[l],name=gameName(g,l),over=g.content?.[l]||{},offer=status(g,l);
   const blocked=!eligible(g), restricted=offer.state==='restricted', hasGuide=guideSlugs.includes(g.slug);
@@ -68,7 +78,7 @@ export function detail(l,g,games,origin,assets,ga){
   const offerTitle=fill(top?t.gameTitle:key?t.keyTitle:t.giftTitle,name);
   const subject=offer.state==='review'?name+' · '+t[top?'topups':key?'keys':'gifts']:name;
   const heading=(!blocked&&over.h1)|| (hasGuide?name+' · '+c.codes:blocked?subject+' · '+offer.label:fill(top?t.gameH1:key?t.keyTitle:t.giftTitle,name));
-  const title=(!blocked&&over.title)||((hasGuide||blocked)?heading:offerTitle);
+  const title=(!blocked&&over.title)||(hasGuide&&!blocked?name+' · '+c.codes+' · '+network[l].topup:(hasGuide||blocked)?heading:offerTitle);
   const description=(!blocked&&!restricted&&over.description)||(hasGuide?name+' · '+reviewText(l,g.slug).about:blocked||restricted?subject+' · '+offer.note:
     (top?fill(t.gameDescription,name):title+'. '+t.keyIntro));
   const faqs=blocked||restricted?[]:over.faq||(top?t.gameFaq.map(x=>x.map(y=>fill(y,name))):t.faqItems);
@@ -80,26 +90,29 @@ export function detail(l,g,games,origin,assets,ga){
   const html=head(l,title,description,`games/${g.slug}/`,origin,assets,{ga})+header(l,g)+
     `<main id="main" class="detail-main" data-game-page="${g.slug}"><div class="shell">
       <a class="breadcrumb" href="/${l}/#games">← ${t.back}</a>
-      <section class="detail-heading"><img class="product-art" src="${g.localImage}" alt="" width="158" height="158" fetchpriority="high">
+      <section class="detail-heading"><img class="product-art" src="${g.localImage}" srcset="${g.smallImage} 160w, ${g.localImage} 320w" sizes="158px" alt="" width="158" height="158" fetchpriority="high">
         <div><span class="kicker">${hasGuide?'COUPON COUNTDOWN':t[top?'topups':key?'keys':'gifts']}</span>
         <h1>${escape(heading)}</h1>${hasGuide?saveButton(g.slug,l):''}${helpLink(l,'game',g.slug,c.community+' · SLG NEXUS')}</div>
       </section>
+      ${(!blocked||hasGuide)?`<div class="fast-path">${hasGuide?`<a href="#codes">${c.codes}</a>`:''}${!blocked?`<a href="#offers">${network[l].check} ↓</a>`:''}<a href="#compare">${network[l].compare} ↓</a></div>`:''}
       ${hasGuide?reviewGame(l,g.slug):''}
       ${guide(l,g.slug)}
       ${hasGuide?sourcesPanel(l,g.slug):''}
       <section id="offers" class="product">
         <div><h2>${blocked?offer.label:escape(offerTitle)}</h2><p class="product-intro">${escape(intro)}</p>
-        ${reviewDetails(l,g)}${detailsFor(l,g)}${blocked?'':`<p class="disclosure">${adLabel(l)} ${t.affiliate}</p>`}</div>
+        ${reviewDetails(l,g)}${detailsFor(l,g)}${deal(l,g)}${blocked?'':`<p class="disclosure">${adLabel(l)} ${t.affiliate}</p>`}</div>
         <div>${productCTA(g,l,over.cta||(top?network[l].check:t.buy),'detail_hero')}
           ${blocked?'':`<p class="product-note">${t.onLootbar} ${arrow}</p>`}</div>
       </section>
+      ${blocked&&!hasGuide?worksheet(l,g):''}
+      <details class="cost-tools"><summary>${network[l].compare} · ${escape(name)}</summary>${desk(l,g.slug)}</details>
       ${blocked?'':linkReason(t)}
       ${top&&!blocked?`<section class="steps"><h2>${t.how}</h2><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol></section>`:''}
     </div>
     ${faqs.length?faq(t,faqs):''}
     <section class="shell related"><h2>${t.related}</h2>
       <div class="game-grid">${related.map(x=>card(x,l,'related')).join('')}</div>
-    </section></main>`+footer(l)+(blocked||restricted?'':sticky(l,g));
+    </section></main>`+footer(l)+(blocked||restricted||g.slug==='wuthering-waves'||publishing.placement==='inline'?'':sticky(l,g));
   const page={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:origin+route(l,g),inLanguage:t.tag,
     mainEntity:{'@type':'Thing',name},breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
       {'@type':'ListItem',position:1,name:t.home,item:origin+'/'+l+'/'},{'@type':'ListItem',position:2,name,item:origin+route(l,g)}]}};
@@ -112,7 +125,7 @@ export function communityPage(l,origin,assets,ga){
   return head(l,c.help+' · SLG NEXUS',c.request,'community/',origin,assets,{ga})+
     header(l,{marketPath:'community/'})+helpSection(l)+footer(l)+'</body></html>';
 }
-export function privacy(l,origin,assets,ga){const t=locales[l];return head(l,t.privacy,t.privacyText,'privacy/',origin,assets,{ga})+header(l,{marketPath:'privacy/'})+`<main id="main" class="shell privacy"><h1>${t.privacy}</h1><p>${t.privacyText}</p><p>${t.affiliate}</p><button data-analytics-settings>${t.settings}</button></main>`+footer(l)+'</body></html>';}
+export function privacy(l,origin,assets,ga){const t=locales[l];return head(l,t.privacy,t.privacyText,'privacy/',origin,assets,{ga})+header(l,{marketPath:'privacy/'})+`<main id="main" class="shell privacy"><h1>${t.privacy}</h1><p>${t.privacyText}</p><p>${t.affiliate}</p><button data-analytics-settings>${t.settings}</button>${cookies(l)}${helpLink(l,'privacy','',copy[l].help)}</main>`+footer(l)+'</body></html>';}
 
 
 export function extraPage(l,key,games,origin,assets,ga) {
@@ -122,7 +135,7 @@ export function extraPage(l,key,games,origin,assets,ga) {
  let html='';
  if(directory)html=listing(l,games);
  if(key==='events'){
-   html=Object.entries(guideSources).filter(([,game])=>game.events?.length).map(([slug])=>
+   html=Object.entries(guideSources).filter(([,game])=>'events' in game&&game.events?.length).map(([slug])=>
      `<div class="event-group"><a href="/${l}/games/${slug}/#events" data-event-link>${escape(gameName(games.find(g=>g.slug===slug)||editorial[slug],l))} →</a>
      ${schedule(l,slug).replace('id="events"','id="events-'+slug+'"')}<a download href="/events/${slug}.ics">${t.remind} ↓</a> · ${remindLink(l,slug)}</div>`).join('');
    html+=links(l,['guides','top-up']);
@@ -130,8 +143,10 @@ export function extraPage(l,key,games,origin,assets,ga) {
  if(key==='top-up'){
    const available=checkedGames(games);
    html=`<p>${locales[l].whyText} ${locales[l].whyReturn}</p>${regionPicker(l)}
-   ${calculator(l)}<h2>${t.check}</h2><p>${locales[l].affiliate}</p>
-   <div class="offer-list">${available.map(g=>`<a data-offer-list data-excluded="${offerFor(g).excluded.join(',')}" data-review-until="${offerFor(g).expiresAt}" href="${route(l,g)}#offers">${escape(gameName(g,l))} →</a>`).join('')}</div>`;
+   ${compare(l)}<section id="choose-game"><h2>${t.check}</h2><p>${locales[l].affiliate}</p>
+   <label class="offer-filter">${locales[l].search}<input type="search" data-offer-search autocomplete="off"></label>
+   <p data-offer-empty role="status" hidden>${locales[l].noResults}</p>
+   <div class="offer-list">${available.map(g=>`<a data-offer-list data-alias="${escape([g.slug,g.name,...Object.values(g.names||{}),...(g.aliases||[])].join(' '))}" data-excluded="${offerFor(g).excluded.join(',')}" data-review-until="${offerFor(g).expiresAt}" href="${route(l,g)}#offers"><img src="${g.smallImage}" loading="lazy" alt="" width="36" height="36">${escape(gameName(g,l))} →</a>`).join('')}</div></section>`;
  }
  if(key==='terms'||key==='about')html=`<p>${key==='about'?t.editorial:t.termsBody}</p><h2>${c.help}</h2><p>${c.request}</p>
   <p>${locales[l].affiliate}</p>${helpLink(l,key,'',c.help+' →')}${links(l,['guides','events'])}`;
@@ -144,5 +159,6 @@ export function standalone(l,slug,origin,assets,ga){
  return head(l,title,reviewText(l,slug).about,path,origin,assets,{ga})+header(l,{slug})+
  `<main id="main" class="shell hub-section" data-game-page="${slug}"><a class="breadcrumb" href="/${l}/guides/">← ${network[l].guides}</a>
  <h1>${escape(title)}</h1>${saveButton(slug,l)}${reviewGame(l,slug)}${guide(l,slug)}${sourcesPanel(l,slug)}
+ <details class="cost-tools"><summary>${network[l].compare} · ${escape(name)}</summary>${desk(l,slug)}</details>
  ${links(l,['guides','events'])}</main>`+footer(l)+ld({'@context':'https://schema.org','@type':'Article',headline:title,url:origin+'/'+l+'/'+path,inLanguage:locales[l].tag,author:{'@type':'Organization',name:'Coupon Countdown'}})+'</body></html>';
 }

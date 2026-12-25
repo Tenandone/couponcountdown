@@ -23,7 +23,8 @@ function validateQuote(q,now,merchant){
   validate(/^[A-Z]{2}$/.test(q.country)&&/^[A-Z]{3}$/.test(q.currency));
   validate(/^[A-Za-z][A-Za-z0-9 /-]{0,32}$/.test(q.server)&&/^[a-z][a-z0-9_-]{0,20}$/.test(q.unit));
   validate(['standard','new','returning'].includes(q.audience)&&['card','wallet','bank','carrier','voucher'].includes(q.payment));
-  validate(Number.isSafeInteger(q.quantity)&&q.quantity>0&&/^[a-f0-9]{64}$/.test(q.sourceDigest));
+  validate(Number.isSafeInteger(q.quantity)&&q.quantity>0&&q.quantity<=1e9&&
+    typeof q.sourceDigest==='string'&&/^[a-f0-9]{64}$/.test(q.sourceDigest));
   const start=stamp(q.capturedAt),end=stamp(q.validUntil);
   validate(start<=now&&now<end&&end-start<=86400000);
   const money=[q.priceMicros,q.taxMicros,q.feeMicros,q.discountMicros,q.payableMicros];
@@ -47,7 +48,7 @@ export function compareQuotes(input,now=Date.now()){
     const p=input.promotion;
     strict(p,[...dimensions,'code','startsAt','endsAt','termsDigest','discountMicros']);
     validate(dimensions.every(k=>p[k]===b[k])&&p.code===b.code&&p.discountMicros===b.discountMicros);
-    validate(/^[a-f0-9]{64}$/.test(p.termsDigest)&&![a.sourceDigest,b.sourceDigest].includes(p.termsDigest));
+    validate(typeof p.termsDigest==='string'&&/^[a-f0-9]{64}$/.test(p.termsDigest)&&![a.sourceDigest,b.sourceDigest].includes(p.termsDigest));
     validate(stamp(p.startsAt)<=tb&&stamp(p.endsAt)>=stamp(b.validUntil));
   }else validate(input.promotion===null);
   return {mode:'local-review-only',publish:false,sourceAuthenticated:false,

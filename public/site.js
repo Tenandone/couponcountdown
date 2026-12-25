@@ -32,6 +32,22 @@ function refreshEligibility(){
       link.innerHTML=html;
     }
   }
+  for(const box of document.querySelectorAll('[data-deal]')){
+    const excluded=!!region&&box.dataset.excluded?.split(',').includes(region);
+    const market=box.querySelector('[data-deal-country]');
+    const currency=box.dataset.currencies?.split(',').find(x=>x.startsWith(region+':'))?.slice(3);
+    if(market)market.textContent=region?new Intl.DisplayNames([document.documentElement.lang||'en'],{type:'region'}).of(region)+(currency?' · '+currency:''):'';
+    const blocked=box.querySelector('[data-deal-blocked]');
+    if(blocked)blocked.hidden=!excluded;
+    let shown=false;
+    for(const row of box.querySelectorAll('[data-deal-offer]')){
+      const left=Date.parse(row.dataset.until)-Date.now();
+      row.hidden=!region||row.dataset.country!==region||excluded||!(left>0)||!document.querySelector('.product [data-outbound][href]');
+      if(!row.hidden){shown=true;wait=Math.min(wait,left);}
+    }
+    const note=box.querySelector('[data-deal-note]');
+    if(note)note.hidden=shown;
+  }
   return wait;
 }
 let reviewTimer;
@@ -47,9 +63,11 @@ for(const picker of regionOptions){
     region=picker.value;safeStore.set('cc-region',region);
     for(const el of regionOptions)el.value=region;
     scheduleReview();
+    changeCurrency();
     updateClocks();
     refreshImpressions();
     track('market_selected',dimensions());
+    if(granted())contentViews();
   });
 }
 scheduleReview();
@@ -84,12 +102,94 @@ for(const b of document.querySelectorAll('[data-save]'))b.addEventListener('clic
   track('game_saved',{...dimensions(),game:slug,saved:favorites.has(slug)?1:0});
 });
 drawDirectory();
+const compareUnits=document.querySelector('[data-currency]');
+function changeCurrency(){
+  const data=document.querySelector('#compare')?.dataset.currencies;
+  if(!compareUnits||!data)return;
+  const next=data.split('|').find(x=>x.startsWith(region+','))?.slice(3)||'';
+  if(![...document.querySelectorAll('[data-compare] input')].some(el=>el.value))compareUnits.value=next;
+}
+changeCurrency();
+const offerSearch=document.querySelector('[data-offer-search]');
+offerSearch?.addEventListener('input',()=>{
+  const parts=normalize(offerSearch.value).split(/\s+/);
+  let count=0;
+  for(const link of document.querySelectorAll('[data-offer-list]')){
+    link.hidden=!parts.every(x=>normalize(link.dataset.alias||link.textContent).includes(x));
+    if(!link.hidden)count++;
+  }
+  document.querySelector('[data-offer-empty]').hidden=!!count;
+});
+function openComparison(){
+  const panel=document.querySelector('.cost-tools');
+  if(panel&&location.hash==='#compare'){panel.open=true;document.querySelector('#compare')?.scrollIntoView?.();}
+}
+window.addEventListener('hashchange',openComparison);
+openComparison();
+for(const btn of document.querySelectorAll('[data-deal-copy]')){
+  btn.addEventListener('click',async()=>{
+    refreshEligibility();
+    if(!btn.closest('[data-deal-offer]')||btn.closest('[hidden]')||!btn.dataset.dealCopy)return;
+    try{
+      await navigator.clipboard.writeText(btn.dataset.dealCopy);
+      const before=btn.textContent;
+      btn.disabled=true;btn.textContent=btn.dataset.copied;
+      setTimeout(()=>{btn.textContent=before;btn.disabled=false;},2000);
+      track('discount_copy',dimensions());
+    }catch{btn.focus();}
+  });
+}
+const memory=document.querySelector('[data-memory]');
+const amounts=()=>[...document.querySelectorAll('[data-compare] input')];
+if(memory&&compareUnits){
+  const key='cc-units-v1:'+memory.dataset.memory;
+  const save=memory.querySelector('[data-keep]'),load=memory.querySelector('[data-recall]'),note=memory.querySelector('[role=status]');
+  const getSaved=()=>{
+    const v=safeStore.get(key);
+    if(!v||!Array.isArray(v.n)||v.n.length!==4||!v.n.every((n,i)=>Number.isFinite(n)&&n>=((i%2)?0.000001:0)&&n<=1e9))return;
+    if(![...compareUnits.options].some(o=>o.value&&o.value===v.currency)||!Number.isFinite(v.at)||v.at>Date.now())return;
+    return v;
+  };
+  const update=()=>{
+    const state=getSaved();
+    load.hidden=!state;
+    save.disabled=!compareUnits.value||amounts().some(el=>!el.validity.valid);
+    note.textContent=state?state.currency+' · '+new Date(state.at).toLocaleString(document.documentElement.lang||'en'):'';
+  };
+  update();
+  for(const el of [...amounts(),compareUnits])el.addEventListener('input',update);
+  compareUnits.addEventListener('change',update);
+  save.addEventListener('click',()=>{
+    update();if(save.disabled)return;
+    const at=Date.now();
+    safeStore.set(key,{at,currency:compareUnits.value,n:amounts().map(el=>el.valueAsNumber)});
+    update();
+    note.textContent=getSaved()?.at===at?memory.dataset.ok+' · '+note.textContent:memory.dataset.fail;
+  });
+  load.addEventListener('click',()=>{
+    const v=getSaved();if(!v)return;
+    compareUnits.value=v.currency;
+    amounts().forEach((el,i)=>{el.value=String(v.n[i]);el.dispatchEvent(new Event('input',{bubbles:true}));});
+    update();
+  });
+}
+function calculateDifference(){
+  const vals=[...document.querySelectorAll('[data-compare]')].map(group=>{
+    const [a,b]=group.querySelectorAll('input');
+    return a.validity.valid&&b.validity.valid?a.valueAsNumber/b.valueAsNumber:NaN;
+  });
+  const diff=document.querySelector('[data-difference]'),v=vals[0]-vals[1];
+  const currency=compareUnits?.value;
+  if(diff)diff.value=Number.isFinite(v)?(v===0?'A = B':(v<0?'A < B':'B < A')+' · '+new Intl.NumberFormat(document.documentElement.lang||'en',{maximumSignificantDigits:7,...(currency?{style:'currency',currency,currencyDisplay:'code'}:{})}).format(Math.abs(v))):'—';
+}
+compareUnits?.addEventListener('change',calculateDifference);
 for(const group of document.querySelectorAll('[data-compare]')){
   const [cost,units]=group.querySelectorAll('input');
   group.addEventListener('input',()=>{
     const result=cost.valueAsNumber/units.valueAsNumber;
     const ok=cost.validity.valid&&units.validity.valid&&Number.isFinite(result);
     group.querySelector('output').value=ok?new Intl.NumberFormat(document.documentElement.lang||'en',{maximumSignificantDigits:7}).format(result):'—';
+    calculateDifference();
     if(ok&&!group.dataset.calculated){
       group.dataset.calculated='1';track('calculator_used',{...dimensions(),calculator:'unit_cost'});
     }
@@ -110,9 +210,14 @@ function runExperiment(){
   const id=body.dataset.experiment;
   const local=['127.0.0.1','localhost'].includes(location.hostname);
   const request=local?new URLSearchParams(location.search).get('test'):'';
-  const [test,choice]=/^(E01|E02|E03|E37)_[AB]$/.test(request||'')?request.split('_'):[id,null];
-  const target=['E02','E37'].includes(test)?document.querySelector('.detail-main .product'):document.querySelector('.dispatch');
-  if(!target||!['E01','E02','E03','E37'].includes(test)||['E02','E37'].includes(test)&&!target.querySelector('[data-outbound]'))return;
+  const [test,choice]=/^(E01|E02|E03|E22|E37|E38|E39|E40|E41)_[AB]$/.test(request||'')?request.split('_'):[id,null];
+  if(!choice&&body.dataset.testStart&&!(Date.parse(body.dataset.testStart)<=Date.now()&&Date.now()<Date.parse(body.dataset.testUntil)))return;
+  const selectors={E01:'.dispatch',E02:'.detail-main .product',E03:'.dispatch',E22:'.save-game',E37:'.detail-main .product',E38:'.fresh',E39:'#choose-game',E40:'.product .region-picker',E41:'[data-deal-note]'};
+  if(!Object.hasOwn(selectors,test))return;
+  const target=document.querySelector(selectors[test]);
+  if(!target||['E02','E37','E40','E41'].includes(test)&&!document.querySelector('.product [data-outbound][href]'))return;
+  if(test==='E02'&&!document.querySelector('.faq'))return;
+  if(test==='E39'&&!document.querySelector('[data-offer-list][href]'))return;
   experiment=test;
   const key='cc-'+test;
   variant=choice||safeStore.get(key);
@@ -133,6 +238,12 @@ function runExperiment(){
         keyedLinks.set(link,[link.getAttribute('href'),link.innerHTML]);
       }
     }
+    if(test==='E22'||test==='E40'||test==='E41')target.classList.add('focus-choice');
+    if(test==='E38'){
+      const row=target.querySelector('[data-recommend]');
+      if(row?.children.length>1)row.prepend(row.children[1]);
+    }
+    if(test==='E39')document.querySelector('#compare')?.before(target);
     if(test==='E03')target.querySelector('.utility a[href$="/events/"]')?.classList.add('featured');
   }
   track('experiment_view',dimensions());
@@ -187,8 +298,10 @@ if(body.dataset.root==='true'){
   const saved=safeStore.get('cc-locale');
   for(const a of document.querySelectorAll('[data-language]')){
     const next=new URL(a.href);
-    next.search=location.search;
-    next.hash=location.hash;
+    for(const [k,v] of new URLSearchParams(location.search)){
+      if(/^utm_(source|medium|campaign|content|term)$/.test(k)&&/^[a-z0-9_-]{1,64}$/i.test(v))next.searchParams.set(k,v);
+    }
+    if(/^#[a-z-]{1,32}$/i.test(location.hash))next.hash=location.hash;
     a.href=next.href;
     if(a.dataset.language===saved)a.classList.add('preferred');
   }
@@ -237,6 +350,14 @@ function expireInvite(){
 }
 expireInvite();
 
+for(const event of document.querySelectorAll('[data-timer]')){
+  if(event.classList.contains('code')||!body.dataset.localLabel)continue;
+  const fmt=new Intl.DateTimeFormat(document.documentElement.lang||'en',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
+  const localTime=document.createElement('small');
+  localTime.className='local-time';
+  localTime.textContent=body.dataset.localLabel+' · '+[event.dataset.start,event.dataset.end].map(x=>fmt.format(new Date(x))).join(' → ');
+  event.append(localTime);
+}
 const timed=[...document.querySelectorAll('[data-timer]')];
 function updateClocks(){
   const now=Date.now();
@@ -309,16 +430,17 @@ function forward(name,params){
 function enableAnalytics(){
   if(analyticsReady||!granted()||!/^G-[A-Z0-9]+$/.test(body.dataset.ga||''))return;
   analyticsReady=true;
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
   gtag('js',new Date());
   gtag('config',body.dataset.ga,{page_location:location.origin+location.pathname,page_referrer:(()=>{try{return new URL(document.referrer).origin}catch{return ''}})(),send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false});
   const script=document.createElement('script');
   script.async=true;
   script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(body.dataset.ga);
-  if(location.hostname==='couponcountdown.com'||new URLSearchParams(location.search).get('qa')==='1'&&location.hostname==='127.0.0.1')document.head.append(script);
-  if(view&&!viewSent){
-    forward(view.name,view.params);
-    viewSent=true;
+  if(location.hostname==='couponcountdown.com'&&!navigator.webdriver)document.head.append(script);
+  else if(location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).get('qa')==='1'){
+    script.type='application/x-cc-test';document.head.append(script);
   }
+
 }
 function track(name,params){
   const isView=name==='hub_view'||name==='market_page_view';
@@ -365,18 +487,50 @@ function refreshImpressions(){
   stopImpressions();
   observeImpressions();
 }
+const observedViews=new Set();
+let contentObserver;
+function contentViews(){
+  const once=(event,params={})=>{
+    if(granted()&&!observedViews.has(event)){
+      observedViews.add(event);
+      track(event,{...dimensions(),...params});
+    }
+  };
+  if(document.querySelector('[data-game-page]'))once('game_detail_view');
+  if(document.querySelector('[data-offer-search]'))once('topup_guide_view');
+  if(!('IntersectionObserver' in window)||document.hidden)return;
+  contentObserver??=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(!isIntersecting||!granted()||document.hidden)continue;
+      if(target.matches('[data-events]'))once('event_view');
+      if(target.matches('[data-deal]')&&document.querySelector('.product [data-outbound][href]'))once('topup_product_view');
+    }
+  });
+  for(const elem of document.querySelectorAll('[data-events], [data-deal]'))contentObserver.observe(elem);
+}
+document.addEventListener('visibilitychange',()=>{if(granted()&&!document.hidden)contentViews();});
 function syncConsent(){
   if(granted()){
     window['ga-disable-'+body.dataset.ga]=false;
     if(analyticsReady)gtag('consent','update',{analytics_storage:'granted'});
     enableAnalytics();
     runExperiment();
+    if(analyticsReady&&view&&!viewSent){forward(view.name,{...view.params,...dimensions()});viewSent=true;}
+    contentViews();
     observeImpressions();
   }else{
     stopImpressions();
+    contentObserver?.disconnect();
     if(analyticsReady){
       window['ga-disable-'+body.dataset.ga]=true;
       gtag('consent','update',{analytics_storage:'denied'});
+      for(const part of document.cookie.split(';')){
+        const name=part.trim().split('=')[0];
+        if(/^_ga(?:_[A-Za-z0-9]+)?$/.test(name)){
+          document.cookie=name+'=; Max-Age=0; Path=/';
+          if(location.hostname==='couponcountdown.com')document.cookie=name+'=; Max-Age=0; Path=/; Domain=couponcountdown.com';
+        }
+      }
     }
   }
 }
@@ -401,6 +555,9 @@ function click(event){
     refreshEligibility();
     if(!a.hasAttribute('href')){event.preventDefault();return;}
   }
+  if(a.dataset.pick)track('recommendation_click',{...dimensions(),game:a.dataset.pick});
+  if(a.hasAttribute('data-offer-list'))track('product_select',{...dimensions(),game:a.pathname.split('/')[3]});
+  if(a.hash==='#offers')track('product_intent',{...dimensions(),game:a.pathname.split('/')[3]});
   if(a.hasAttribute('data-event-link')||a.pathname?.endsWith('/events/'))track('event_open',{...dimensions(),cta_position:a.hasAttribute('data-event-link')?'calendar':'navigation'});
   if(a.dataset.resource==='partner'||['kingshotdata.kr','tilessurvive.net'].includes(a.hostname)){
     track('guide_site_click',{...dimensions(),target_host:a.hostname,cta_position:a.dataset.resource||'contact'});

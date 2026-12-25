@@ -46,14 +46,15 @@ test('all eight locales render real-response values, KST timestamp, and hide on 
 });
 test('each full-page navigation initializes page_view once; redirect stubs never initialize GA',async()=>{
  const source=await fs.readFile('public/site.js','utf8');
- for(const route of ['ko/','en/','en/games/tiles-survive/','en/markets/','en/markets/bitcoin/','en/markets/weeks/2026-09-21/']){
+ // The root is a navigable language selector with a consent prompt.
+ for(const route of ['','ko/','en/','en/games/tiles-survive/','en/markets/','en/markets/bitcoin/','en/markets/weeks/2026-09-21/']){
   const dom=new JSDOM(await fs.readFile('dist/'+route+'index.html','utf8'),{url:'https://couponcountdown.com/'+route,runScripts:'outside-only'});try{
    const w=dom.window;w.matchMedia=()=>({matches:true});w.localStorage.setItem('cc-consent',JSON.stringify('yes'));w.eval(source);
    w.document.querySelector('[data-consent="yes"]')?.click();
    assert.equal(w.dataLayer.filter(x=>x[0]==='config'&&x[2].send_page_view===true).length,1,route);assert.equal(w.dataLayer.filter(x=>x[0]==='event'&&x[1]==='page_view').length,0,route);
   }finally{dom.window.close();}
  }
- for(const route of ['','wos/','kingshot/'])assert.ok(!(await fs.readFile('dist/'+route+'index.html','utf8')).includes('data-ga='));
+ for(const route of ['wos/','kingshot/'])assert.ok(!(await fs.readFile('dist/'+route+'index.html','utf8')).includes('data-ga='));
 });
 
 test('the public snapshot retains only actual counts and allowlisted metadata',()=>{

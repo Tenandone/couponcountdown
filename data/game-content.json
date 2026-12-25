@@ -78,15 +78,102 @@
   "pubg": {
     "names": {
       "en": "PUBG MOBILE",
-      "ko": "배틀그라운드"
+      "ko": "배틀그라운드 모바일",
+      "ja": "PUBG MOBILE",
+      "zh-tw": "PUBG MOBILE"
     },
     "aliases": [
       "pubgm",
       "pubg mobile",
       "배그",
-      "배틀그라운드"
+      "배틀그라운드",
+      "PUBGM",
+      "PUBG UC",
+      "배그 모바일",
+      "絕地求生M"
     ],
-    "content": {}
+    "content": {
+      "ko": {
+        "title": "배틀그라운드 모바일 코드 교환과 UC 미지급 확인",
+        "h1": "배틀그라운드 모바일 코드 교환과 UC 미지급 확인",
+        "faq": [
+          [
+            "인증 코드에 이벤트 코드를 입력해도 되나요?",
+            "아니요. 이벤트 코드는 Redemption code, 화면의 보안 문자는 Verification Code에 입력합니다."
+          ]
+        ]
+      },
+      "en": {
+        "title": "PUBG MOBILE redemption codes and missing UC",
+        "h1": "PUBG MOBILE redemption codes and missing UC",
+        "faq": [
+          [
+            "Does the event code go in Verification Code?",
+            "Use Redemption code for the event key. Verification Code is reserved for the on-screen security check."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "PUBG MOBILEのコード交換とUC未反映の確認",
+        "h1": "PUBG MOBILEのコード交換とUC未反映の確認",
+        "faq": [
+          [
+            "Verification Codeにイベントコードを入れますか？",
+            "イベントコードはRedemption code欄に入力します。Verification Codeは画面の認証用です。"
+          ]
+        ]
+      },
+      "zh-tw": {
+        "title": "PUBG MOBILE 序號兌換與 UC 未入帳處理",
+        "h1": "PUBG MOBILE 序號兌換與 UC 未入帳處理",
+        "faq": [
+          [
+            "要把活動序號填入 Verification Code 嗎？",
+            "活動序號填在 Redemption code，Verification Code 只用於輸入畫面上的驗證碼。"
+          ]
+        ]
+      },
+      "es-419": {
+        "title": "PUBG MOBILE: canje de códigos y recargas de UC pendientes",
+        "h1": "PUBG MOBILE: canje de códigos y recargas de UC pendientes",
+        "faq": [
+          [
+            "¿En qué campo va el código del evento?",
+            "Ingresa la clave en Redemption code. Verification Code se usa para la verificación de pantalla."
+          ]
+        ]
+      },
+      "es-es": {
+        "title": "PUBG MOBILE: canjear códigos y comprobar UC pendientes",
+        "h1": "PUBG MOBILE: canjear códigos y comprobar UC pendientes",
+        "faq": [
+          [
+            "¿Es la clave del evento el código de verificación?",
+            "Introduce la clave del evento en Redemption code. El campo Verification Code sirve para la comprobación de seguridad."
+          ]
+        ]
+      },
+      "pt-br": {
+        "title": "PUBG MOBILE: códigos e recarga de UC pendente",
+        "h1": "PUBG MOBILE: códigos e recarga de UC pendente",
+        "faq": [
+          [
+            "Onde coloco o código do evento?",
+            "Use Redemption code para a chave do evento e Verification Code para a verificação da tela."
+          ]
+        ]
+      },
+      "ru": {
+        "title": "PUBG MOBILE: активация кодов и задержка UC",
+        "h1": "PUBG MOBILE: активация кодов и задержка UC",
+        "faq": [
+          [
+            "Куда вводить код события?",
+            "Для кода события используйте Redemption code. Поле Verification Code предназначено для проверки с экрана."
+          ]
+        ]
+      }
+    }
   },
   "whiteout-survival": {
     "names": {
@@ -137,9 +224,92 @@
     "aliases": [
       "니케",
       "ニケ",
-      "妮姬"
+      "妮姬",
+      "NIKKE",
+      "NIKKE gems"
     ],
-    "content": {}
+    "content": {
+      "ko": {
+        "title": "니케 CD 키 입력과 모집 티켓·30일 상품 확인",
+        "h1": "니케 CD 키 입력과 모집 티켓·30일 상품 확인",
+        "faq": [
+          [
+            "오늘 다섯 번 투표하면 모집 티켓도 다섯 장인가요?",
+            "아닙니다. 4주년 창작 공모전은 일일 투표를 마친 날마다 1장씩, 전체 2장이 한도입니다. 이미 2장을 받았다면 투표를 더 해도 티켓은 추가되지 않습니다."
+          ]
+        ]
+      },
+      "en": {
+        "title": "NIKKE CD keys, Recruit Vouchers and 30-day packs",
+        "h1": "NIKKE CD keys, Recruit Vouchers and 30-day packs",
+        "faq": [
+          [
+            "Do five votes earn five Recruit Vouchers?",
+            "The anniversary contest counts days, not votes. Finish voting on two different days to reach the two-voucher limit. Check the signed-in account’s mailbox before reporting a missing voucher."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "NIKKEのCDキー交換・募集チケットと30日商品",
+        "h1": "NIKKEのCDキー交換・募集チケットと30日商品",
+        "faq": [
+          [
+            "1日で5票すべて投じると募集チケットも5枚ですか？",
+            "投票を完了した日に1枚です。上限の2枚を受け取るには別の日にも投票を完了し、参加したアカウントのメールを確認してください。"
+          ]
+        ]
+      },
+      "zh-tw": {
+        "title": "妮姬序號兌換、招募券與 30 天方案",
+        "h1": "妮姬序號兌換、招募券與 30 天方案",
+        "faq": [
+          [
+            "同一天投滿 5 票能拿 5 張招募券嗎？",
+            "完成當日投票只能拿 1 張，要在不同兩天完成投票才可達到 2 張上限。領滿後繼續投票不會再增加招募券。"
+          ]
+        ]
+      },
+      "es-419": {
+        "title": "NIKKE: canje de claves, boletos y paquetes de 30 días",
+        "h1": "NIKKE: canje de claves, boletos y paquetes de 30 días",
+        "faq": [
+          [
+            "¿Recibo cinco boletos por votar cinco veces hoy?",
+            "El premio se cuenta por día. Para llegar al límite de dos boletos, completa la votación en dos días distintos y revisa el correo de la cuenta participante."
+          ]
+        ]
+      },
+      "es-es": {
+        "title": "NIKKE: claves, vales y lotes de 30 días",
+        "h1": "NIKKE: claves, vales y lotes de 30 días",
+        "faq": [
+          [
+            "¿Dan cinco vales por emitir cinco votos en un día?",
+            "El concurso concede un vale por jornada de votación completada. Para conseguir los dos, participa en dos días distintos. Una vez alcanzado el límite, no se entregan más."
+          ]
+        ]
+      },
+      "pt-br": {
+        "title": "NIKKE: códigos, vouchers e pacotes de 30 dias",
+        "h1": "NIKKE: códigos, vouchers e pacotes de 30 dias",
+        "faq": [
+          [
+            "Cinco votos hoje rendem cinco vouchers?",
+            "A premiação é diária. Conclua a votação em dois dias diferentes para atingir o limite de dois vouchers. Verifique o correio da conta usada na votação."
+          ]
+        ]
+      },
+      "ru": {
+        "title": "NIKKE: активация ключей и наборы на 30 дней",
+        "h1": "NIKKE: активация ключей и наборы на 30 дней",
+        "faq": [
+          [
+            "Дадут ли пять талонов за пять голосов в один день?",
+            "За день можно получить один талон. Для двух талонов завершите голосование в два разных дня. После этого новые голоса не увеличат награду."
+          ]
+        ]
+      }
+    }
   },
   "brawl-stars": {
     "names": {
@@ -188,17 +358,106 @@
   },
   "wuthering-waves": {
     "names": {
-      "en": "Wuthering Waves(WuWa)",
-      "ko": "명조:워더링 웨이브",
+      "en": "Wuthering Waves",
+      "ko": "명조: 워더링 웨이브",
       "ja": "鳴潮",
       "zh-tw": "鳴潮"
     },
     "aliases": [
       "wuwa",
       "명조",
-      "鳴潮"
+      "鳴潮",
+      "Wuthering Waves(WuWa)",
+      "명조:워더링 웨이브",
+      "WuWa",
+      "Lunite",
+      "Astrite",
+      "달빛 관측 카드",
+      "月相",
+      "Lunita"
     ],
-    "content": {}
+    "content": {
+      "ko": {
+        "title": "명조 리딤코드와 달빛 관측 카드 보상 계산",
+        "h1": "명조 리딤코드와 달빛 관측 카드 보상 계산",
+        "faq": [
+          [
+            "일일 보상을 20번 받았다면 별의 소리는 얼마인가요?",
+            "90개씩 20번이면 1,800개입니다. 처음 받은 달빛 300개는 다른 재화이므로 이 계산에서 제외합니다."
+          ]
+        ]
+      },
+      "en": {
+        "title": "Wuthering Waves codes and Lunite Subscription rewards",
+        "h1": "Wuthering Waves codes and Lunite Subscription rewards",
+        "faq": [
+          [
+            "How many Astrites do 20 daily claims add up to?",
+            "Twenty claims at 90 each give 1,800 Astrites. Keep the separate 300 Lunites out of the Astrite total."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "鳴潮の交換コードと月相観測パスの報酬計算",
+        "h1": "鳴潮の交換コードと月相観測パスの報酬計算",
+        "faq": [
+          [
+            "星声を20回分受け取ると何個になりますか？",
+            "90個を20回で星声1,800個です。最初の月相300個は別の通貨として記録してください。"
+          ]
+        ]
+      },
+      "zh-tw": {
+        "title": "鳴潮兌換碼與月相觀測卡獎勵試算",
+        "h1": "鳴潮兌換碼與月相觀測卡獎勵試算",
+        "faq": [
+          [
+            "已領取 20 次每日獎勵，共有多少星聲？",
+            "每次 90 星聲，20 次共 1,800 星聲。開通時領到的 300 月相應另外計算。"
+          ]
+        ]
+      },
+      "es-419": {
+        "title": "Wuthering Waves: códigos y recompensas de Lunita",
+        "h1": "Wuthering Waves: códigos y recompensas de Lunita",
+        "faq": [
+          [
+            "¿Cuántas Astritas suman 20 entregas diarias?",
+            "Son 1800 Astritas a razón de 90 por día. Deja las 300 Lunitas iniciales fuera de esa suma."
+          ]
+        ]
+      },
+      "es-es": {
+        "title": "Wuthering Waves: códigos y suscripción de Lunita",
+        "h1": "Wuthering Waves: códigos y suscripción de Lunita",
+        "faq": [
+          [
+            "¿Cuántas Astritas consigo al recoger 20 entregas?",
+            "A 90 por entrega, el resultado es de 1800 Astritas. Las 300 Lunitas iniciales se contabilizan por separado."
+          ]
+        ]
+      },
+      "pt-br": {
+        "title": "Wuthering Waves: códigos e Assinatura de Lunita",
+        "h1": "Wuthering Waves: códigos e Assinatura de Lunita",
+        "faq": [
+          [
+            "Quanto rendem 20 resgates diários de Astritas?",
+            "São 90 por dia, ou seja, 1.800 Astritas em 20 resgates. As 300 Lunitas iniciais ficam fora dessa conta."
+          ]
+        ]
+      },
+      "ru": {
+        "title": "Wuthering Waves: коды и награды подписки Lunite",
+        "h1": "Wuthering Waves: коды и награды подписки Lunite",
+        "faq": [
+          [
+            "Сколько Astrite дадут за 20 дней получения наград?",
+            "За 20 начислений по 90 получится 1800 Astrite. Первоначальные 300 Lunite учитываются отдельно."
+          ]
+        ]
+      }
+    }
   },
   "arknights-endfield": {
     "names": {
@@ -1266,10 +1525,98 @@
   "sword-of-justice": {
     "names": {
       "en": "Sword of Justice",
-      "ko": "역수한"
+      "ko": "역수한 · Sword of Justice",
+      "ja": "Sword of Justice",
+      "zh-tw": "逆水寒 · Sword of Justice"
     },
-    "aliases": [],
-    "content": {}
+    "aliases": [
+      "역수한",
+      "逆水寒",
+      "Ornate Jade",
+      "SOJ"
+    ],
+    "content": {
+      "ko": {
+        "title": "역수한 글로벌판 보상 코드와 Ornate Jade 구분",
+        "h1": "역수한 글로벌판 보상 코드와 Ornate Jade 구분",
+        "faq": [
+          [
+            "동남아판의 재화 설명을 북미 이벤트에도 적용할 수 있나요?",
+            "지역별 공지를 따로 확인하세요. 북미 2.1.2 공지는 누적 충전 기준을 단계별로 구분합니다. 동남아판의 재화 종류 설명만으로 북미 혜택을 확정할 수 없습니다."
+          ]
+        ]
+      },
+      "en": {
+        "title": "Sword of Justice codes and Ornate Jade types",
+        "h1": "Sword of Justice codes and Ornate Jade types",
+        "faq": [
+          [
+            "Do SEA currency rules confirm a North American bonus?",
+            "Check the NA event notice first. Version 2.1.2 describes cumulative spending tiers. A SEA currency guide alone cannot establish eligibility for those rewards."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "Sword of JusticeのコードとOrnate Jadeの違い",
+        "h1": "Sword of JusticeのコードとOrnate Jadeの違い",
+        "faq": [
+          [
+            "東南アジア版の案内だけで北米のボーナスを判断できますか？",
+            "北米版2.1.2の告知には累計チャージの段階があります。対象期間と条件を北米版のお知らせで確認してください。"
+          ]
+        ]
+      },
+      "zh-tw": {
+        "title": "逆水寒國際版序號與 Ornate Jade 差異",
+        "h1": "逆水寒國際版序號與 Ornate Jade 差異",
+        "faq": [
+          [
+            "可直接用東南亞版公告判斷北美版加贈嗎？",
+            "北美版 2.1.2 公告有累計儲值門檻。請另外查閱北美活動期間及各階段條件，不能只看東南亞版貨幣說明。"
+          ]
+        ]
+      },
+      "es-419": {
+        "title": "Sword of Justice: canje y tipos de Ornate Jade",
+        "h1": "Sword of Justice: canje y tipos de Ornate Jade",
+        "faq": [
+          [
+            "¿La guía de SEA confirma el bono de NA?",
+            "Consulta el aviso 2.1.2 de Norteamérica. Ahí se indican niveles por recarga acumulada. Revisa la vigencia y las condiciones para tu servidor."
+          ]
+        ]
+      },
+      "es-es": {
+        "title": "Sword of Justice: códigos y tipos de Ornate Jade",
+        "h1": "Sword of Justice: códigos y tipos de Ornate Jade",
+        "faq": [
+          [
+            "¿Se aplican las condiciones de SEA a los bonos de NA?",
+            "El aviso 2.1.2 para Norteamérica describe tramos de recarga acumulada. Consulta las fechas y requisitos de cada tramo en el servidor correspondiente."
+          ]
+        ]
+      },
+      "pt-br": {
+        "title": "Sword of Justice: códigos e tipos de Ornate Jade",
+        "h1": "Sword of Justice: códigos e tipos de Ornate Jade",
+        "faq": [
+          [
+            "As regras de SEA confirmam os bônus de NA?",
+            "O comunicado 2.1.2 da América do Norte prevê faixas de recarga acumulada. Verifique o período e as regras de cada faixa no servidor correto."
+          ]
+        ]
+      },
+      "ru": {
+        "title": "Sword of Justice: коды и виды Ornate Jade",
+        "h1": "Sword of Justice: коды и виды Ornate Jade",
+        "faq": [
+          [
+            "Подходят ли правила SEA для бонусов сервера NA?",
+            "В североамериканском объявлении 2.1.2 указаны пороги суммарного пополнения. Сверьте сроки и условия со своим сервером."
+          ]
+        ]
+      }
+    }
   },
   "ea-sports-fc-mobile-soccer-26": {
     "names": {

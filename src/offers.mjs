@@ -1,6 +1,7 @@
 import catalog from '../data/catalog.json' with {type:'json'};
 import launch from '../data/launch-link-verification.json' with {type:'json'};
 import policy from '../data/offers.json' with {type:'json'};
+import deals from '../data/deals.json' with {type:'json'};
 import {availability,underMaintenance} from './availability.mjs';
 
 const DAY=86400000;
@@ -21,6 +22,8 @@ const evidence=new Map(launch.items.map(g=>[g.slug,g]));
 
 export function matchesReferral(g,destination) {
   if(!g||typeof g.url!=='string'||typeof destination!=='string')return false;
+  if(!/^[a-z0-9-]+$/.test(g.slug)||!['top-up','game-key','gift-card'].includes(g.category)||
+    canonical.get(g.slug)?.url!==g.url)return false;
   if(g.url!=='https://www.lootbar.com/ko/shop/ten/'+g.category+'/'+g.slug)return false;
   if(destination===g.url)return true;
   // The original Sep browser capture sometimes converted the storefront into this exact campaign.
@@ -66,7 +69,7 @@ export function createOfferAdapter({provider,products,lookup,verify,publicSource
     const start=dayStamp(p.checkedAt),stop=Date.parse(p.expiresAt);
     if(!/^20\d\d-\d\d-\d\dT00:00:00\+09:00$/.test(p.expiresAt)||
       stop!==dayStamp(p.expiresAt.slice(0,10))||!(start<=now&&now<stop&&stop-start<=14*DAY))return reject('expired-review');
-    if(region&&!/^[A-Z]{2}$/.test(region))return reject('invalid-country');
+    if(region&&(!/^[A-Z]{2}$/.test(region)||!Object.hasOwn(deals.countryReferences,region)))return reject('invalid-country');
     if(excludedRegion)return reject('excluded-server','restricted');
     if(p.state==='restricted'&&!excluded.length)return reject('missing-exclusions');
     return {...base,state:p.state,reason:p.reason,enabled:true,url:g.url};

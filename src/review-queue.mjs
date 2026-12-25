@@ -10,7 +10,11 @@ const hosts={
   'crimson-desert':['crimsondesert.pearlabyss.com'],
   'summoners-war':['www.withhive.com','m.withhive.com'],
   'dead-by-daylight':['deadbydaylight.com','support.deadbydaylight.com'],
-  'arc-raiders':['arcraiders.com']
+  'arc-raiders':['arcraiders.com'],
+  'nikke':['nikke-en.com'],
+  'wuthering-waves':['wutheringwaves.kurogames.com'],
+  'pubg':['www.pubgmobile.com'],
+  'sword-of-justice':['www.swordofjustice.com']
 };
 const timestamp=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?(?:Z|[+-]\d\d:\d\d)$/.test(s)&&Number.isFinite(Date.parse(s));
 export const permittedSource=(slug,url)=>{

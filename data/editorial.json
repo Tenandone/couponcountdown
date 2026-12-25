@@ -1144,5 +1144,278 @@
       }
     },
     "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "nikke": {
+    "name": "GODDESS OF VICTORY: NIKKE",
+    "sources": [
+      {
+        "label": "NIKKE · 4th Anniversary",
+        "url": "https://nikke-en.com/events/4thcreatorcontestvoting/index.html"
+      },
+      {
+        "label": "App Store · US · Level Infinite",
+        "url": "https://apps.apple.com/us/app/goddess-of-victory-nikke/id1585915174"
+      },
+      {
+        "label": "NIKKE.GG · Community guide",
+        "url": "https://nikke.gg/cd-keys-guide/"
+      }
+    ],
+    "text": {
+      "ko": {
+        "about": "니케 4주년 창작 공모전 투표 보상은 계정으로 받습니다. 게임에 로그인한 지휘관이 직접 투표해야 하며 공용 쿠폰은 없습니다.",
+        "tip": "하루 5표는 같은 작품에 모으거나 여러 작품에 나눌 수 있습니다. 일일 투표를 마치면 하루에 모집 티켓 1장, 행사 전체에서 최대 2장을 받습니다. 우편은 30일 안에 수령하세요.",
+        "redeem": "별도 CD 키를 받았다면 1-4 스테이지를 완료한 뒤 로비 오른쪽 위 공지에서 이벤트 공지와 CD-Key Redemption Portal을 찾으세요. 키 등록 후 로비로 돌아와 우편을 확인하세요.",
+        "payment": "미국 App Store에는 30-Day Supply와 30-Day Upgrade Supply가 각각 등록돼 있습니다. 상품명과 보상 구성을 먼저 대조하세요. 한국 계정이라도 실제 플레이 서버가 KR인지 Global인지 확인한 뒤 같은 서버의 표시 금액과 통화를 비교하세요."
+      },
+      "en": {
+        "about": "The NIKKE fourth-anniversary creator vote rewards your signed-in game account. There is no shared redemption code for voting.",
+        "tip": "Split your five daily votes among entries or give them all to one work. Completing the daily vote earns one Recruit Voucher, with a two-voucher cap for the whole event. Claim the mail within 30 days.",
+        "redeem": "For a separate CD key, clear Stage 1-4 and open Notices at the top right of the lobby. Find the CD-Key Redemption Portal under Event Notice, submit the key, then return to the lobby mailbox.",
+        "payment": "The US App Store lists 30-Day Supply and 30-Day Upgrade Supply separately. Compare the contents and the final total in the same currency. A North American player may have a character on Global, so check the actual server before selecting NA."
+      },
+      "ja": {
+        "about": "『勝利の女神：NIKKE』4周年のクリエイター投票は、ログインしたゲームアカウントで参加します。投票報酬に共通コードはありません。",
+        "tip": "1日5票を同じ作品にまとめても複数の作品に分けても構いません。投票を完了すると募集チケットは1日1枚、期間中は合計2枚までです。メールは30日以内に受け取りましょう。",
+        "redeem": "別途CDキーを持っている場合は、ステージ1-4をクリアし、ロビー右上のお知らせからイベント告知の「CD-Key Redemption Portal」を開きます。登録後はロビーのメールを確認します。",
+        "payment": "米国のApp Storeでは30-Day Supplyと30-Day Upgrade Supplyは別商品です。日本語表示でもサーバーがJPとは限りません。プレイ中のサーバー、特典の内訳、円建ての最終金額を確認してください。"
+      },
+      "zh-tw": {
+        "about": "《勝利女神：妮姬》四週年創作大賽投票需登入遊戲帳號。投票獎勵直接發給參與帳號，沒有通用兌換碼。",
+        "tip": "每天有 5 票，可集中投給同一件作品，也可分開投。完成當日投票可獲得 1 張招募券，活動期間最多 2 張。信件請在 30 天內領取。",
+        "redeem": "另有 CD Key 時，通過關卡 1-4 後，在大廳右上角的公告中找到活動公告，開啟「CD-Key Redemption Portal」。輸入序號後回大廳查收信件。",
+        "payment": "美國 App Store 分別列出 30-Day Supply 和 30-Day Upgrade Supply。請先核對內容與角色所在伺服器。若清單沒有你的伺服器，請勿改選其他區。比較時以同一幣別的結帳總額為準。"
+      },
+      "es-419": {
+        "about": "En la votación del cuarto aniversario de NIKKE, inicia sesión con la cuenta de juego que recibirá el premio. La votación no usa un código compartido.",
+        "tip": "Puedes repartir tus cinco votos diarios o dárselos a una sola obra. Al completar la votación del día recibes un boleto de reclutamiento, con un máximo de dos en todo el evento. Recoge el correo en 30 días.",
+        "redeem": "Si recibiste una clave aparte, supera la etapa 1-4. Abre los avisos en la esquina superior derecha del lobby, busca CD-Key Redemption Portal en los avisos de eventos, ingresa la clave y revisa el buzón.",
+        "payment": "La App Store de EE. UU. distingue entre 30-Day Supply y 30-Day Upgrade Supply. Verifica el contenido, el servidor del personaje y la moneda final. En México, confirma si el importe aparece en MXN o USD antes de comparar."
+      },
+      "es-es": {
+        "about": "Participa en la votación del cuarto aniversario de NIKKE con la cuenta de juego donde quieras recibir el premio. No hay un código común para votar.",
+        "tip": "Puedes distribuir tus cinco votos diarios entre varias obras o concentrarlos en una sola. Al completar la votación se concede un vale de reclutamiento al día y un máximo de dos en todo el evento. Recoge el correo en 30 días.",
+        "redeem": "Para canjear una clave aparte, completa la fase 1-4. Abre los avisos de la esquina superior derecha del vestíbulo, entra en CD-Key Redemption Portal desde los avisos de eventos e introduce la clave. Consulta el buzón al volver.",
+        "payment": "La App Store estadounidense distingue 30-Day Supply de 30-Day Upgrade Supply. Comprueba los premios y el servidor de tu personaje antes de comparar el precio final en euros. No elijas otra región si la tuya no figura."
+      },
+      "pt-br": {
+        "about": "Na votação do quarto aniversário de NIKKE, entre com a conta do jogo que vai receber a recompensa. Não há código coletivo para votar.",
+        "tip": "Distribua os cinco votos diários entre as obras ou dê todos a uma só. Ao completar a votação do dia, você recebe um voucher de recrutamento. O limite é de dois no evento inteiro. Resgate a mensagem em até 30 dias.",
+        "redeem": "Se tiver uma chave separada, conclua a fase 1-4 e abra os avisos no canto superior direito do lobby. Procure CD-Key Redemption Portal nos avisos de eventos, insira a chave e volte à caixa de entrada.",
+        "payment": "A App Store dos EUA lista 30-Day Supply e 30-Day Upgrade Supply separadamente. Confira o conteúdo e o servidor em que seu personagem está. No Brasil, compare o total em reais e confirme se há cobrança em moeda estrangeira."
+      },
+      "ru": {
+        "about": "Для голосования в конкурсе к четвёртой годовщине NIKKE войдите в игровой аккаунт, на который хотите получить награду. Общего кода за голосование нет.",
+        "tip": "Пять голосов в день можно отдать одной работе или распределить между несколькими. За завершённое дневное голосование дают один талон на набор, максимум два за всё событие. Заберите письмо в течение 30 дней.",
+        "redeem": "Для отдельного CD-ключа пройдите этап 1-4. Откройте объявления справа вверху в лобби, выберите CD-Key Redemption Portal в разделе событий и введите ключ. Проверьте игровую почту.",
+        "payment": "В американском App Store отдельно указаны 30-Day Supply и 30-Day Upgrade Supply. Сверьте состав, сервер персонажа и итоговую валюту. Русский язык интерфейса не определяет регион оплаты или доступность товара."
+      }
+    },
+    "checkedAt": "2026-12-25T09:01:24.682Z"
+  },
+  "wuthering-waves": {
+    "name": "Wuthering Waves",
+    "sources": [
+      {
+        "label": "Kuro Games · Redemption FAQ",
+        "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/728"
+      },
+      {
+        "label": "Kuro Games · Square Up",
+        "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6043"
+      },
+      {
+        "label": "PlayStation · Lunite Subscription",
+        "url": "https://store.playstation.com/en-us/product/EB1238-PPSA24686_00-0039297268247085"
+      }
+    ],
+    "text": {
+      "ko": {
+        "about": "명조의 달빛 관측 카드는 처음 받는 달빛과 매일 받는 별의 소리가 다릅니다. 한 번에 별의 소리 3,000개가 지급되는 상품으로 계산하지 마세요.",
+        "tip": "미국 PS5 상품 설명은 달빛 300개와 30일간 매일 별의 소리 90개입니다. 30회 모두 수령하면 별의 소리 2,700개입니다. 4.0 이벤트 Square Up의 마감은 서버 시각 2027년 2월 1일 11:59입니다.",
+        "redeem": "연각 레벨 2에 도달한 뒤 보상을 받을 서버에 접속하세요. 설정 → 기타 → 리딤코드에서 입력하고 확인한 뒤 게임 우편에서 보상을 받습니다. 과거 행사 FAQ의 코드는 현재 유효하다는 뜻이 아닙니다.",
+        "payment": "결제 전에 캐릭터 UID와 서버를 맞추세요. Asia와 SEA는 서로 다른 선택지입니다. PS5 카드와 다른 판매처의 달빛 단품을 비교할 때는 일일 보상과 원화 최종가를 별도로 확인하세요."
+      },
+      "en": {
+        "about": "A Wuthering Waves Lunite Subscription separates the initial Lunites from daily Astrites. It does not deliver 3,000 Astrites upfront.",
+        "tip": "The US PS5 listing shows 300 Lunites plus 90 Astrites a day for 30 days. Collecting all 30 installments gives 2,700 Astrites. The v4.0 Square Up event closes on February 1, 2027 at 11:59 server time.",
+        "redeem": "Reach Union Level 2, enter the server with the intended character and open Settings → Other → Redemption Code. Confirm the code and collect the reward by mail. The older event FAQ documents the steps only.",
+        "payment": "Match the character UID and server before comparing packs. Asia and SEA are separate options. Compare the subscription with a one-time pack using the same currency and keep daily rewards separate from the immediate amount."
+      },
+      "ja": {
+        "about": "『鳴潮』の月相観測パスでは、最初に受け取る月相と毎日の星声が別です。星声3,000個を一括でもらえる計算にはなりません。",
+        "tip": "米国PS5版の記載は月相300個と、30日間毎日星声90個です。30回すべて受け取ると星声は2,700個です。バージョン4.0のSquare Upはサーバー時間2027年2月1日11:59に終了します。",
+        "redeem": "ユニオンレベル2に到達後、対象キャラクターのサーバーで設定の「その他」から交換コードを入力して確定し、メールを受け取ります。以前のイベントFAQは操作手順の参考です。",
+        "payment": "キャラクターのUIDとサーバーを照合してください。AsiaとSEAは別の選択肢です。月相単品と比べる場合は、毎日の報酬を分けて円での支払総額を確認しましょう。"
+      },
+      "zh-tw": {
+        "about": "《鳴潮》月相觀測卡的月相和每日星聲分開發放。請勿把兩種貨幣合計成一次領取 3,000 星聲。",
+        "tip": "美國 PS5 商品頁列出 300 月相及每日 90 星聲，為期 30 天。領滿 30 次合計 2,700 星聲。4.0 活動 Square Up 於伺服器時間 2027 年 2 月 1 日 11:59 截止。",
+        "redeem": "聯覺等級達到 2 級後，登入目標角色所在伺服器，前往設定 → 其他 → 兌換碼，輸入並確認，再到信箱領獎。舊活動 FAQ 僅供查閱操作方式。",
+        "payment": "先比對角色 UID 及伺服器。若清單同時有 HMT、Asia 和 SEA，請按角色實際所在區選擇。比較單次月相包時，另列每日獎勵和新臺幣結帳總額。"
+      },
+      "es-419": {
+        "about": "La suscripción de Lunita de Wuthering Waves separa las Lunitas iniciales de las Astritas diarias. No entrega 3000 Astritas de inmediato.",
+        "tip": "La ficha de PS5 de EE. UU. incluye 300 Lunitas y 90 Astritas al día por 30 días. Si cobras las 30 entregas, sumas 2700 Astritas. Square Up de la versión 4.0 termina el 1 de febrero de 2027 a las 11:59 del servidor.",
+        "redeem": "Al llegar al nivel de Unión 2, entra al servidor de tu personaje y abre Ajustes → Otros → Código de canje. Ingresa el código, confirma y revisa el correo. La guía de un evento anterior solo documenta el proceso.",
+        "payment": "Verifica el UID y el servidor del personaje. No elijas America solo por el idioma. En México, confirma si el total figura en pesos o dólares y separa las entregas diarias al compararlo con un paquete único."
+      },
+      "es-es": {
+        "about": "En la suscripción de Lunita de Wuthering Waves se distinguen las Lunitas iniciales de las Astritas diarias. No recibes 3000 Astritas de golpe.",
+        "tip": "La ficha estadounidense de PS5 indica 300 Lunitas y 90 Astritas al día durante 30 días. Al recoger las 30 entregas suman 2700 Astritas. Square Up de la versión 4.0 termina el 1 de febrero de 2027 a las 11:59 del servidor.",
+        "redeem": "Con nivel de Unión 2, entra en el servidor del personaje. En Ajustes → Otros → Código de canje, introduce la clave y confirma. Recoge el premio por correo. Las instrucciones proceden de las preguntas frecuentes de un evento anterior.",
+        "payment": "Comprueba el UID y que tu personaje esté en el servidor seleccionado, aunque el idioma sea español. Compara el importe final en euros con el de un paquete de Lunitas y anota aparte las entregas diarias."
+      },
+      "pt-br": {
+        "about": "A Assinatura de Lunita de Wuthering Waves separa as Lunitas iniciais das Astritas diárias. Você não recebe 3.000 Astritas de uma vez.",
+        "tip": "A loja americana do PS5 informa 300 Lunitas e 90 Astritas por dia durante 30 dias. Com os 30 resgates, são 2.700 Astritas. O evento Square Up da versão 4.0 termina em 1º de fevereiro de 2027 às 11h59 no horário do servidor.",
+        "redeem": "Ao atingir o nível de União 2, entre no servidor do personagem e abra Configurações → Outros → Código de resgate. Digite o código, confirme e confira o correio. O guia do evento antigo serve apenas para explicar o procedimento.",
+        "payment": "Confira o UID e o servidor do personagem. O idioma não define o servidor America. Compare o total em reais com um pacote avulso de Lunitas e anote as entregas diárias à parte."
+      },
+      "ru": {
+        "about": "В подписке Lunite в Wuthering Waves отдельно учитываются начальные Lunite и ежедневные Astrite. Вы не получите сразу 3000 Astrite.",
+        "tip": "В американском магазине PS5 указаны 300 Lunite и 90 Astrite в день на протяжении 30 дней. За все 30 дней можно собрать 2700 Astrite. Событие Square Up версии 4.0 заканчивается 1 февраля 2027 года в 11:59 по времени сервера.",
+        "redeem": "На уровне Союза 2 войдите на сервер нужного персонажа. Откройте Settings → Other → Redemption Code, введите код и подтвердите. Заберите награду из почты. Старое руководство описывает только порядок действий.",
+        "payment": "Сверьте UID и сервер персонажа. Asia и SEA — разные серверы. Сравнивайте разовый набор и подписку в одной валюте, учитывая ежедневные начисления отдельно. Язык интерфейса не гарантирует доступность оплаты."
+      }
+    },
+    "checkedAt": "2026-12-25T09:01:24.682Z"
+  },
+  "pubg": {
+    "name": "PUBG MOBILE",
+    "sources": [
+      {
+        "label": "PUBG MOBILE · Redemption",
+        "url": "https://www.pubgmobile.com/en/event/redeemcode/"
+      },
+      {
+        "label": "PUBG MOBILE · Payment FAQ",
+        "url": "https://pubgmobile.helpshift.com/hc/en/4-support/faq/301-faq-about-payment-issue/"
+      },
+      {
+        "label": "PUBG MOBILE · Account safety",
+        "url": "https://www.pubgmobile.com/webplat/info/news_version3/35372/57705/57706/57821/57822/57823/m22591/202106/891411.shtml"
+      }
+    ],
+    "redeem": "https://www.pubgmobile.com/en/event/redeemcode/",
+    "text": {
+      "ko": {
+        "about": "배틀그라운드 모바일의 이벤트 보상 코드와 UC 충전은 별도 절차입니다. 먼저 프로필에서 캐릭터 ID를 복사하고 이용 중인 앱이 글로벌판인지 지역판인지 확인하세요.",
+        "tip": "UC가 늦게 들어오면 같은 상품을 다시 결제하지 마세요. 글로벌판 고객센터는 12~24시간을 기다린 뒤 24시간이 지나도 받지 못하면 영수증과 결제 시각·금액을 공식 문의에 제출하라고 안내합니다.",
+        "redeem": "공식 교환소의 Character ID에는 캐릭터 번호를, Redemption code에는 이벤트 코드를 입력하세요. Verification Code는 화면 인증용입니다. 확인을 누른 뒤 게임 우편함을 확인하세요.",
+        "payment": "글로벌판 UC는 로비 오른쪽 위의 +에서 확인할 수 있습니다. 비공인 대리 충전은 계정 제재 위험이 있습니다. 이 사이트에서 검토한 글로벌 상품은 한국·일본·베트남·대만을 제외하므로 한국판은 앱 내 안내를 따르세요."
+      },
+      "en": {
+        "about": "A PUBG MOBILE reward code and a UC purchase use different screens. Copy your numeric character ID from your profile and identify your regional app before using the global site's tools.",
+        "tip": "If UC is missing, avoid a duplicate order. Global support suggests allowing 12–24 hours. After 24 hours, submit the receipt, transaction time and amount through official support. Keep the receipt out of public chat.",
+        "redeem": "Enter the character number in Character ID and the event key in Redemption code. Verification Code is the on-screen security check. Confirm and collect rewards from in-game mail.",
+        "payment": "Check UC through the plus sign at the top right of the lobby. Unofficial buying services can put your account at risk. The global listing reviewed here excludes Korea, Japan, Vietnam and Taiwan. Follow your app’s regional store instructions."
+      },
+      "ja": {
+        "about": "PUBG MOBILEのイベントコードとUC購入は手続きが異なります。プロフィールで数字のキャラクターIDを確認し、日本版とグローバル版を区別しましょう。",
+        "tip": "UCの反映が遅い場合、重複購入は避けましょう。グローバル版の案内では12～24時間待ち、24時間後も届かなければ領収書、購入日時、金額を公式サポートに提出します。",
+        "redeem": "グローバル版交換ページのCharacter IDにキャラクター番号、Redemption codeにイベントコードを入力します。Verification Codeは画面認証用です。確定後にゲーム内メールを確認します。",
+        "payment": "UCはロビー右上の＋から確認できます。非公認の購入代行にはアカウント制裁のリスクがあります。当サイトで確認したグローバル商品は日本・韓国・ベトナム・台湾が対象外です。日本版はアプリ内の案内に従ってください。"
+      },
+      "zh-tw": {
+        "about": "PUBG MOBILE 活動序號與 UC 儲值使用不同介面。先從個人資料複製數字角色 ID，再確認使用的是國際版或地區版本。",
+        "tip": "UC 尚未入帳時，先避免重複付款。國際版客服建議等候 12 至 24 小時。超過 24 小時仍未收到，請透過官方客服提供收據、付款時間及金額。不要在公開聊天室貼收據。",
+        "redeem": "在國際版兌換中心的 Character ID 填入角色編號，Redemption code 輸入活動序號，Verification Code 填入畫面驗證碼。確認後到遊戲信箱領獎。",
+        "payment": "在大廳右上角點選＋查看 UC。非授權代儲可能導致帳號受處分。本站查核的國際版商品排除臺灣、韓國、日本及越南，臺灣玩家請以遊戲內商店說明為準。"
+      },
+      "es-419": {
+        "about": "En PUBG MOBILE, los códigos de evento y las recargas de UC usan pantallas distintas. Copia el ID numérico de tu personaje y verifica la versión regional de tu app.",
+        "tip": "Si faltan UC, evita repetir el pago. El soporte global sugiere esperar de 12 a 24 horas. Después de 24 horas, envía el recibo, la hora y el monto al soporte oficial, sin publicarlos en el chat.",
+        "redeem": "Pon el número del personaje en Character ID y la clave del evento en Redemption code. Verification Code corresponde a la verificación de pantalla. Confirma y abre el correo del juego.",
+        "payment": "Consulta las UC con el signo + de la esquina superior derecha del lobby. Las recargas no autorizadas pueden causar sanciones. La ficha global revisada excluye Corea, Japón, Vietnam y Taiwán. En México comprueba la moneda indicada en la app."
+      },
+      "es-es": {
+        "about": "En PUBG MOBILE se usan pantallas distintas para canjear códigos y recargar UC. Copia el ID numérico del personaje y comprueba la versión regional de la aplicación.",
+        "tip": "Si no aparecen las UC, evita pagar dos veces. El soporte global recomienda esperar entre 12 y 24 horas. Si tras 24 horas siguen sin aparecer, facilita el recibo, la hora y el importe al servicio oficial.",
+        "redeem": "Escribe el número del personaje en Character ID y la clave del evento en Redemption code. Introduce en Verification Code el código de seguridad de la pantalla. Confirma y revisa el correo del juego.",
+        "payment": "Consulta las UC con el botón + de la esquina superior derecha de la sala. Los intermediarios no autorizados pueden acarrear sanciones. La ficha global revisada excluye Corea, Japón, Vietnam y Taiwán. Comprueba el total en euros en la tienda de tu aplicación."
+      },
+      "pt-br": {
+        "about": "No PUBG MOBILE, o resgate de códigos e a recarga de UC ficam em telas diferentes. Copie o ID numérico do personagem e confira a versão regional do aplicativo.",
+        "tip": "Se as UC não aparecerem, evite pagar de novo. O suporte global orienta aguardar de 12 a 24 horas. Após 24 horas, envie o recibo, o horário e o valor ao suporte oficial, sem divulgar esses dados em público.",
+        "redeem": "Em Character ID, digite o número do personagem. Em Redemption code, informe o código do evento. Verification Code é a verificação da tela. Confirme e confira o correio do jogo.",
+        "payment": "Veja as UC no botão + no canto superior direito do lobby. Recargas não autorizadas podem gerar punições. A oferta global analisada exclui Coreia, Japão, Vietnã e Taiwan. No Brasil, confira o valor final em reais na loja do aplicativo."
+      },
+      "ru": {
+        "about": "В PUBG MOBILE коды событий и пополнение UC находятся на разных экранах. Скопируйте числовой ID персонажа и уточните региональную версию приложения.",
+        "tip": "Если UC не поступили, не повторяйте платёж. Поддержка глобальной версии советует подождать 12–24 часа. Через 24 часа отправьте чек, время и сумму операции в официальную поддержку. Не публикуйте чек в чате.",
+        "redeem": "В поле Character ID введите номер персонажа, а в Redemption code — код события. Verification Code служит для проверки с экрана. Подтвердите ввод и проверьте игровую почту.",
+        "payment": "Проверьте UC кнопкой + справа вверху в лобби. Неофициальные посредники могут привести к санкциям. Проверенное глобальное предложение исключает Корею, Японию, Вьетнам и Тайвань. Уточните регион и валюту в магазине своей версии игры."
+      }
+    },
+    "checkedAt": "2026-12-25T09:01:24.682Z"
+  },
+  "sword-of-justice": {
+    "name": "Sword of Justice",
+    "sources": [
+      {
+        "label": "NetEase · SEA · Redeem Rewards",
+        "url": "https://www.swordofjustice.com/sea/news/update/20251106/42179_1269463.html"
+      },
+      {
+        "label": "NetEase · SEA · Limited Ornate Jade",
+        "url": "https://www.swordofjustice.com/sea/news/official/20261021/42167_1317285.html"
+      },
+      {
+        "label": "NetEase · NA · 2.1.2",
+        "url": "https://www.swordofjustice.com/na/news/update/20261204/42164_1322052.html"
+      }
+    ],
+    "text": {
+      "ko": {
+        "about": "역수한 글로벌판에서 외형을 고를 때는 상점이 요구하는 Ornate Jade의 종류부터 확인하세요. 동남아판의 Limited와 Bound 표시는 서로 다른 재화입니다.",
+        "tip": "동남아판 2.0 안내에 따르면 Limited Ornate Jade로 의상·장신구·탈것을 교환하거나 Bound로 바꿀 수 있습니다. 외형을 원한다면 먼저 가격과 사용 가능한 잔액을 비교한 뒤 전환 여부를 정하세요.",
+        "redeem": "동남아판 출시 공지에 나온 경로는 오른쪽 위 메뉴 → System → Redeem Rewards입니다. 발급받은 코드의 대소문자를 유지하세요. 출시 당시 코드를 지금도 쓸 수 있는지는 확인되지 않았습니다.",
+        "payment": "국내판과 글로벌판은 상품명을 보고 같은 계정으로 판단할 수 없습니다. NA·Europe·SEA 중 캐릭터가 있는 서버를 확인하고, 상점에 표시된 기본 재화와 조건부 보너스를 나눠 비교하세요. 한국판 지원은 확인되지 않았습니다."
+      },
+      "en": {
+        "about": "Before choosing a look in Sword of Justice, check which Ornate Jade the shop accepts. The SEA edition distinguishes Limited from Bound balances.",
+        "tip": "The SEA version 2.0 notice lists outfits, accessories and mounts as uses for Limited Ornate Jade. You can also convert it to Bound. Check the look’s price against your usable balance before converting.",
+        "redeem": "The SEA launch guide directs players to the upper-right menu → System → Redeem Rewards. Preserve the code’s capitalization. The launch example has no verified current validity here.",
+        "payment": "Check whether your character is on NA, Europe or SEA. For North America, open the current event rules before counting a top-up bonus. Keep base currency, conditional bonuses and any spending thresholds separate."
+      },
+      "ja": {
+        "about": "Sword of Justiceで衣装を選ぶ前に、ショップが受け付けるOrnate Jadeの種類を確認しましょう。東南アジア版のLimitedとBoundは別の残高です。",
+        "tip": "東南アジア版2.0の告知ではLimited Ornate Jadeを衣装、装飾品、乗り物に使え、Boundへの交換も可能です。変換前に欲しい外見の価格と使える残高を照合してください。",
+        "redeem": "東南アジア版の開始時の案内では、右上のメニューからSystem → Redeem Rewardsを開きます。英字の大文字と小文字は区別します。当時のコードの現在の有効性は未確認です。",
+        "payment": "NA、Europe、SEAのどこにキャラクターがいるか確認します。日本語で表示されても日本版の対応を保証するものではありません。基本付与分と条件付きの特典を分けて比較しましょう。"
+      },
+      "zh-tw": {
+        "about": "在《逆水寒》國際版挑選外觀時，先看商店接受哪一種 Ornate Jade。東南亞版的 Limited 和 Bound 會分開計算。",
+        "tip": "東南亞版 2.0 公告列出 Limited Ornate Jade 可換服裝、飾品和坐騎，也可轉為 Bound。若想換外觀，先比對價格與可用餘額，再決定是否轉換。",
+        "redeem": "東南亞版上市公告的路徑是右上角選單 → System → Redeem Rewards。輸入序號時請保留英文大小寫。上市公告中的舊序號目前是否有效尚未確認。",
+        "payment": "先確認角色位於 NA、Europe 或 SEA。繁體中文介面無法證明國際版商品支援臺服。請分別核對基本數量、附條件的加贈及商店最終幣別。"
+      },
+      "es-419": {
+        "about": "Antes de elegir una apariencia en Sword of Justice, revisa qué tipo de Ornate Jade acepta la tienda. En la versión SEA, los saldos Limited y Bound se cuentan por separado.",
+        "tip": "Según el aviso 2.0 de SEA, puedes usar Limited Ornate Jade en atuendos, accesorios y monturas o convertirlo a Bound. Compara el precio del objeto con el saldo disponible antes de convertir.",
+        "redeem": "En la guía de lanzamiento de SEA, abre el menú superior derecho → System → Redeem Rewards. Respeta las mayúsculas del código. No se ha confirmado que el ejemplo del lanzamiento siga vigente.",
+        "payment": "Comprueba si juegas en NA, Europe o SEA. Si juegas en NA desde México, revisa la moneda final y los requisitos del evento. Separa el saldo base de cualquier bono condicionado al monto acumulado."
+      },
+      "es-es": {
+        "about": "Al elegir un aspecto en Sword of Justice comprueba qué tipo de Ornate Jade admite la tienda. La versión SEA distingue los saldos Limited y Bound.",
+        "tip": "El anuncio de la versión 2.0 para SEA indica que Limited Ornate Jade sirve para trajes, accesorios y monturas. También se puede convertir en Bound. Compara el precio del aspecto con el saldo disponible antes de convertirlo.",
+        "redeem": "La guía de lanzamiento de SEA indica la ruta menú superior derecho → System → Redeem Rewards. Introduce el código respetando las mayúsculas. No hay confirmación de que el ejemplo de lanzamiento siga vigente.",
+        "payment": "Comprueba si tu personaje está en Europe, NA o SEA. Antes de sumar los extras a una recarga en euros, verifica las condiciones de tu servidor. Los umbrales anunciados para Norteamérica pueden ser distintos."
+      },
+      "pt-br": {
+        "about": "Antes de escolher um visual em Sword of Justice, confira qual tipo de Ornate Jade a loja aceita. Na versão SEA, os saldos Limited e Bound são separados.",
+        "tip": "Segundo o aviso 2.0 de SEA, Limited Ornate Jade serve para roupas, acessórios e montarias. Também é possível convertê-lo em Bound. Compare o preço do visual com o saldo disponível antes de converter.",
+        "redeem": "O guia de lançamento de SEA indica o menu superior direito → System → Redeem Rewards. Mantenha as maiúsculas e minúsculas do código. A validade atual do exemplo de lançamento não foi confirmada.",
+        "payment": "Confira se o personagem está em NA, Europe ou SEA. Para comparar valores em reais, separe a quantidade básica dos bônus condicionados ao gasto acumulado e leia as regras do servidor escolhido."
+      },
+      "ru": {
+        "about": "При выборе облика в Sword of Justice проверьте, какой вид Ornate Jade принимает магазин. В версии SEA остатки Limited и Bound учитываются отдельно.",
+        "tip": "В описании версии 2.0 для SEA за Limited Ornate Jade можно получить костюмы, аксессуары и ездовых животных. Возможен и обмен на Bound. Сначала сравните цену облика с доступным остатком.",
+        "redeem": "В инструкции к запуску версии SEA указан путь через меню справа вверху → System → Redeem Rewards. Сохраните регистр букв. Действие кода из старого объявления сейчас не подтверждено.",
+        "payment": "Проверьте сервер персонажа среди NA, Europe и SEA. Отдельно учитывайте основную сумму и бонусы за достижение порога расходов. Доступность оплаты и валюта зависят от магазина и региона аккаунта."
+      }
+    },
+    "checkedAt": "2026-12-25T09:01:24.682Z"
   }
 }

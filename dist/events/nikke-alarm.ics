@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Coupon Countdown//Game Events//EN
+BEGIN:VEVENT
+UID:nikke-nikke-4th-anniversary-creators-vote-20261223T030000Z@couponcountdown.com
+DTSTAMP:20261223T030000Z
+SUMMARY:nikke - NIKKE 4th Anniversary Creators Vote
+DTSTART:20261223T030000Z
+DTEND:20270103T145900Z
+URL:https://nikke-en.com/events/4thcreatorcontestvoting/index.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER;RELATED=END:-PT24H
+DESCRIPTION:nikke - 24h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

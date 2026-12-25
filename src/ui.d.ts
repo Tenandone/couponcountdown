@@ -1,5 +1,13 @@
 // DOM contracts for selectors used by public/site.js. Kept outside the public assets.
 interface SiteNodes {
+  '[data-keep]': HTMLButtonElement
+  '[data-recall]': HTMLButtonElement
+  '[data-currency]': HTMLSelectElement
+  '[data-offer-search]': HTMLInputElement
+  '[data-deal-copy]': HTMLButtonElement
+  '[data-difference]': HTMLOutputElement
+  '.cost-tools': HTMLDetailsElement
+  '[data-compare] input': HTMLInputElement
   '[data-tab-reminder]': HTMLButtonElement
   '[data-region]': HTMLSelectElement
   '[data-topic]': HTMLSelectElement

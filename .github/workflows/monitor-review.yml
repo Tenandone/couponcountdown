@@ -1,0 +1,43 @@
+name: Coupon Countdown review and invite watch
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: coupon-countdown-review
+  cancel-in-progress: false
+jobs:
+  review:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.private == false &&
+      github.event.repository.fork == false &&
+      vars.CC_MONITOR_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Restore deduplication hashes
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/cc-review/monitor-hashes.json
+          key: cc-review-hashes-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: cc-review-hashes-v1-
+      - name: Check public notices, invite, HTTPS and review queue
+        id: monitor
+        run: node --disable-warning=ExperimentalWarning scripts/monitor.mjs --storage "$RUNNER_TEMP/cc-review" --preview
+      - name: Keep only deduplication hashes
+        if: ${{ !cancelled() && steps.monitor.outputs.hashes_ready == 'true' }}
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/cc-review/monitor-hashes.json
+          key: cc-review-hashes-v1-${{ github.run_id }}-${{ github.run_attempt }}

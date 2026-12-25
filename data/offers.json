@@ -15,6 +15,7 @@
       "reason": "category-redirect",
       "checkedAt": "2026-12-25",
       "source": "https://www.lootbar.com/ko/top-up/kingshot",
+      "publicHead": {"status": 301, "at": "2026-12-25T09:04:21Z"},
       "destination": "https://www.lootbar.com/ko/top-up/",
       "indexLanguages": ""
     },
@@ -89,6 +90,7 @@
       "reason": "category-redirect",
       "checkedAt": "2026-12-25",
       "source": "https://www.lootbar.com/ko/top-up/whiteout-survival",
+      "publicHead": {"status": 301, "at": "2026-12-25T09:04:26Z"},
       "destination": "https://www.lootbar.com/ko/top-up/",
       "indexLanguages": ""
     },
@@ -1309,6 +1311,21 @@
       "es",
       "ru"
     ],
-    "purpose": "Index discovery only. No evidence of sales, region, payment, discounts or attribution."
+    "purpose": "Index discovery only. No evidence of sales, region, payment, discounts or attribution.",
+    "indexCheckedAtUTC": "2026-12-25T08:56:44.884Z",
+    "indexSha256": {
+      "/sitemap-ko.xml": "a36f5aa9cede2613edb466e2ea1dbfa3a558afad34e0b3b3a5dff4bbe7aba5ce",
+      "/sitemap-cdkey-ko.xml": "554204ace4c62231047a258acafcda817be1a9eedcff17476743bfe5c2d1d955",
+      "/sitemap-en.xml": "8dac7e5f31c0e187d0cefb3fc0f25fbe7d817cf24d93805a35ed45b1aac2e1fa",
+      "/sitemap-cdkey-en.xml": "c641ec1f3ee2341f3d5cbaa5b169d4dde3ba49e57e3a227f6c7cfc5ce13b3b6b",
+      "/sitemap-ja.xml": "469af9e3ee061fe3833542efb35879619966574b94e0223ab2923c24d979f464",
+      "/sitemap-cdkey-ja.xml": "b2d8e5255a4ee1cffe09bc8e90c394f9c78717773090019d17513268002470f4",
+      "/sitemap-zh-Hant.xml": "a9360d40c0d3b2488de02871baa62e8b7c610f9bea8ffc10972677b293f3c85c",
+      "/sitemap-cdkey-zh-Hant.xml": "f507b46b29c96bec69b83509294bc5fe21423a3f61e42c2aa0cbb0b73a4dcc4a",
+      "/sitemap-es.xml": "902b1a6d4c1b3cedccdbe6ea39c7c56cc8574617f676821d7b549984400a9d2c",
+      "/sitemap-cdkey-es.xml": "ccd73c3c012146536bf63c01ec8988cafbd007da49296210065e2d4b76b5d925",
+      "/sitemap-ru.xml": "b65dc47dc84a0001ab90a21d03ba0bdce985afa0d7dfae1d989afc178c458ab9",
+      "/sitemap-cdkey-ru.xml": "932d714b7e264d0f1e5ef1e4c18d55f6a39be4de532bdc1106c9ad5b5f438621"
+    }
   }
 }

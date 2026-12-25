@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url';
 import catalog from '../data/catalog.json' with {type:'json'};
 import policy from '../data/offers.json' with {type:'json'};
 import {matchesReferral,offerFor,referralStatus} from '../src/offers.mjs';
+import {checkedQuotes,issuerFor} from '../src/deal.mjs';
 
 const byUrl=new Map(catalog.items.map(g=>[g.url,g]));
 const slugSet=new Set(catalog.items.map(g=>g.slug));
@@ -30,7 +31,11 @@ export function inspectInventory(snapshot,now=Date.now()){
 
 export function assess({snapshot=null,now=Date.now()}={}){
   const inventory=snapshot===null?null:inspectInventory(snapshot,now);
-  if(policy.promoCode?.show!==false||policy.promoCode.status!=='unverified')throw Error('promotion-needs-reviewed-evidence');
+  const quotes=checkedQuotes(undefined,now);
+  const promo=policy.promoCode;
+  const hasDiscount=quotes.some(q=>q.code==='luckup');
+  if(promo?.name!=='luckup'||promo.show!==hasDiscount||promo.status!==(hasDiscount?'verified':'unverified'))
+    throw Error('promotion-needs-reviewed-evidence');
   if(byUrl.size!==catalog.items.length||slugSet.size!==catalog.items.length||
     Object.keys(policy.products).some(slug=>!slugSet.has(slug)))throw Error('catalog-policy-mismatch');
   const errors=[],rows=catalog.items.map(g=>{
@@ -40,13 +45,15 @@ export function assess({snapshot=null,now=Date.now()}={}){
         ['expired-review','unverified-product','invalid-region-data','missing-exclusions','missing-public-listing'].includes(current.reason)||
         (['listed','restricted'].includes(policy.products[g.slug]?.state)&&!current.enabled)||
         (current.enabled&&inventory&&feed!=='matched'))errors.push(g.slug);
+    const conditions=issuerFor(g.slug),prices=quotes.filter(q=>q.slug===g.slug);
     return {slug:g.slug,category:g.category,originalUrl:proof==='archived-match'?g.url:'REDACTED',
       proof,renderedCampaign:g.renderedVerification?.finalUrl===g.url?'shop-ten':'utm-ten',
       status:current.state,reason:current.reason,exposeLink:current.enabled,inventory:feed,
       source:current.source||'',productChecked:current.checkedAt||'',internalExpiry:current.expiresAt||'',
       discoveryOnly:policy.products[g.slug]?.indexLanguages||'absent',indexChecked:policy.publicDiscovery.checkedAt,
       servers:current.servers.join('|'),excludedServers:current.excluded.join('|'),countryFulfillment:'unknown',
-      commission:'unverified',luckup:'unverified'};
+      issuer:conditions?.name||'',issuerPolicy:conditions?.source||'',issuerReview:conditions?.checkedOn||'',
+      reviewedPrices:prices.length,commission:'unverified',luckup:prices.some(q=>q.code==='luckup')?'scoped-terms':'unverified'};
   });
   return {rows,errors,counts:{catalog:rows.length,reviewOnly:rows.filter(r=>r.status==='review').length,
     unsupported:rows.filter(r=>r.status==='unsupported').length,
@@ -59,7 +66,7 @@ export function scanHTML(html,now=Date.now(),strict=false){
   const found=[];let unsafe=0;
   for(const match of html.matchAll(/<a\s[^>]*>/gi)){
     const tag=match[0],pairs=[...tag.matchAll(/\s([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+))/g)]
-      .map(m=>[m[1].toLowerCase(),m[2]??m[3]??m[4]]);
+      .map(m=>/** @type {[string,string]} */([m[1].toLowerCase(),m[2]??m[3]??m[4]]));
     const attrs=new Map(pairs);
     const href=attrs.get('href')||'';
     if(!/lootbar\./i.test(tag)&&attrs.get('data-outbound')!=='lootbar')continue;

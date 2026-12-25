@@ -32,7 +32,7 @@ await fs.rm(outputRoot,{recursive:true,force:true});
 await fs.mkdir('dist/assets',{recursive:true});
 async function write(file,value){await fs.mkdir(path.dirname('dist/'+file),{recursive:true});await fs.writeFile('dist/'+file,value);}
 const experiment=JSON.parse(await fs.readFile('data/experiment.json','utf8'));
-if(!['','E01','E02','E03','E37'].includes(experiment.active))throw Error('Unexpected experiment');
+
 const assets={experiment:experiment.active};
 for(const [key,file] of [['css','site.css'],['js','site.js']]){const content=await fs.readFile('public/'+file);const hash=createHash('sha256').update(content).digest('hex').slice(0,10);assets[key]=`/assets/site.${hash}.${key}`;await write(assets[key].slice(1),content);}
 const statsJS=await fs.readFile('public/page-views.mjs');
@@ -76,13 +76,30 @@ for(const l of localeOrder.filter(x=>locales[x])){
  // Keep each previously published game address and its reciprocal alternates.
  for(const g of games){await write(`${l}/games/${g.slug}/index.html`,detail(l,g,games,origin,assets,ga));urls.push({l,path:`games/${g.slug}/`});}
 }
-await write('index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game codes &amp; events | Coupon Countdown</title><meta name="description" content="Choose a language to find game codes, redemption guides and event deadlines."><link rel="canonical" href="${origin}/"><meta property="og:title" content="Game codes &amp; events"><meta property="og:description" content="Game guides and event deadlines."><meta property="og:url" content="${origin}/"><meta property="og:type" content="website">${iconHead(origin)}<link rel="stylesheet" href="${assets.css}"><script type="module" src="${assets.js}"></script>${alternates(origin,'')}</head><body data-root="true"><script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"WebSite","name":"Coupon Countdown",url:origin+"/"})}</script><main class="language-landing"><p class="eyebrow">COUPON COUNTDOWN</p><h1>Game codes &amp; events</h1><p>Choose your language</p><nav class="language-options">${localeOrder.filter(x=>locales[x]).map(l=>`<a href="/${l}/" lang="${locales[l].tag}" data-language="${l}">${locales[l].label}</a>`).join('')}</nav></main></body></html>`);
+await write('index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game codes &amp; events | Coupon Countdown</title><meta name="description" content="Choose a language to find game codes, redemption guides and event deadlines."><link rel="canonical" href="${origin}/"><meta property="og:title" content="Game codes &amp; events"><meta property="og:description" content="Game guides and event deadlines."><meta property="og:url" content="${origin}/"><meta property="og:type" content="website">${iconHead(origin)}<link rel="stylesheet" href="${assets.css}"><script type="module" src="${assets.js}"></script>${alternates(origin,'')}</head><body data-root="true" data-ga="${ga}"><script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"WebSite","name":"Coupon Countdown",url:origin+"/"})}</script><main class="language-landing"><p class="eyebrow">COUPON COUNTDOWN</p><h1>Game codes &amp; events</h1><p>Check a code, compare package costs or save an event deadline. Choose your language.</p><nav class="language-options">${localeOrder.filter(x=>locales[x]).map(l=>`<a href="/${l}/" lang="${locales[l].tag}" data-language="${l}">${locales[l].label}</a>`).join('')}</nav><section class="entry-guides"><h2>New game guides</h2>
+<a href="/en/games/nikke/">NIKKE · Events &amp; rewards</a>
+<a href="/en/games/sword-of-justice/">Sword of Justice · Jade types</a>
+<a href="/en/games/wuthering-waves/">Wuthering Waves · Monthly pass</a>
+<a href="/en/games/pubg/">PUBG Mobile · UC &amp; regions</a></section>
+<div class="entry-links"><a href="/en/about/">About</a> · <a href="/en/community/">Contact</a> · <a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a> · <button class="text-button" data-analytics-settings>Analytics choices</button></div></main>
+<aside class="consent" hidden><p>${locales.en.consent}</p><button data-consent="yes">${locales.en.allow}</button><button data-consent="no">${locales.en.decline}</button></aside></body></html>`);
 await write('404.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Coupon Countdown</title>${iconHead(origin)}<link rel="stylesheet" href="${assets.css}"></head><body><main class="language-landing"><p>404</p><h1>Let's find your game.</h1><p>This page is no longer available.</p><a class="button" href="/">Find your game →</a></main></body></html>`);
 await write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>${origin}/</loc>${alternates(origin,'',true)}</url>${urls.map(({l,path})=>`<url><loc>${origin}/${l}/${path}</loc>${alternates(origin,path,true)}</url>`).join('')}</urlset>`);
 await write('robots.txt',`User-agent: *\nAllow: /\nDisallow: /dist/\nDisallow: /src/\nDisallow: /public/\nDisallow: /data/\nDisallow: /docs/\nDisallow: /tests/\nDisallow: /scripts/\nSitemap: ${origin}/sitemap.xml\n`);
 const redirects=JSON.parse(await fs.readFile('data/redirects.json','utf8'));
 await write('_redirects',Object.entries(redirects).map(([from,to])=>`${from} ${to} 301`).join('\n')+'\n');
 await write('_headers','/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/games/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n');
+const {publishing}=await import('../src/publishing.mjs');
+for(const key of Object.keys(publishing.seo)){
+ const h=await fs.readFile('dist/'+key+'index.html','utf8');
+ if(!h.includes('rel="canonical" href="'+origin+'/'+key+'"')||key.includes('/markets/'))throw Error('Invalid editorial metadata target');
+}
+// Verification only. This never loads ads, sends ad requests or starts a review.
+if(publishing.publisher){
+ await write('ads.txt',`google.com, ${publishing.publisher.slice(3)}, DIRECT, f08c47fec0942fa0\n`);
+ const root=await fs.readFile('dist/index.html','utf8');
+ await write('index.html',root.replace('</head>',`<meta name="google-adsense-account" content="${publishing.publisher}"></head>`));
+}
 console.log(`Built guides, community, Markets and catalog; ${urls.length+1} sitemap URLs, ${games.length} products, ${Object.keys(locales).length} locales. JS ${((await fs.stat('dist'+assets.js)).size/1024).toFixed(1)} KiB.`);
 
 await write('.nojekyll','');

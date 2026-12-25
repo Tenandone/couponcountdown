@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "verifiedQuotes": [],
+  "countryReferences": {
+    "KR": "KRW",
+    "JP": "JPY",
+    "TW": "TWD",
+    "VN": "VND",
+    "US": "USD",
+    "GB": "GBP",
+    "DE": "EUR",
+    "FR": "EUR",
+    "IT": "EUR",
+    "ES": "EUR",
+    "IN": "INR",
+    "ID": "IDR",
+    "BR": "BRL",
+    "MX": "MXN",
+    "PH": "PHP",
+    "TR": "TRY",
+    "CA": "CAD",
+    "TH": "THB",
+    "AU": "AUD",
+    "SG": "SGD",
+    "MY": "MYR",
+    "HK": "HKD",
+    "MO": "MOP",
+    "RU": "RUB",
+    "PL": "PLN",
+    "SA": "SAR",
+    "AE": "AED",
+    "NL": "EUR",
+    "AR": "ARS",
+    "CL": "CLP",
+    "PT": "EUR",
+    "NZ": "NZD",
+    "UA": "UAH"
+  },
+  "issuerRules": {
+    "apple": {
+      "name": "Apple",
+      "source": "https://support.apple.com/en-md/108285",
+      "slugs": [
+        "itunes-gift-card-us",
+        "itunes-gift-card-uk",
+        "itunes-gift-card-tr",
+        "itunes-gift-card-fr",
+        "itunes-gift-card-jp",
+        "itunes-gift-card-de"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "google": {
+      "name": "Google Play",
+      "source": "https://support.google.com/googleplay/answer/3422734?hl=en",
+      "slugs": [
+        "google-play-gift-card-us",
+        "google-play-gift-card-de"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "sony": {
+      "name": "PlayStation",
+      "source": "https://www.playstation.com/en-gb/support/store/ps-store-voucher-code-problems/",
+      "slugs": [
+        "playstation-gift-card",
+        "playstation-gift-card-de"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "switch": {
+      "name": "Nintendo",
+      "source": "https://www.nintendo.com/en-gb/Support/Purchases-Subscriptions/Purchased-Foreign-Nintendo-eShop-Card-1379028.html",
+      "slugs": [
+        "nintendo-eshop-gift-card-us",
+        "nintendo-eshop-gift-card-jp",
+        "nintendo-eshop-gift-card-de"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "roblox": {
+      "name": "Roblox",
+      "source": "https://en.help.roblox.com/hc/en-us/articles/115005566223-How-to-redeem-and-spend-your-Gift-Card",
+      "slugs": [
+        "roblox-gift-card-global",
+        "roblox-gift-card-us"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "netflix": {
+      "name": "Netflix",
+      "source": "https://help.netflix.com/en/node/32950",
+      "slugs": [
+        "netflix-gift-card"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "xbox": {
+      "name": "Microsoft",
+      "source": "https://support.microsoft.com/en-us/accounts-billing/change-your-country-or-region-in-microsoft-store",
+      "slugs": [
+        "xbox-gift-card-us",
+        "xbox-game-pass"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "supercell": {
+      "name": "Supercell",
+      "source": "https://supercell.com/en/safe-and-fair-play/",
+      "slugs": [
+        "brawl-stars",
+        "clash-of-clans",
+        "clash-royale",
+        "hay-day"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "freefire": {
+      "name": "Garena",
+      "source": "https://ffsupport.garena.com/hc/en-us/articles/4415252838682-Free-or-Cheap-In-Game-Diamonds-It-s-Probably-a-Scam",
+      "slugs": [
+        "free-fire",
+        "free-fire-gift-card"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "steam": {
+      "name": "Steam",
+      "source": "https://help.steampowered.com/en/faqs/view/2B3F-DAEF-846B-A0E8",
+      "slugs": [
+        "steam-wallet-code",
+        "steam-gift-card-my"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "pubg": {
+      "name": "PUBG MOBILE",
+      "source": "https://www.pubgmobile.com/webplat/info/news_version3/35372/57705/57706/57821/57822/57823/m22591/202106/891411.shtml",
+      "slugs": [
+        "pubg",
+        "pubgcoins"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "hoyo": {
+      "name": "HoYoverse",
+      "source": "https://support.hoyoverse.com/hc/en-us/articles/50333855778841-What-should-I-do-if-I-have-a-problem-with-my-in-game-purchase",
+      "slugs": [
+        "genshin-impact",
+        "honkai-star-rail",
+        "zenless-zone-zero"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "waves": {
+      "name": "Kuro Games",
+      "source": "https://wutheringwaves.kurogames.com/m/en/main/news/detail/2520",
+      "slugs": [
+        "wuthering-waves"
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    "lastwar": {
+      "name": "Last War",
+      "source": "https://store.lastwar.com/",
+      "slugs": [
+        "last-war-survival"
+      ],
+      "checkedOn": "2026-12-25"
+    }
+  }
+}
