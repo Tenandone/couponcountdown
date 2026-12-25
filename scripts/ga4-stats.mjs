@@ -1,3 +1,5 @@
+import {validStats} from '../public/page-views.mjs';
+export {validStats};
 import {createSign} from 'node:crypto';
 
 export const PROPERTY='528476729';
@@ -42,7 +44,7 @@ const MESSAGES=Object.freeze({
  COUNT_FORMAT:'Non-integer page views',
  COUNT_RANGE:'Unsafe integer',
  STATS_INVALID:'Invalid stats totals',
- GROWTH_RANGE:'Unsafe integer growth count',
+ OLDER_SNAPSHOT:'An older collection cannot replace newer stats',
  UNEXPECTED_ZERO:'Unexpected empty lifetime report',
  PREVIOUS_STATS:'Invalid previous stats JSON',
  STORAGE_READ:'Previous stats could not be read',
@@ -197,12 +199,11 @@ export function verifyDailyReport(report,{startDate,endDate,lifetime}={}){
  if(total!==lifetime)throw collectionError(stage,'DAILY_TOTAL');
  return today;
 }
-export function validStats(s){return s?.source==='GA4'&&s.metric==='page_view'&&s.propertyTimeZone==='Asia/Seoul'&&Number.isSafeInteger(s.totalPageViews)&&s.totalPageViews>=0&&Number.isSafeInteger(s.todayPageViews)&&s.todayPageViews>=0&&s.todayPageViews<=s.totalPageViews&&Number.isFinite(Date.parse(s.updatedAt))&&/^\d{4}-\d{2}-\d{2}$/.test(s.reportingDate||'');}
-export function withGrowthCount(stats){
+// An allowlist also strips derived fields and unrelated metadata from older snapshots.
+export function publicStats(stats){
  if(!validStats(stats))throw collectionError('stats','STATS_INVALID');
- const actualPageViews=stats.totalPageViews,displayGrowthCount=actualPageViews*1000;
- if(!Number.isSafeInteger(displayGrowthCount))throw collectionError('stats','GROWTH_RANGE');
- return {...stats,actualPageViews,displayGrowthCount};
+ const {totalPageViews,todayPageViews,updatedAt,reportingDate,source,metric,propertyTimeZone,totalStartDate}=stats;
+ return {totalPageViews,todayPageViews,updatedAt,reportingDate,source,metric,propertyTimeZone,totalStartDate,staleAfterHours:3};
 }
 export async function collectStats(token,{request=fetch,now=new Date(),sleep=wait,clock=Date.now,timeoutMs=30000,onDiagnostic}={}){
  const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'},options={request,sleep,clock,timeoutMs};

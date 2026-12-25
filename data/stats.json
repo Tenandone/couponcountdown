@@ -7,7 +7,5 @@
   "metric": "page_view",
   "propertyTimeZone": "Asia/Seoul",
   "totalStartDate": "2026-03-15",
-  "staleAfterHours": 3,
-  "actualPageViews": 711,
-  "displayGrowthCount": 711000
+  "staleAfterHours": 3
 }

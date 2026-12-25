@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Coupon Countdown//Game Events//EN
+BEGIN:VEVENT
+UID:pokemon-go-go-battle-league---holiday-cup-great-league-20261215T210000Z@couponcountdown.com
+DTSTAMP:20261215T210000Z
+SUMMARY:pokemon-go - GO Battle League - Holiday Cup Great League
+DTSTART:20261215T210000Z
+DTEND:20261229T210000Z
+URL:https://www.pokemongo.com/news/go-battle-league-daydream-destinations
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER;RELATED=END:-PT24H
+DESCRIPTION:pokemon-go - 24h
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pokemon-go-go-battle-league---great-ultra-master-mega-editions-20261229T210000Z@couponcountdown.com
+DTSTAMP:20261229T210000Z
+SUMMARY:pokemon-go - GO Battle League - Great Ultra Master Mega Editions
+DTSTART:20261229T210000Z
+DTEND:20270105T210000Z
+URL:https://www.pokemongo.com/news/go-battle-league-daydream-destinations
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER;RELATED=END:-PT24H
+DESCRIPTION:pokemon-go - 24h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

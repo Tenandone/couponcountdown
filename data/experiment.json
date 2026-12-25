@@ -1,0 +1,9 @@
+{
+  "active": "",
+  "experiments": {
+    "E01": "home-search-order",
+    "E02": "product-placement",
+    "E03": "event-access",
+    "E37": "check-region-and-total"
+  }
+}

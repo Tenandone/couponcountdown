@@ -1,0 +1,1148 @@
+{
+  "kingshot": {
+    "name": "Kingshot",
+    "sources": [
+      {
+        "label": "Century Games · Winter Wishes",
+        "url": "https://www.centurygames.com/kingshot-event-preview/"
+      },
+      {
+        "label": "Century Games · Kingshot",
+        "url": "https://centurygames.helpshift.com/hc/en/140-kingshot/faq/8540-battle-tips/?gv=wb&p=all"
+      }
+    ],
+    "redeem": "https://ks-giftcode.centurygame.com/",
+    "text": {
+      "ko": {
+        "about": "킹샷의 Winter Wishes에서는 임무로 받은 상자를 열어 나온 숫자와 같은 칸을 밝힙니다.",
+        "tip": "가로나 세로 한 줄을 완성하면 보상을 받습니다. 이벤트 종료와 교환소 폐점이 하루 차이이므로 임무를 먼저 끝내세요.",
+        "redeem": "프로필에서 플레이어 ID를 복사한 뒤 킹샷 공식 교환소에 입력하세요. 이벤트 재화 교환은 게임 안에서 진행합니다.",
+        "payment": "겨울 이벤트 재화와 유료 상품을 구분하세요. Winter Gift Shop에서 남은 재화로 받을 수 있는 보상부터 확인하세요."
+      },
+      "en": {
+        "about": "In Kingshot’s Winter Wishes, mission boxes reveal numbers that light up matching tiles.",
+        "tip": "Complete a row or column to earn rewards. Finish the missions first because the shop stays open a day longer than the event.",
+        "redeem": "Copy your player ID from your profile and use the Kingshot Gift Code Center. Spend event currency in the game.",
+        "payment": "Check which rewards your remaining Winter Credits can cover in the Winter Gift Shop before considering a paid item."
+      },
+      "ja": {
+        "about": "キングショットの Winter Wishes では、任務で入手した箱の数字に対応するマスが点灯します。",
+        "tip": "縦か横の列を完成させると報酬を獲得。交換所は１日長く開いているため、任務を先に済ませましょう。",
+        "redeem": "プロフィールのプレイヤーIDを公式交換サイトで入力します。イベント通貨はゲーム内で交換します。",
+        "payment": "有料商品を検討する前に、Winter Gift Shop で手持ちのイベント通貨と交換できる報酬を確認しましょう。"
+      },
+      "zh-tw": {
+        "about": "Kingshot 的 Winter Wishes 活動可開啟任務寶箱，點亮對應數字的格子。",
+        "tip": "完成一橫列或一直行即可獲得獎勵。商店比活動晚一天關閉，建議優先完成任務。",
+        "redeem": "從個人檔案複製玩家 ID，前往官方兌換中心輸入。活動貨幣請在遊戲內兌換。",
+        "payment": "考慮付費商品前，先到 Winter Gift Shop 查看剩餘活動貨幣能換取哪些獎勵。"
+      },
+      "es-419": {
+        "about": "En Winter Wishes de Kingshot, los cofres de misión revelan números que iluminan casillas.",
+        "tip": "Completa una fila o columna para ganar premios. La tienda cierra un día después del evento, así que termina las misiones primero.",
+        "redeem": "Copia tu ID de jugador y úsalo en el centro de canje de Kingshot. La moneda del evento se usa dentro del juego.",
+        "payment": "Antes de pagar, revisa qué premios puedes obtener con tus créditos de invierno en Winter Gift Shop."
+      },
+      "es-es": {
+        "about": "En Winter Wishes de Kingshot, el número de cada cofre de misión ilumina la casilla correspondiente.",
+        "tip": "Completa una fila o columna para obtener premios. Prioriza las misiones, ya que la tienda cierra un día más tarde.",
+        "redeem": "Copia tu ID de jugador en el perfil y úsalo en el centro de canje oficial. Gasta la moneda del evento dentro del juego.",
+        "payment": "Consulta en Winter Gift Shop qué premios cubren los créditos de invierno que te quedan antes de comprar."
+      },
+      "pt-br": {
+        "about": "No Winter Wishes de Kingshot, os números dos baús de missão acendem as casas correspondentes.",
+        "tip": "Complete uma linha ou coluna para ganhar prêmios. A loja fecha um dia depois do evento, então priorize as missões.",
+        "redeem": "Copie o ID do jogador no perfil e use a central oficial de resgate. A moeda do evento é usada dentro do jogo.",
+        "payment": "Veja na Winter Gift Shop quais prêmios seus créditos de inverno ainda compram antes de gastar dinheiro."
+      },
+      "ru": {
+        "about": "В событии Winter Wishes в Kingshot числа из сундуков за задания подсвечивают клетки поля.",
+        "tip": "За заполненный ряд или столбец дают награду. Магазин закрывается на день позже события, поэтому начните с заданий.",
+        "redeem": "Скопируйте ID игрока из профиля и укажите его в центре обмена Kingshot. Валюта события тратится в игре.",
+        "payment": "Проверьте в Winter Gift Shop, на какие награды хватит оставшихся зимних кредитов, прежде чем тратить деньги."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "whiteout-survival": {
+    "name": "Whiteout Survival",
+    "sources": [
+      {
+        "label": "Century Games · The Labyrinth",
+        "url": "https://centurygames.helpshift.com/hc/en/64-whiteout-survival/section/1359-the-labyrinth/"
+      },
+      {
+        "label": "Century Games · FAQ",
+        "url": "https://centurygames.helpshift.com/hc/en/64-whiteout-survival/faq/7390-how-is-this-feature-unlocked/?l=en"
+      }
+    ],
+    "redeem": "https://wos-giftcode.centurygame.com/",
+    "text": {
+      "ko": {
+        "about": "화이트아웃 서바이벌에서 미궁이 보이지 않는다면 서버 개설 주차부터 확인하세요. 공식 안내의 개방일은 서버 개설 후 4주차 월요일입니다.",
+        "tip": "건물 조건은 용광로 19레벨과 지휘부 1레벨입니다. 개방일 전이라면 조건을 달성해도 다음 일정까지 기다려야 합니다.",
+        "redeem": "영주 프로필에 표시된 플레이어 ID와 코드를 공식 교환소에 입력하고 화면 인증을 마치세요.",
+        "payment": "미궁의 개방 시점과 상점 갱신 주기는 다릅니다. 미궁 상점의 주간 상품과 서버 진행 조건을 확인하세요."
+      },
+      "en": {
+        "about": "If the Labyrinth is missing in Whiteout Survival, check the age of your server. The official opening is Monday of its fourth week.",
+        "tip": "You also need Furnace level 19 and Command Center level 1. Raising both early will not move the opening date.",
+        "redeem": "Use the player ID from your Chief profile at the official Gift Code Center and complete the verification shown there.",
+        "payment": "The Labyrinth Shop refreshes weekly. Check whether the item you want also depends on server progression."
+      },
+      "ja": {
+        "about": "ホワイトアウト・サバイバルで迷宮が見つからない場合はサーバーの開設時期を確認。公式の解放日は開設から４週目の月曜日です。",
+        "tip": "大溶鉱炉レベル19と司令部レベル１も必要です。建物を先に強化しても、解放日までは待つ必要があります。",
+        "redeem": "領主プロフィールのプレイヤーIDとコードを公式交換サイトで入力し、画面の認証を済ませます。",
+        "payment": "迷宮ショップは毎週更新されます。目当ての商品にサーバー進行条件が付いていないか確認しましょう。"
+      },
+      "zh-tw": {
+        "about": "《寒霜啟示錄》若找不到迷宮，先確認開服時間。官方說明為開服第4週的星期一開放。",
+        "tip": "建築條件為熔爐19級與指揮部1級。提前升級也要等到開放日期。",
+        "redeem": "在官方兌換中心輸入領主個人檔案中的玩家 ID 與禮包碼，完成畫面驗證。",
+        "payment": "迷宮商店每週更新，請確認想兌換的物品是否還有伺服器進度要求。"
+      },
+      "es-419": {
+        "about": "Si no ves el Laberinto en Whiteout Survival, revisa la edad del servidor. Se habilita el lunes de la cuarta semana.",
+        "tip": "También se requiere el horno de nivel 19 y el centro de mando de nivel 1. Alcanzarlos antes no adelanta la fecha.",
+        "redeem": "Usa el ID de tu perfil de jefe en el centro oficial e ingresa el código. Completa la verificación de pantalla.",
+        "payment": "La tienda del Laberinto se renueva cada semana. Revisa si el artículo también depende del progreso del servidor."
+      },
+      "es-es": {
+        "about": "Si no encuentras el Laberinto de Whiteout Survival, comprueba la antigüedad del servidor. Se abre el lunes de la cuarta semana.",
+        "tip": "También necesitas el horno de nivel 19 y el centro de mando de nivel 1. Subirlos antes no adelanta la apertura.",
+        "redeem": "Introduce el ID de tu perfil de jefe y el código en la web oficial y completa la verificación.",
+        "payment": "La tienda del Laberinto se actualiza semanalmente. Comprueba los requisitos de progreso del servidor para cada artículo."
+      },
+      "pt-br": {
+        "about": "Se o Labirinto não apareceu em Whiteout Survival, confira a idade do servidor. Ele abre na segunda-feira da quarta semana.",
+        "tip": "Também é preciso ter a fornalha no nível 19 e o centro de comando no nível 1. Atingir os níveis antes não antecipa a abertura.",
+        "redeem": "Informe o ID do perfil de chefe e o código na página oficial e conclua a verificação.",
+        "payment": "A loja do Labirinto é renovada toda semana. Veja se o item exige um determinado progresso no servidor."
+      },
+      "ru": {
+        "about": "Если Лабиринт в Whiteout Survival не виден, проверьте возраст сервера. Он открывается в понедельник четвёртой недели.",
+        "tip": "Также нужны печь 19-го уровня и командный центр 1-го уровня. Если улучшить их раньше, придётся дождаться открытия.",
+        "redeem": "Введите ID из профиля вождя и код на официальном сайте, затем пройдите проверку.",
+        "payment": "Магазин Лабиринта обновляется еженедельно. Проверьте, зависит ли доступность товара от прогресса сервера."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "last-war-survival": {
+    "name": "Last War: Survival",
+    "sources": [
+      {
+        "label": "Last War Wiki · Squads",
+        "url": "https://wiki.lastwar.com/en/show/18"
+      },
+      {
+        "label": "Last War Wiki · Gift codes",
+        "url": "https://wiki.lastwar.com/en/show/217"
+      }
+    ],
+    "redeem": "https://lastwar-h5.lastwargame.com/platform/cdkey/index.html#/login",
+    "text": {
+      "ko": {
+        "about": "라스트 워에서 첫 부대를 만들 때는 방어형 영웅을 앞줄에 두고 공격형과 지원형을 뒷줄에 배치해 보세요.",
+        "tip": "탱크는 미사일, 미사일은 항공기, 항공기는 탱크에 유리합니다. 상대 병종과 내 부대의 동일 병종 보너스를 함께 비교하세요.",
+        "redeem": "보상을 받을 캐릭터의 UID로 공식 Gift Center에 들어가 코드를 입력한 뒤 해당 캐릭터의 우편을 확인하세요.",
+        "payment": "한 부대를 집중 육성하는 경우 주력 공격 영웅의 포탑과 칩에 필요한 재료부터 계산하세요."
+      },
+      "en": {
+        "about": "Build your first Last War squad with defenders in front and attackers and supports behind.",
+        "tip": "Tanks counter missiles, missiles counter aircraft, and aircraft counter tanks. Weigh that matchup against your same-type lineup bonus.",
+        "redeem": "Enter the intended character’s UID at the official Gift Center, submit the code and check that character’s mail.",
+        "payment": "If you focus on one squad, count the materials needed for your main attacker’s turret and chip before buying packs."
+      },
+      "ja": {
+        "about": "ラストウォーでは前列に防御型、後列に攻撃型と支援型を配置してみましょう。",
+        "tip": "戦車はミサイルに、ミサイルは航空機に、航空機は戦車に有利です。相手との相性と同種部隊ボーナスを比較しましょう。",
+        "redeem": "報酬を受け取るキャラクターのUIDを公式サイトで入力し、交換後にそのキャラクターのメールを確認します。",
+        "payment": "主力部隊の育成では、攻撃役の砲塔とチップに必要な素材から計算しましょう。"
+      },
+      "zh-tw": {
+        "about": "在 Last War 編組首支隊伍時，可將防禦英雄放前排，攻擊與輔助英雄放後排。",
+        "tip": "坦克剋飛彈、飛彈剋飛機、飛機剋坦克。請同時比較兵種相剋和同兵種加成。",
+        "redeem": "用領獎角色的 UID 登入官方 Gift Center，輸入序號後確認該角色的信箱。",
+        "payment": "集中培養主力隊伍時，先計算主要攻擊英雄升級砲塔與晶片所需的材料。"
+      },
+      "es-419": {
+        "about": "En tu primer escuadrón de Last War, coloca defensores adelante y atacantes y apoyos atrás.",
+        "tip": "Los tanques vencen a los misiles, los misiles a los aviones y los aviones a los tanques. Compara esa ventaja con el bono por tipo de tropa.",
+        "redeem": "Entra al centro de regalos con el UID del personaje correcto, ingresa el código y revisa su correo.",
+        "payment": "Antes de comprar paquetes, calcula los materiales de la torreta y el chip de tu atacante principal."
+      },
+      "es-es": {
+        "about": "En Last War, prueba a colocar defensores delante y héroes de ataque y apoyo detrás.",
+        "tip": "Los tanques tienen ventaja frente a misiles, los misiles frente a aeronaves y las aeronaves frente a tanques. Valora también la bonificación por tipo.",
+        "redeem": "Usa el UID del personaje en el centro de regalos, introduce el código y revisa su buzón.",
+        "payment": "Si mejoras un solo escuadrón, calcula primero el material de la torreta y el chip del atacante principal."
+      },
+      "pt-br": {
+        "about": "Em Last War, teste defensores na frente e atacantes e heróis de suporte atrás.",
+        "tip": "Tanques têm vantagem contra mísseis, mísseis contra aeronaves e aeronaves contra tanques. Compare isso com o bônus de tropas do mesmo tipo.",
+        "redeem": "Use o UID do personagem correto na central de presentes, digite o código e confira o correio dele.",
+        "payment": "Calcule os materiais da torre e do chip do atacante principal antes de comprar pacotes."
+      },
+      "ru": {
+        "about": "В первый отряд Last War поставьте защитников впереди, а бойцов атаки и поддержки сзади.",
+        "tip": "Танки сильнее против ракет, ракеты против авиации, а авиация против танков. Учитывайте и бонус за отряд одного типа.",
+        "redeem": "Укажите UID нужного персонажа в центре подарков, введите код и проверьте почту этого персонажа.",
+        "payment": "Перед покупкой наборов подсчитайте материалы для башни и чипа основного атакующего героя."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "tiles-survive": {
+    "name": "Tiles Survive",
+    "sources": [
+      {
+        "label": "TilesSurvive.net · Beginner",
+        "url": "https://tilessurvive.net/en/guides/beginner-guide/"
+      },
+      {
+        "label": "TilesSurvive.net · Gift codes",
+        "url": "https://tilessurvive.net/en/guides/gift-code-how-to-use/"
+      }
+    ],
+    "text": {
+      "ko": {
+        "about": "타일서바이벌 초반에는 발전소의 다음 레벨을 목표로 잡고, 먼저 필요한 선행 건물을 정리하세요.",
+        "tip": "가속을 모두 쓰기 전에 이벤트 점수표에서 건설과 연구 중 어떤 활동을 보상하는지 확인하세요. 점수 조건과 완료 시점을 함께 맞춰 보세요.",
+        "redeem": "게임 안에서 프로필 → 설정 → 패키지교환을 열고 코드의 대소문자를 맞춰 입력합니다.",
+        "payment": "가속 패키지는 표시된 총시간만 보지 말고 건설 전용, 연구 전용, 공용 중 현재 작업에 쓸 수 있는 시간만 합산하세요."
+      },
+      "en": {
+        "about": "In Tiles Survive, pick the next Power Plant level as your first target and list its required buildings.",
+        "tip": "Check which actions score in the current event before spending speedups. Time construction or research to match the scoring rules.",
+        "redeem": "Open your profile in the game, select Settings and Package Exchange, and enter the code with its original capitalization.",
+        "payment": "When comparing speedup packs, count only the construction, research or general hours that can be used for your current task."
+      },
+      "ja": {
+        "about": "タイルズ・サバイブでは発電所の次のレベルを目標にし、必要な施設を洗い出しましょう。",
+        "tip": "加速を使う前にイベントの採点条件を確認し、建設や研究の完了時期を合わせてみましょう。",
+        "redeem": "ゲーム内のプロフィールから設定を開き、パッケージ交換で大文字と小文字を区別して入力します。",
+        "payment": "加速パックの合計時間だけで選ばず、建設・研究・汎用のうち今回の作業に使える分だけ合計しましょう。"
+      },
+      "zh-tw": {
+        "about": "在 Tiles Survive 初期，先以發電廠的下一等級為目標，列出所需的前置建築。",
+        "tip": "使用加速前確認活動計分條件，配合建設或研究可以得分的時段安排完成時間。",
+        "redeem": "在遊戲內開啟個人檔案，前往設定的禮包兌換，依原本大小寫輸入序號。",
+        "payment": "比較加速包時，分清建築、研究及通用加速，只加總本次能用的時數。"
+      },
+      "es-419": {
+        "about": "En Tiles Survive, toma como meta el siguiente nivel de la central eléctrica y anota los edificios requeridos.",
+        "tip": "Antes de usar aceleradores, revisa si el evento da puntos por construcción o investigación y ajusta tus tiempos.",
+        "redeem": "En el perfil del juego, abre Ajustes y busca Package Exchange. Respeta las mayúsculas del código.",
+        "payment": "Al comparar paquetes, suma solo las horas de construcción, investigación o aceleración general que sirvan para tu tarea."
+      },
+      "es-es": {
+        "about": "En Tiles Survive, fija como objetivo el siguiente nivel de la central eléctrica y revisa los edificios necesarios.",
+        "tip": "Consulta las reglas del evento antes de gastar aceleradores. Programa la construcción y la investigación según la puntuación.",
+        "redeem": "Desde el perfil, entra en Ajustes y busca el canje de paquetes. Respeta las mayúsculas al escribir el código.",
+        "payment": "Compara los lotes sumando únicamente las horas de construcción, investigación o uso general que puedas aprovechar."
+      },
+      "pt-br": {
+        "about": "Em Tiles Survive, defina o próximo nível da usina como meta e liste os prédios necessários.",
+        "tip": "Veja se o evento pontua construção ou pesquisa antes de usar aceleradores. Ajuste o horário de conclusão às regras.",
+        "redeem": "Abra o perfil do jogo, entre nas configurações e procure a troca de pacotes. Respeite as maiúsculas do código.",
+        "payment": "Compare os pacotes somando só as horas de construção, pesquisa ou uso geral que servem para a tarefa atual."
+      },
+      "ru": {
+        "about": "В Tiles Survive начните с очередного уровня электростанции и выпишите необходимые для него здания.",
+        "tip": "Перед использованием ускорений проверьте, за что дают очки события. Подберите время завершения строительства или исследования.",
+        "redeem": "В профиле откройте настройки, выберите обмен пакетов и введите код с учётом регистра.",
+        "payment": "При сравнении наборов учитывайте только часы строительных, исследовательских или общих ускорений, которые подходят для вашей задачи."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "genshin-impact": {
+    "name": "Genshin Impact",
+    "sources": [
+      {
+        "label": "HoYoverse · Genshin Impact",
+        "url": "https://support.hoyoverse.com/hc/en-us/articles/50333794943513-How-do-I-redeem-a-gift-code"
+      },
+      {
+        "label": "HoYoverse · Primogems",
+        "url": "https://support.hoyoverse.com/hc/en-us/articles/50333936115097-How-can-I-get-more-Primogems"
+      },
+      {
+        "label": "HoYoverse · Winter Nears Its End",
+        "url": "https://genshin.hoyoverse.com/en/news/detail/168361"
+      },
+      {
+        "label": "HoYoverse · Discord Quest 7.3",
+        "url": "https://genshin.hoyoverse.com/m/en/news/detail/168399"
+      }
+    ],
+    "redeem": "https://genshin.hoyoverse.com/en/gift",
+    "text": {
+      "ko": {
+        "about": "원신을 처음 시작했다면 이동 경로를 따라 워프 포인트를 열고 주변 상자를 찾아보세요. 두 활동으로 원석을 모을 수 있습니다. 원신 7.3 Discord 퀘스트는 공용 코드가 없습니다. 퀘스트를 수락한 뒤 Discord 데스크톱 앱에 로그인한 상태로 PC에서 15분간 플레이하면 개인 코드를 신청할 수 있습니다. 선착순 90만 개로 한정됩니다.",
+        "tip": "방송 코드가 만료됐다면 기간 한정 이벤트와 미완료 월드 임무에서 원석 보상을 확인하세요. 공식 웹 이벤트 Winter Nears Its End의 임무 보상에는 원석이 포함됩니다. 공지된 마감은 2026년 12월 29일 15:59:59 UTC입니다.",
+        "redeem": "공식 교환 페이지에서 등록한 뒤 게임 우편을 열어 직접 수령하세요. 보상 우편은 보통 30일 후 만료됩니다.",
+        "payment": "보유 원석과 구매하려는 창세의 결정 수량을 구분해 기록한 뒤 필요한 양을 계산하세요."
+      },
+      "en": {
+        "about": "Follow your exploration route in Genshin Impact, unlocking waypoints and checking nearby chests for Primogems. The Genshin 7.3 Discord Quest has no shared code. Accept the quest and play on PC for 15 minutes while signed in to the Discord desktop app to claim an individual code. Only the first 900,000 claims are available.",
+        "tip": "If a livestream code expired, check limited events and unfinished World Quests for Primogem rewards. The Winter Nears Its End web event includes Primogems for missions. The announced deadline is December 29, 2026 at 15:59:59 UTC.",
+        "redeem": "Use the official redemption site, then collect the reward from in-game mail. The mail usually expires after 30 days.",
+        "payment": "Track your existing Primogems separately from the Genesis Crystals in a paid pack before deciding how much you need."
+      },
+      "ja": {
+        "about": "原神では探索ルート上のワープポイントを開放し、周囲の宝箱を探すと原石を集められます。 原神7.3のDiscordクエストに共通コードはありません。クエストを受け、DiscordデスクトップアプリにログインしたままPCで15分プレイすると、先着90万件まで個別コードを申請できます。",
+        "tip": "生放送コードが切れたら、期間限定イベントや未完了の世界任務の原石報酬を確認しましょう。 ウェブイベント「Winter Nears Its End」では任務報酬に原石が含まれます。告知の期限は2026年12月29日15:59:59 UTCです。",
+        "redeem": "公式交換サイトで入力してからゲーム内メールで受け取ります。報酬メールの期限は通常30日です。",
+        "payment": "手持ちの原石と購入予定の創世結晶の数を分けて記録し、必要な量を計算しましょう。"
+      },
+      "zh-tw": {
+        "about": "在《原神》探索時沿路開啟傳送錨點、尋找附近的寶箱，就能累積原石。 原神 7.3 Discord 任務沒有共用兌換碼。接受任務後，保持登入 Discord 桌面版並在電腦上遊玩 15 分鐘，即可申領個人兌換碼，限前 90 萬份。",
+        "tip": "直播序號過期時，可查看限時活動與未完成世界任務的原石獎勵。 網頁活動 Winter Nears Its End 的任務獎勵包含原石，公告截止時間是 2026 年 12 月 29 日 15:59:59 UTC。",
+        "redeem": "在官方兌換頁輸入後，請到遊戲信箱領取。獎勵郵件通常會在30天後到期。",
+        "payment": "分開記錄已有的原石與儲值方案的創世結晶，再計算需求。"
+      },
+      "es-419": {
+        "about": "En Genshin Impact, activa los puntos de teletransporte y busca cofres cercanos para reunir Protogemas. La misión de Discord de Genshin 7.3 no tiene un código compartido. Acéptala y juega 15 minutos en PC con la sesión abierta en la app de escritorio de Discord. Se entregan códigos individuales a las primeras 900 000 solicitudes.",
+        "tip": "Si venció el código de una transmisión, revisa los eventos temporales y las misiones de mundo pendientes. Las misiones del evento web Winter Nears Its End incluyen Protogemas. El plazo anunciado termina el 29 de diciembre de 2026 a las 15:59:59 UTC.",
+        "redeem": "Canjea el código en la web oficial y reclama el premio en el correo del juego. El mensaje suele vencer a los 30 días.",
+        "payment": "Separa tus Protogemas de los Cristales génesis del paquete antes de calcular cuánto necesitas."
+      },
+      "es-es": {
+        "about": "En Genshin Impact, desbloquea los puntos de teletransporte y abre cofres en tu ruta para conseguir Protogemas. La misión de Discord de Genshin 7.3 no tiene un código común. Acepta la misión y juega 15 minutos en PC con la sesión iniciada en la aplicación de escritorio de Discord. Hay 900 000 códigos individuales por orden de solicitud.",
+        "tip": "Si ha caducado un código del directo, revisa las misiones de mundo pendientes y los eventos temporales. Entre los premios de las misiones del evento web Winter Nears Its End hay Protogemas. El plazo anunciado acaba el 29 de diciembre de 2026 a las 15:59:59 UTC.",
+        "redeem": "Canjea el código en la web oficial y recoge la recompensa en el correo. El mensaje suele caducar a los 30 días.",
+        "payment": "Anota por separado las Protogemas que tienes y los Cristales génesis del lote antes de calcular el importe."
+      },
+      "pt-br": {
+        "about": "Em Genshin Impact, desbloqueie pontos de teleporte e procure baús no caminho para obter Gemas Essenciais. A missão de Genshin 7.3 no Discord não tem código coletivo. Aceite a missão e jogue por 15 minutos no PC com o aplicativo do Discord para computador conectado. Há 900 mil códigos individuais por ordem de solicitação.",
+        "tip": "Se o código da transmissão expirou, veja os eventos temporários e as Missões do Mundo pendentes. As missões do evento web Winter Nears Its End incluem Gemas Essenciais. O prazo anunciado termina em 29 de dezembro de 2026 às 15:59:59 UTC.",
+        "redeem": "Resgate no site oficial e retire o prêmio pelo correio do jogo. A mensagem costuma expirar em 30 dias.",
+        "payment": "Separe suas Gemas Essenciais dos Cristais Gênesis do pacote antes de calcular o que falta."
+      },
+      "ru": {
+        "about": "В Genshin Impact открывайте точки телепортации и сундуки по пути, чтобы получать Камни Истока. В задании Genshin 7.3 в Discord нет общего кода. Примите задание и играйте 15 минут на ПК, оставаясь в аккаунте настольного приложения Discord. Индивидуальные коды получат первые 900 000 заявителей.",
+        "tip": "Если код трансляции истёк, проверьте награды временных событий и незавершённых заданий мира. За задания веб-события Winter Nears Its End можно получить Камни Истока. Объявленный срок — 29 декабря 2026 года, 15:59:59 UTC.",
+        "redeem": "Введите код на официальном сайте и заберите награду по игровой почте. Письмо обычно хранится 30 дней.",
+        "payment": "Считайте имеющиеся Камни Истока отдельно от Кристаллов Сотворения в платном наборе."
+      }
+    },
+    "checkedAt": "2026-12-25T06:01:25.196Z"
+  },
+  "honkai-star-rail": {
+    "name": "Honkai: Star Rail",
+    "sources": [
+      {
+        "label": "HoYoverse · Star Rail",
+        "url": "https://support.hoyoverse.com/hc/en-us/articles/50913708258713-How-to-redeem-a-code"
+      },
+      {
+        "label": "HoYoverse · Purchase history",
+        "url": "https://support.hoyoverse.com/hc/en-us/articles/49686177025945-How-do-I-view-my-purchase-history"
+      }
+    ],
+    "redeem": "https://hsr.hoyoverse.com/gift",
+    "text": {
+      "ko": {
+        "about": "붕괴 스타레일의 리딤코드는 사용하는 기기에 따라 입력 위치가 다릅니다.",
+        "tip": "아이폰에서 게임 내 입력란을 찾지 못했다면 웹 교환소를 이용하세요. 같은 개척자 계정인지 먼저 확인합니다.",
+        "redeem": "Android에서는 휴대폰 메뉴의 프로필 사진을 누른 뒤 ⋯에서 리딤코드를 엽니다. iOS에서는 공식 웹사이트에서 등록합니다.",
+        "payment": "꿈의 파편이 보이지 않으면 휴대폰 메뉴에서 오류 신고 → 계정 내역 → 꿈의 파편 기록 순서로 최근 6개월 내역을 대조하세요. 모바일 영수증은 결제 플랫폼에서 확인합니다."
+      },
+      "en": {
+        "about": "Honkai: Star Rail offers different redemption paths by device.",
+        "tip": "If there is no entry field on your iPhone, open the web form and verify your Trailblazer account.",
+        "redeem": "On Android, open the in-game phone, tap your avatar, then the three dots and Redemption Code. On iOS, use the official site.",
+        "payment": "To check Oneiric Shards for the last six months, open the phone menu and choose Bug Report → Account History → Oneiric Shards Record. Mobile receipts come from your payment platform."
+      },
+      "ja": {
+        "about": "崩壊：スターレイルのコード入力方法は端末によって異なります。",
+        "tip": "iPhone に入力欄がないときは、ウェブでいつもの開拓者のアカウントか確認しましょう。",
+        "redeem": "Android ではゲーム内スマホのプロフィール画像をタップし、三点メニューの交換コードを選びます。iOS では公式サイトから入力します。",
+        "payment": "スマホメニューの不具合報告からアカウント履歴を開き、過去6か月の往日の夢華の記録を照合します。スマホ決済の領収書は決済先で確認します。"
+      },
+      "zh-tw": {
+        "about": "《崩壞：星穹鐵道》的兌換方式因裝置而異。",
+        "tip": "若在 iPhone 上找不到輸入欄位，請開啟網頁並確認是平常使用的開拓者帳號。",
+        "redeem": "Android 可在遊戲內手機點頭像，從三點選單開啟兌換碼。iOS 請使用官網。",
+        "payment": "在手機選單的問題回報中開啟帳號紀錄，查看近 6 個月的古老夢華紀錄。行動裝置的收據請向付款平台查詢。"
+      },
+      "es-419": {
+        "about": "El canje en Honkai: Star Rail depende del dispositivo.",
+        "tip": "Si no aparece la opción en tu iPhone, abre el formulario web y confirma tu cuenta de Trazacaminos.",
+        "redeem": "En Android, abre el teléfono del juego, toca el avatar y el menú de tres puntos y elige el canje. En iOS, usa la web oficial.",
+        "payment": "En el teléfono del juego entra a Reportar error, historial de cuenta y registro de esquirlas oníricas para consultar los últimos seis meses. Busca el recibo móvil en la plataforma de pago."
+      },
+      "es-es": {
+        "about": "El procedimiento para canjear códigos de Honkai: Star Rail cambia según el dispositivo.",
+        "tip": "Si en el iPhone no ves la casilla, abre la web y confirma que usas tu cuenta de Trazacaminos.",
+        "redeem": "En Android, abre el móvil del juego, pulsa el avatar y elige el canje en el menú de tres puntos. En iOS, usa la web oficial.",
+        "payment": "En el móvil del juego abre el informe de errores y el historial de la cuenta para revisar las esquirlas oníricas de los últimos seis meses. Consulta el recibo en la plataforma de pago."
+      },
+      "pt-br": {
+        "about": "O resgate de Honkai: Star Rail varia conforme o dispositivo.",
+        "tip": "Se não achar o campo no iPhone, abra o formulário na web e confirme a conta do Desbravador.",
+        "redeem": "No Android, abra o celular do jogo, toque no avatar e no menu de três pontos e escolha o resgate. No iOS, use o site oficial.",
+        "payment": "No celular do jogo, abra o relatório de erros e o histórico da conta para consultar os Fragmentos Oníricos dos últimos seis meses. Confira o recibo na plataforma de pagamento."
+      },
+      "ru": {
+        "about": "В Honkai: Star Rail способ ввода кода зависит от устройства.",
+        "tip": "Если на iPhone нет поля для кода, откройте сайт и проверьте аккаунт Первопроходца.",
+        "redeem": "На Android откройте телефон в игре, нажмите на аватар и выберите ввод кода в меню с тремя точками. На iOS используйте сайт.",
+        "payment": "В игровом телефоне откройте сообщение об ошибке и историю аккаунта. Сверьте записи о сущностях древних снов за последние шесть месяцев. Чеки за мобильные покупки ищите на платёжной платформе."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "zenless-zone-zero": {
+    "name": "Zenless Zone Zero",
+    "sources": [
+      {
+        "label": "HoYoverse · Zenless Zone Zero",
+        "url": "https://support.hoyoverse.com/hc/en-us/articles/51005674249881-How-do-I-redeem-a-gift-or-redemption-code"
+      }
+    ],
+    "redeem": "https://zenless.hoyoverse.com/redemption",
+    "text": {
+      "ko": {
+        "about": "젠레스 존 제로의 리딤코드 기능은 프롤로그에서 특정 임무를 끝낸 뒤 열립니다.",
+        "tip": "입력 메뉴가 없다면 공식 도움말에서 영문으로 Business x Strangeness x Justness라고 부르는 임무의 완료 여부를 확인하세요.",
+        "redeem": "게임 왼쪽 위 메뉴에서 더보기와 리딤코드를 차례로 선택하거나 공식 웹페이지를 이용하세요. 보상은 우편으로 받습니다.",
+        "payment": "한 번 사용한 코드는 되돌릴 수 없습니다. 상품을 선택할 때도 자신의 서버와 캐릭터가 맞는지 먼저 확인하세요."
+      },
+      "en": {
+        "about": "Zenless Zone Zero unlocks code redemption during the Prologue.",
+        "tip": "If the option is missing, check whether you finished the mission Business x Strangeness x Justness.",
+        "redeem": "Open the top-left menu, select More, then Redemption Code. You can also use the official site. Claim the reward by mail.",
+        "payment": "A redeemed code cannot be reversed. Double-check your server and character before selecting a paid pack too."
+      },
+      "ja": {
+        "about": "ゼンレスゾーンゼロの交換コード機能は序章の途中で解放されます。",
+        "tip": "項目がない場合は、公式英語ヘルプで Business x Strangeness x Justness と記載されている任務の進行状況を確認してください。",
+        "redeem": "左上のメニューから「その他」の交換コードを選ぶか、公式サイトで入力し、メールから報酬を受け取ります。",
+        "payment": "使用済みのコードは取り消せません。課金パックを選ぶ際もサーバーとキャラクターを確認しましょう。"
+      },
+      "zh-tw": {
+        "about": "《絕區零》的兌換碼功能會在序章進行途中開放。",
+        "tip": "若找不到選項，請確認是否完成官方英文說明所列的 Business x Strangeness x Justness 任務。",
+        "redeem": "從左上選單開啟「更多」並選兌換碼，或在官網輸入。獎勵由郵件領取。",
+        "payment": "兌換後無法撤銷。選購商品前也要確認伺服器和角色。"
+      },
+      "es-419": {
+        "about": "Zenless Zone Zero habilita el canje de códigos durante el prólogo.",
+        "tip": "Si no ves la opción, revisa si completaste la misión que la ayuda en inglés llama Business x Strangeness x Justness.",
+        "redeem": "En el menú superior izquierdo, abre Más y selecciona la opción de canje. También puedes usar la web oficial. Revisa el correo del juego.",
+        "payment": "Un canje no se puede deshacer. Antes de elegir un paquete de pago, confirma también el servidor y el personaje."
+      },
+      "es-es": {
+        "about": "En Zenless Zone Zero, el canje se desbloquea durante el prólogo.",
+        "tip": "Si no encuentras el menú, comprueba la misión que figura como Business x Strangeness x Justness en la ayuda en inglés.",
+        "redeem": "En el menú de arriba a la izquierda, entra en Más y elige el canje de códigos. También puedes usar la web oficial. Recoge el premio en el correo.",
+        "payment": "El canje es irreversible. Comprueba también el servidor y el personaje antes de comprar un lote."
+      },
+      "pt-br": {
+        "about": "O resgate de códigos de Zenless Zone Zero é liberado durante o prólogo.",
+        "tip": "Se a opção não aparecer, confira se concluiu a missão chamada Business x Strangeness x Justness na ajuda em inglês.",
+        "redeem": "No menu superior esquerdo, toque em Mais e selecione o resgate de códigos. Outra opção é o site oficial. Retire o prêmio no correio.",
+        "payment": "Não é possível desfazer um resgate. Antes de comprar um pacote, confira também o servidor e o personagem."
+      },
+      "ru": {
+        "about": "В Zenless Zone Zero активация кодов открывается по ходу пролога.",
+        "tip": "Если пункта нет, проверьте задание, которое в английской справке называется Business x Strangeness x Justness.",
+        "redeem": "В левом верхнем меню откройте дополнительные функции и выберите ввод кода или воспользуйтесь официальным сайтом. Заберите награду по почте.",
+        "payment": "Отменить активацию нельзя. Перед покупкой набора также сверяйте сервер и персонажа."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "pokemon-go": {
+    "name": "Pokémon GO",
+    "sources": [
+      {
+        "label": "Pokémon GO · Web Store",
+        "url": "https://niantic.helpshift.com/hc/en/48-web-store/faq/5392-redeeming-pokemon-go-offer-codes/"
+      },
+      {
+        "label": "Pokémon GO · Daydream Destinations",
+        "url": "https://www.pokemongo.com/news/go-battle-league-daydream-destinations"
+      },
+      {
+        "label": "Pokémon GO · Winter Holiday",
+        "url": "https://www.pokemongo.com/en/news/winter-holiday-2026"
+      }
+    ],
+    "redeem": "https://store.pokemongo.com/offer-redemption",
+    "text": {
+      "ko": {
+        "about": "Pokémon GO에서는 제휴 행사나 특별 이벤트 때 제공되는 코드를 웹에서 등록할 수 있습니다. 2026년 12월 홀리데이컵에는 CP 1,500 이하인 노말·풀·전기·비행·얼음·고스트 타입만 참가할 수 있습니다. 강화 전에 CP를 확인하세요.",
+        "tip": "Niantic Kids 계정은 기본 설정에서 스폰서 보상을 받을 수 없습니다. 보호자가 승인한 설정을 확인하세요. 겨울 홀리데이 GO패스의 진행 기한은 현지 시각 2026년 12월 28일 20시, 열린 보상의 수령 기한은 30일 20시입니다.",
+        "redeem": "평소 플레이하는 계정으로 웹 스토어에 로그인해 코드를 입력하고 게임에서 지급 내역을 확인하세요.",
+        "payment": "행사 코드와 유료 기프트카드가 같은 입력 화면을 사용합니다. 입력 전에 계정과 카드 조건을 대조하세요."
+      },
+      "en": {
+        "about": "Pokémon GO sometimes distributes offer codes through partnerships and special events. The December 2026 Holiday Cup allows Pokémon up to 1,500 CP with a Normal, Grass, Electric, Flying, Ice or Ghost type. Check CP before powering up.",
+        "tip": "Niantic Kids blocks sponsored offers by default. Check the permissions set by the parent or guardian. For the Winter Holiday GO Pass, progression ends at 8 p.m. on December 28, 2026. Claim unlocked rewards by 8 p.m. on December 30. Both times are local.",
+        "redeem": "Sign in to the Web Store with the account you play on, submit the code and check your inventory in the game.",
+        "payment": "Gift cards and offer codes share a redemption page. Check the intended account and the card terms before submitting."
+      },
+      "ja": {
+        "about": "Pokémon GO の提携企画や特別イベントで配布されるコードは、ウェブで引き換えられます。 2026年12月のホリデーカップはCP1,500以下で、ノーマル・くさ・でんき・ひこう・こおり・ゴーストのいずれかのタイプが対象です。強化前にCPを確認しましょう。",
+        "tip": "Niantic Kids では初期設定でスポンサー特典を受け取れません。保護者の許可設定を確認しましょう。 ウィンターホリデーのGOパスは現地時間2026年12月28日20時まで進められます。解放した報酬は現地時間30日20時までに受け取りましょう。",
+        "redeem": "いつものアカウントでウェブストアにログインし、コード入力後にゲームで受け取りを確認します。",
+        "payment": "ギフトカードも同じページで扱います。入力前に対象アカウントとカードの条件を確認してください。"
+      },
+      "zh-tw": {
+        "about": "Pokémon GO 有時會在合作活動或特別活動發放可於網頁兌換的序號。 2026 年 12 月的假日盃限 CP 1,500 以下，且需具備一般、草、電、飛行、冰或幽靈屬性。強化前先看 CP。",
+        "tip": "Niantic Kids 預設無法使用贊助優惠。請查看家長或監護人核准的權限。 冬日假期 GO Pass 可累積進度至當地時間 2026 年 12 月 28 日 20 時。已解鎖獎勵須於當地時間 30 日 20 時前領取。",
+        "redeem": "使用平常遊玩的帳號登入網路商店，輸入序號，再回遊戲確認道具。",
+        "payment": "禮品卡與優惠序號共用兌換頁，提交前請核對帳號與卡片條件。"
+      },
+      "es-419": {
+        "about": "Pokémon GO a veces entrega códigos en colaboraciones y eventos especiales. La Copa Festiva de diciembre de 2026 permite hasta 1500 PC y tipos Normal, Planta, Eléctrico, Volador, Hielo o Fantasma. Revisa los PC antes de subir de nivel.",
+        "tip": "Niantic Kids bloquea las ofertas patrocinadas de forma predeterminada. Revisa los permisos de tu madre, padre o tutor. El Pase GO de Fiestas Invernales permite avanzar hasta el 28 de diciembre de 2026 a las 20:00. Reclama los premios desbloqueados antes del 30 a las 20:00, en ambos casos en hora local.",
+        "redeem": "Inicia sesión en la tienda web con tu cuenta de juego, ingresa el código y revisa tu inventario.",
+        "payment": "Las tarjetas de regalo y las ofertas se canjean en la misma página. Verifica la cuenta y las condiciones de la tarjeta."
+      },
+      "es-es": {
+        "about": "Pokémon GO distribuye algunos códigos en colaboraciones y eventos especiales. En la Copa Festiva de diciembre de 2026 se admiten hasta 1500 PC y los tipos Normal, Planta, Eléctrico, Volador, Hielo o Fantasma. Comprueba los PC antes de potenciar a tu Pokémon.",
+        "tip": "Niantic Kids desactiva por defecto las ofertas patrocinadas. Consulta los permisos del tutor. El Pase de GO de Fiestas Invernales se puede completar hasta el 28 de diciembre de 2026 a las 20:00. Recoge los premios desbloqueados antes del día 30 a las 20:00. Ambos horarios son locales.",
+        "redeem": "Accede a la tienda web con la cuenta que usas al jugar, introduce el código y comprueba el inventario.",
+        "payment": "Las tarjetas regalo y los códigos de oferta comparten página. Revisa la cuenta y las condiciones de la tarjeta antes del canje."
+      },
+      "pt-br": {
+        "about": "O Pokémon GO às vezes distribui códigos em parcerias e eventos especiais. A Copa Festiva de dezembro de 2026 aceita até 1.500 PC e os tipos Normal, Planta, Elétrico, Voador, Gelo ou Fantasma. Confira os PC antes de fortalecer seu Pokémon.",
+        "tip": "O Niantic Kids bloqueia ofertas patrocinadas por padrão. Confira as permissões definidas pelo responsável. No Passe GO das Festas de Fim de Ano, o progresso termina em 28 de dezembro de 2026 às 20h. Resgate as recompensas liberadas até dia 30 às 20h. Os dois horários são locais.",
+        "redeem": "Acesse a loja na web com a conta do jogo, digite o código e confira os itens no jogo.",
+        "payment": "Vales-presente e códigos de oferta usam a mesma página. Verifique a conta e as condições do vale antes do resgate."
+      },
+      "ru": {
+        "about": "Коды Pokémon GO иногда раздают в рамках партнёрских акций и специальных событий. В декабре 2026 года в Holiday Cup допускаются покемоны до 1500 CP включительно с типом Normal, Grass, Electric, Flying, Ice или Ghost. Перед усилением проверьте CP.",
+        "tip": "Niantic Kids по умолчанию блокирует спонсорские предложения. Проверьте разрешения, заданные родителем или опекуном. В зимнем GO Pass прогресс учитывается до 20:00 28 декабря 2026 года. Заберите открытые награды до 20:00 30 декабря. Оба срока указаны по местному времени.",
+        "redeem": "Войдите в веб-магазин с игровым аккаунтом, введите код и проверьте инвентарь в игре.",
+        "payment": "Подарочные карты и коды акций принимаются на одной странице. Сверьте аккаунт и условия карты."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "free-fire": {
+    "name": "Free Fire",
+    "sources": [
+      {
+        "label": "Garena · Free Fire",
+        "url": "https://ffsupport.garena.com/hc/en-us/articles/4412928344346-Redemption-Codes"
+      }
+    ],
+    "redeem": "https://reward.ff.garena.com/",
+    "text": {
+      "ko": {
+        "about": "Free Fire 보상은 게임 내 우편으로 도착합니다. 입력 전 우편함이 가득 차지 않았는지 확인하세요.",
+        "tip": "게스트 계정은 보상 사이트에서 코드를 쓸 수 없습니다. 먼저 게임 내 계정 연동 상태를 확인하세요.",
+        "redeem": "Garena 보상 사이트에 로그인해 닉네임과 지역을 확인하고 코드를 입력하세요. 입력 후 게임 우편을 엽니다.",
+        "payment": "코드가 특정 지역에 한정될 수 있습니다. 다이아몬드 상품을 볼 때에도 내 서버가 명시됐는지 확인하세요."
+      },
+      "en": {
+        "about": "Free Fire sends item rewards by in-game mail. Make room in your inbox before redeeming.",
+        "tip": "Guest accounts cannot claim these rewards. Check account linking in the game first.",
+        "redeem": "Sign in on Garena’s rewards page, verify the nickname and region, enter the code, then open your game mail.",
+        "payment": "Some codes are region-specific. When comparing diamond packs, also look for an explicit match to your server."
+      },
+      "ja": {
+        "about": "Free Fire のアイテムはゲーム内メールで届きます。事前に受信箱の空きを確認しましょう。",
+        "tip": "ゲストアカウントでは引き換えられません。ゲーム内で連携状況を確認してください。",
+        "redeem": "Garena の特典サイトでニックネームと地域を確認してコードを入力し、ゲーム内メールを開きます。",
+        "payment": "地域限定のコードがあります。ダイヤを購入するときも、自分のサーバーが対象か確認してください。"
+      },
+      "zh-tw": {
+        "about": "Free Fire 道具會透過遊戲信箱發放，請先留出收件空間。",
+        "tip": "訪客帳號無法兌換。請先在遊戲內確認帳號綁定狀態。",
+        "redeem": "登入 Garena 獎勵網頁，確認暱稱與地區，輸入序號後回遊戲查看郵件。",
+        "payment": "部分序號限定地區。比較鑽石方案時，也要確認是否明列你的伺服器。"
+      },
+      "es-419": {
+        "about": "Los objetos de Free Fire llegan al correo del juego. Deja espacio antes de canjear.",
+        "tip": "Las cuentas de invitado no pueden reclamar estos premios. Revisa la vinculación dentro del juego.",
+        "redeem": "Ingresa a la página de recompensas de Garena, confirma tu apodo y región, escribe el código y revisa tu correo en el juego.",
+        "payment": "Algunos códigos solo sirven en ciertas regiones. Verifica también si el paquete de diamantes admite tu servidor."
+      },
+      "es-es": {
+        "about": "Los objetos de Free Fire llegan al buzón del juego. Asegúrate de que quede espacio.",
+        "tip": "Las cuentas de invitado no pueden canjear premios. Comprueba la vinculación en el juego.",
+        "redeem": "Accede a la página de recompensas de Garena, comprueba el alias y la región, introduce el código y abre el buzón del juego.",
+        "payment": "Algunos códigos tienen restricciones regionales. Comprueba que tu servidor figure entre los admitidos al comprar diamantes."
+      },
+      "pt-br": {
+        "about": "Os itens do Free Fire chegam pelo correio do jogo. Libere espaço antes do resgate.",
+        "tip": "Contas de convidado não podem resgatar prêmios. Verifique o vínculo da conta no jogo.",
+        "redeem": "Entre na página de recompensas da Garena, confira apelido e região, digite o codiguin e abra o correio do jogo.",
+        "payment": "Alguns códigos têm restrição regional. Confira também se o pacote de diamantes atende ao seu servidor."
+      },
+      "ru": {
+        "about": "Предметы Free Fire приходят на игровую почту. Заранее освободите место в ящике.",
+        "tip": "Гостевой аккаунт не позволяет получить награду. Сначала проверьте привязку аккаунта в игре.",
+        "redeem": "Войдите на страницу наград Garena, сверьте ник и регион, введите код и откройте игровую почту.",
+        "payment": "Некоторые коды привязаны к региону. При выборе алмазов также проверьте, указан ли ваш сервер."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "fortnite": {
+    "name": "Fortnite",
+    "sources": [
+      {
+        "label": "Epic Games · V-Bucks",
+        "url": "https://www.epicgames.com/help/c-202300000001636/c-202300000001723/v-buck-a202300000013461"
+      },
+      {
+        "label": "Epic Games · Nintendo Switch",
+        "url": "https://www.epicgames.com/help/c-34254770/c-39884448/a15840066?lang=en-US"
+      },
+      {
+        "label": "Epic · Winterfest 2026",
+        "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home"
+      }
+    ],
+    "redeem": "https://www.fortnite.com/vbuckscard",
+    "text": {
+      "ko": {
+        "about": "먼저 보유한 카드에 V-Bucks라고 적혀 있는지 확인하세요. 아래 절차는 V-Bucks 전용 카드 기준입니다.",
+        "tip": "플랫폼이 목록에 없으면 다른 계정에서 시도하기 전에 현재 Epic 계정에 연결된 콘솔과 표시 이름을 확인하세요. 2026년 겨울축제 선물은 게임 안의 오두막에서 열 수 있습니다. V-Bucks 카드의 PIN을 입력하는 절차와 구분하세요.",
+        "redeem": "V-Bucks 카드 페이지에서 PIN을 입력하고 플랫폼을 고르세요. Xbox나 PlayStation용 추가 코드가 발급되면 해당 콘솔 계정에서도 등록합니다.",
+        "payment": "다른 플랫폼에서 구매한 V-Bucks는 Nintendo Switch에 표시되지 않을 수 있습니다. Switch에서 쓸 금액이라면 구매 경로를 먼저 확인하세요."
+      },
+      "en": {
+        "about": "Read the label on your card. These steps apply to V-Bucks cards specifically.",
+        "tip": "If a platform is missing, compare the Epic display name with the one in Fortnite and check which consoles are linked. Winterfest 2026 presents open in Crackshot’s Cabin in the game. The V-Bucks PIN form is for cards.",
+        "redeem": "Enter the PIN on the V-Bucks card page and choose a platform. If an Xbox or PlayStation code appears, redeem it with the linked console account too.",
+        "payment": "V-Bucks bought on other platforms may not appear on Nintendo Switch. Check where you intend to spend them before paying."
+      },
+      "ja": {
+        "about": "手元のカードに V-Bucks と書かれているか確認しましょう。ここでは V-Bucks 専用カードを扱います。",
+        "tip": "機種が表示されないときは、Epic の表示名がゲーム内と一致するか、対象の本体アカウントが連携済みか確認します。 ウィンターフェスト2026のプレゼントはゲーム内のロッジで開けます。V-BucksのPIN入力欄はカード用です。",
+        "redeem": "カード専用ページで PIN と機種を指定。Xbox や PlayStation 用の追加コードが表示されたら、連携したアカウントで引き換えます。",
+        "payment": "別の機種で購入した V-Bucks は Nintendo Switch に反映されない場合があります。使いたい機種を先に確認してください。"
+      },
+      "zh-tw": {
+        "about": "先看卡片是否標示 V-Bucks。以下步驟只適用於 V-Bucks 卡。",
+        "tip": "找不到平台時，請比對 Epic 與遊戲內的顯示名稱，並檢查主機帳號是否已連結。 2026 冬季節慶禮物要到遊戲裡的小屋開啟。V 幣 PIN 輸入欄是卡片專用的。",
+        "redeem": "在卡片兌換頁輸入 PIN 並選平台。若產生 Xbox 或 PlayStation 的第二組序號，請用已連結的主機帳號再兌換。",
+        "payment": "在其他平台購買的 V-Bucks 可能不會顯示於 Nintendo Switch，付款前先確認使用平台。"
+      },
+      "es-419": {
+        "about": "Busca la marca V-Bucks en tu tarjeta. Estos pasos son para tarjetas de monedas V.",
+        "tip": "Si falta una plataforma, revisa el nombre de Epic en el juego y la consola vinculada a tu cuenta. Abre los regalos del Festival de invierno 2026 en la cabaña del juego. El campo del PIN es para las tarjetas de monedas V.",
+        "redeem": "Ingresa el PIN en la página de la tarjeta y elige la plataforma. Si recibes otro código para Xbox o PlayStation, canjéalo con esa cuenta vinculada.",
+        "payment": "Las monedas V compradas en otra plataforma pueden no aparecer en Nintendo Switch. Confirma dónde las usarás antes de pagar."
+      },
+      "es-es": {
+        "about": "Comprueba si tu tarjeta indica V-Bucks. Estas instrucciones se aplican a las tarjetas de paVos.",
+        "tip": "Si no aparece tu consola, compara tu nombre en Fortnite con el de Epic y comprueba la vinculación. Abre los regalos del Festival de invierno de 2026 en la cabaña del juego. El campo del PIN corresponde a las tarjetas de paVos.",
+        "redeem": "Introduce el PIN en la página de la tarjeta y elige plataforma. Si recibes otro código para Xbox o PlayStation, canjéalo también en la cuenta vinculada.",
+        "payment": "Puede que los paVos comprados en otra plataforma no aparezcan en Nintendo Switch. Decide antes dónde vas a gastarlos."
+      },
+      "pt-br": {
+        "about": "Veja se o cartão tem a marca V-Bucks. Estas instruções são específicas para cartões de V-Bucks.",
+        "tip": "Se a plataforma não aparecer, compare o nome no jogo com o da Epic e confira o vínculo do console. Abra os presentes do Festival Invernal de 2026 na cabana dentro do jogo. O campo de PIN é para cartões de V-Bucks.",
+        "redeem": "Digite o PIN na página do cartão e escolha a plataforma. Se receber outro código para Xbox ou PlayStation, resgate-o na conta vinculada.",
+        "payment": "V-Bucks comprados em outra plataforma podem não aparecer no Nintendo Switch. Confira onde pretende gastá-los antes de pagar."
+      },
+      "ru": {
+        "about": "Проверьте надпись V-Bucks на карте. Эта инструкция относится к картам В-баксов.",
+        "tip": "Если нужной платформы нет, сравните имя в Fortnite с именем Epic и проверьте привязку консоли. Подарки Winterfest 2026 открываются в игровом домике. Поле PIN предназначено для карт В-баксов.",
+        "redeem": "Введите PIN на странице карты и выберите платформу. Дополнительный код Xbox или PlayStation активируйте в привязанной учётной записи консоли.",
+        "payment": "В-баксы с других платформ могут не отображаться на Nintendo Switch. Сначала решите, где будете их тратить."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "roblox-robux": {
+    "name": "Roblox",
+    "sources": [
+      {
+        "label": "Roblox · Promo codes",
+        "url": "https://en.help.roblox.com/hc/en-us/articles/360029650831-How-Do-I-Redeem-a-Promo-Code"
+      },
+      {
+        "label": "Roblox · Gift cards",
+        "url": "https://en.help.roblox.com/hc/en-us/articles/115005566223-How-to-redeem-and-spend-your-Gift-Card"
+      }
+    ],
+    "redeem": "https://www.roblox.com/redeem",
+    "text": {
+      "ko": {
+        "about": "Roblox 코드는 종류에 따라 아이템, 크레딧 또는 Robux가 지급됩니다.",
+        "tip": "등록은 성공했는데 잔액이 그대로라면 먼저 인벤토리에 해당 아이템이 있는지 확인하세요.",
+        "redeem": "브라우저에서 보상을 받을 계정으로 Roblox에 로그인하고 코드 입력 후 Redeem을 누르세요.",
+        "payment": "Amazon 및 Party Packs 기프트카드는 Robux 전용입니다. Roblox 크레딧이 필요한 경우 카드 유형을 확인하세요."
+      },
+      "en": {
+        "about": "Roblox codes can grant items, credit or Robux. Check the reward type first.",
+        "tip": "If redemption succeeded but your balance is unchanged, look for the item in your inventory.",
+        "redeem": "Sign in to the intended Roblox account in your browser, enter the code and select Redeem.",
+        "payment": "Amazon and Party Packs gift cards grant Robux only. Check the card type if you need Roblox Credit."
+      },
+      "ja": {
+        "about": "Roblox のコードには、アイテム、クレジット、Robux を受け取れる種類があります。",
+        "tip": "引き換えに成功しても残高が変わらないときは、インベントリに特典があるか確認しましょう。",
+        "redeem": "ブラウザーで受け取りたいアカウントにログインし、コードを入れて Redeem を選びます。",
+        "payment": "Amazon と Party Packs のギフトカードは Robux 専用です。クレジットが必要な場合はカードの種類を確認してください。"
+      },
+      "zh-tw": {
+        "about": "Roblox 序號可能提供道具、點數餘額或 Robux，先確認獎勵類別。",
+        "tip": "兌換成功但餘額沒變時，請先查看物品欄是否有該道具。",
+        "redeem": "用瀏覽器登入要領取獎勵的帳號，輸入序號並選擇 Redeem。",
+        "payment": "Amazon 和 Party Packs 禮品卡只能換取 Robux。需要 Roblox 點數餘額時請先確認卡別。"
+      },
+      "es-419": {
+        "about": "Los códigos de Roblox pueden dar artículos, crédito o Robux. Identifica el tipo de recompensa.",
+        "tip": "Si el canje funcionó pero tu saldo no cambió, busca el artículo en tu inventario.",
+        "redeem": "Desde el navegador, entra a la cuenta correcta, ingresa el código y selecciona Canjear.",
+        "payment": "Las tarjetas de Amazon y Party Packs solo dan Robux. Revisa el tipo de tarjeta si necesitas crédito de Roblox."
+      },
+      "es-es": {
+        "about": "Los códigos de Roblox conceden objetos, saldo o Robux según la promoción.",
+        "tip": "Si recibiste la confirmación pero el saldo no cambia, comprueba tu inventario.",
+        "redeem": "Inicia sesión en la cuenta de destino desde el navegador, introduce el código y pulsa Canjear.",
+        "payment": "Las tarjetas de Amazon y Party Packs solo se canjean por Robux. Comprueba el tipo si buscas crédito de Roblox."
+      },
+      "pt-br": {
+        "about": "Um código do Roblox pode dar itens, créditos ou Robux. Confira o tipo de recompensa.",
+        "tip": "Se o resgate funcionou, mas o saldo não mudou, procure o item no inventário.",
+        "redeem": "No navegador, entre na conta que vai receber o prêmio, digite o código e selecione Resgatar.",
+        "payment": "Os cartões da Amazon e da Party Packs dão somente Robux. Confira o tipo se precisar de créditos do Roblox."
+      },
+      "ru": {
+        "about": "Коды Roblox дают предметы, средства на баланс или Robux в зависимости от типа.",
+        "tip": "Если активация прошла успешно, а баланс не изменился, поищите предмет в инвентаре.",
+        "redeem": "Откройте нужный аккаунт в браузере, введите код и нажмите Redeem.",
+        "payment": "Карты Amazon и Party Packs дают только Robux. Для пополнения баланса Roblox проверьте тип карты."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "magic-the-gathering-arena": {
+    "name": "MTG Arena",
+    "sources": [
+      {
+        "label": "Wizards · MTG Arena",
+        "url": "https://mtgarena-support.wizards.com/hc/en-us/articles/360001381246-Code-Redemption-Tips-and-Troubleshooting"
+      },
+      {
+        "label": "Wizards · Announcements",
+        "url": "https://magic.wizards.com/en/news/mtg-arena/announcements-december-14-2026"
+      }
+    ],
+    "redeem": "https://myaccounts.wizards.com/",
+    "text": {
+      "ko": {
+        "about": "실물 카드 팩에 들어 있는 보상은 MTG 아레나에서 사용할 수 있는지 먼저 확인하세요.",
+        "tip": "프리릴리스 팩이라면 규칙 안내지 옆 토큰 카드 뒷면을 살펴보세요. 코드 앞뒤 공백을 지우고 대소문자를 그대로 유지합니다.",
+        "redeem": "모바일 앱에서는 입력할 수 없습니다. Wizards 계정 웹사이트의 Redeem A Code에 입력하고 게임 내 상점을 열어 보상을 받으세요.",
+        "payment": "제품에 따라 계정당 교환 횟수가 제한됩니다. 실물 팩의 개인 코드는 공개 게시판이나 채팅방에 올리지 마세요."
+      },
+      "en": {
+        "about": "Check whether your physical Magic product includes an Arena reward before opening the client.",
+        "tip": "For a Prerelease Pack, look on the back of the token card beside the rules insert. Preserve capitalization and trim stray spaces.",
+        "redeem": "On mobile, use a browser. Sign in to your Wizards account, use Redeem A Code, then open the Arena Store to collect the reward.",
+        "payment": "Some products limit redemptions per account. Keep the individual code from your physical pack out of public chats and forums."
+      },
+      "ja": {
+        "about": "紙のマジック製品にアリーナ用の特典が付いているか、まず確認しましょう。",
+        "tip": "プレリリース・パックなら、ルール説明書のそばにあるトークン・カードの裏面を確認。大文字と小文字を変えず、前後の空白は取り除きます。",
+        "redeem": "モバイル版のアプリからは入力できません。ブラウザーでウィザーズ・アカウントにログインし、Redeem A Code に入力してからゲーム内ストアを開きます。",
+        "payment": "商品によってはアカウントごとに交換回数の上限があります。パックの個別コードはチャットや掲示板に公開しないでください。"
+      },
+      "zh-tw": {
+        "about": "先確認實體魔法風雲會產品是否附有競技場獎勵。",
+        "tip": "若是售前組合，請看規則說明旁的衍生物牌背面。保留大小寫並刪除前後空格。",
+        "redeem": "手機版無法直接輸入。請用瀏覽器登入威世智帳號，在 Redeem A Code 輸入後，開啟遊戲內商店領取。",
+        "payment": "部分產品限制每個帳號的兌換次數。不要在公開聊天室或討論區張貼實體包內的個人序號。"
+      },
+      "es-419": {
+        "about": "Revisa si tu producto físico de Magic trae una recompensa para Arena.",
+        "tip": "En el paquete de presentación, mira el reverso de la ficha junto a las reglas. Conserva las mayúsculas y quita los espacios de los extremos.",
+        "redeem": "En el celular, entra desde el navegador a tu cuenta de Wizards y usa Redeem A Code. Luego abre la tienda de Arena para recibir el premio.",
+        "payment": "Algunos productos limitan los canjes por cuenta. No compartas el código individual del paquete en chats ni foros públicos."
+      },
+      "es-es": {
+        "about": "Comprueba si tu producto físico de Magic incluye un premio para Arena.",
+        "tip": "Si tienes un pack de presentación, mira el dorso de la ficha que acompaña a las reglas. Respeta las mayúsculas y elimina los espacios sobrantes.",
+        "redeem": "En el móvil, accede a tu cuenta de Wizards desde el navegador. Introduce el código en Redeem A Code y abre la tienda del juego para recoger el premio.",
+        "payment": "Algunos productos tienen un límite de canjes por cuenta. Evita publicar el código individual del sobre en chats o foros públicos."
+      },
+      "pt-br": {
+        "about": "Confira se o seu produto físico de Magic traz uma recompensa para o Arena.",
+        "tip": "No pacote de pré-lançamento, olhe o verso da ficha ao lado das regras. Respeite as maiúsculas e apague os espaços nas pontas.",
+        "redeem": "No celular, abra a conta da Wizards no navegador e use Redeem A Code. Depois, entre na loja do Arena para receber o prêmio.",
+        "payment": "Alguns produtos limitam os resgates por conta. Não publique o código individual do pacote físico em chats ou fóruns abertos."
+      },
+      "ru": {
+        "about": "Сначала проверьте, входит ли в набор бумажных карт Magic награда для Arena.",
+        "tip": "В пререлизном наборе загляните на оборот карты фишки рядом с памяткой. Сохраните регистр букв и уберите пробелы по краям.",
+        "redeem": "В мобильном приложении ввести код нельзя. Зайдите в аккаунт Wizards через браузер, выберите Redeem A Code, а затем откройте магазин в Arena.",
+        "payment": "Для некоторых продуктов есть лимит активаций на аккаунт. Не публикуйте индивидуальный код из набора в открытых чатах и на форумах."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "war-robots-multiplayer-battles": {
+    "name": "War Robots",
+    "sources": [
+      {
+        "label": "War Robots · Web Shop",
+        "url": "https://shop.warrobots.com/"
+      },
+      {
+        "label": "Pixonic · War Robots",
+        "url": "https://play.google.com/store/apps/details?id=com.pixonic.wwr"
+      },
+      {
+        "label": "War Robots · 12.6",
+        "url": "https://warrobots.com/news/1007"
+      }
+    ],
+    "redeem": "https://shop.warrobots.com/",
+    "text": {
+      "ko": {
+        "about": "워 로봇은 로봇과 무장을 조합해 팀 전투를 펼치는 게임입니다. 먼저 자주 쓰는 로봇 하나에 맞는 교전 거리를 정해 보세요.",
+        "tip": "사거리가 비슷한 무기를 함께 장착하면 적정 거리에서 여러 무기를 동시에 활용하기 쉽습니다.",
+        "redeem": "공식 웹 상점에서 게임 ID를 확인한 뒤 선물 코드 입력란을 찾으세요. 12.6 업데이트의 Winter Solstice 일일 보상은 게임 내 이벤트 허브와 소식 메뉴에서 따로 확인합니다.",
+        "payment": "D-Gems는 기본 수량과 추가 수량을 합산한 뒤 계정에 실제로 표시된 통화와 가격으로 비교하세요."
+      },
+      "en": {
+        "about": "War Robots is a team combat game. Start with one robot and decide at what range you want to fight.",
+        "tip": "Match weapon ranges so that closing in to use one gun does not leave the others out of reach.",
+        "redeem": "Verify your game ID in the official web shop and look for the gift code field. For daily Winter Solstice rewards in update 12.6, check the in-game Event Hub and News separately.",
+        "payment": "For D-Gems, add the base amount and bonus before comparing prices in your account currency."
+      },
+      "ja": {
+        "about": "ウォーロボッツでは、まずよく使う機体を１機選び、どの距離で戦うか決めましょう。",
+        "tip": "射程の近い武器を組み合わせると、同じ位置から複数の武器で攻撃しやすくなります。",
+        "redeem": "公式ウェブショップでゲームIDを確かめ、ギフトコード入力欄を探します。バージョン12.6のWinter Solsticeのデイリー報酬はゲーム内のイベントハブとニュースで確認できます。",
+        "payment": "D-Gems は通常分とボーナスを合算し、自分のアカウントに表示される通貨と価格で比較しましょう。"
+      },
+      "zh-tw": {
+        "about": "在機甲團隊對戰中，先選一台常用的機甲，決定想在哪個距離迎戰。",
+        "tip": "搭配射程相近的武器，能在同一位置同時發揮多把武器的火力。",
+        "redeem": "在官方網路商店確認遊戲 ID，再找禮物碼輸入欄。12.6 版 Winter Solstice 的每日獎勵請另至遊戲內的活動中心和消息查看。",
+        "payment": "比較 D-Gems 時，先把基本數量與贈送數量相加，再以帳號顯示的幣別與價格計算。"
+      },
+      "es-419": {
+        "about": "En este juego de combate por equipos, elige un robot y decide a qué distancia quieres pelear.",
+        "tip": "Combina armas de alcance similar para que varias puedan dar en el blanco desde la misma posición.",
+        "redeem": "Confirma tu ID en la tienda web oficial y busca el campo de código de regalo. Revisa el centro de eventos y las noticias del juego para ver los premios diarios de Winter Solstice de la versión 12.6.",
+        "payment": "Suma los D-Gems base y los de regalo y compara paquetes usando la moneda de tu cuenta."
+      },
+      "es-es": {
+        "about": "Elige un robot para tu equipo y decide desde qué distancia prefieres atacar.",
+        "tip": "Equipa armas de alcance parecido para poder dispararlas desde la misma posición sin perder alcance efectivo.",
+        "redeem": "Verifica tu ID de juego en la tienda web oficial y localiza el campo de código de regalo. Consulta los premios diarios de Winter Solstice de la versión 12.6 en el centro de eventos y las noticias del juego.",
+        "payment": "Para comparar lotes de D-Gems, suma las unidades de regalo y usa el precio que aparece en la divisa de tu cuenta."
+      },
+      "pt-br": {
+        "about": "Neste jogo de combate em equipe, escolha um robô e defina a distância ideal para lutar.",
+        "tip": "Combine armas de alcance parecido para atingir o alvo com várias delas a partir da mesma posição.",
+        "redeem": "Confira seu ID na loja oficial na web e procure o campo de código de presente. Veja as recompensas diárias de Winter Solstice da versão 12.6 na central de eventos e nas notícias do jogo.",
+        "payment": "Some os D-Gems básicos e extras e compare os pacotes na moeda da sua conta."
+      },
+      "ru": {
+        "about": "В командных боях начните с одного робота и решите, на какой дистанции будете сражаться.",
+        "tip": "Подберите оружие с близкой дальностью стрельбы, чтобы несколько стволов доставали до цели с одной позиции.",
+        "redeem": "Проверьте игровой ID в официальном веб-магазине и найдите поле подарочного кода. Ежедневные награды Winter Solstice версии 12.6 ищите в центре событий и в игровых новостях.",
+        "payment": "При сравнении пакетов D-Gems прибавьте бонус к базовому количеству и используйте цены в валюте своего аккаунта."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "crimson-desert": {
+    "name": "Crimson Desert",
+    "sources": [
+      {
+        "label": "Pearl Abyss · Crimson Desert",
+        "url": "https://crimsondesert.pearlabyss.com/en-US/Main/Index"
+      },
+      {
+        "label": "Steam · Deluxe Pack",
+        "url": "https://store.steampowered.com/app/4024620/Crimson_Desert_Deluxe_Pack"
+      },
+      {
+        "label": "Pearl Abyss · Editions",
+        "url": "https://crimsondesert.pearlabyss.com/en-US/Game/DLC/charting-the-unknown"
+      }
+    ],
+    "text": {
+      "ko": {
+        "about": "붉은사막에서 클리프와 함께 파이웰을 탐험하려면 상품 목록의 본편과 추가 콘텐츠를 먼저 구분하세요.",
+        "tip": "기존 보유자에게 제공되는 Enhanced 업그레이드는 무료입니다. 보유 목록에서 업그레이드 상태를 확인하고 별도 확장 콘텐츠 Charting the Unknown과 구분하세요.",
+        "redeem": "Deluxe Pack의 장비는 상품 구성에 포함된 혜택입니다. 상점에서 본편 보유 조건과 포함된 방어구·방패·마구 목록을 대조하세요.",
+        "payment": "Steam의 Deluxe Pack을 플레이하려면 Steam판 본편이 필요합니다. 다른 플랫폼에서 본편을 보유했다면 같은 플랫폼용 상품인지 확인하세요."
+      },
+      "en": {
+        "about": "Before joining Kliff in Pywel, distinguish the full Crimson Desert game from its add-ons.",
+        "tip": "Existing owners get the Enhanced upgrade at no charge. Check your library for the upgrade and look for Charting the Unknown as a separate expansion.",
+        "redeem": "The equipment in the Deluxe Pack comes with the add-on. Compare the listed armor, shield and horse gear with your edition’s contents.",
+        "payment": "The Steam Deluxe Pack requires the base game on Steam. If your copy is on another platform, check for an add-on for that platform."
+      },
+      "ja": {
+        "about": "クリフとパイウェルを旅する前に、『紅の砂漠』本編と追加コンテンツを区別しましょう。",
+        "tip": "既存ユーザーにはEnhancedへの無料アップグレードが提供されます。ライブラリで適用状況を確認し、別の拡張コンテンツ「Charting the Unknown」と区別しましょう。",
+        "redeem": "Deluxe Pack の装備は追加コンテンツの特典です。防具、盾、馬具をお手持ちのエディションと照らし合わせてください。",
+        "payment": "Steam の Deluxe Pack には Steam 版の本編が必要です。別の機種で遊ぶ場合はその機種の対象商品を確認しましょう。"
+      },
+      "zh-tw": {
+        "about": "在《赤血沙漠》與克里夫探索帕衛爾前，先分清遊戲本體與追加內容。",
+        "tip": "已擁有本篇的玩家可免費升級至 Enhanced。請在收藏庫確認升級狀態，另行查看擴充內容 Charting the Unknown。",
+        "redeem": "Deluxe Pack 裝備屬於追加內容，請把商店列出的護甲、盾牌與馬具和已擁有的版本對照。",
+        "payment": "Steam 版 Deluxe Pack 需要 Steam 遊戲本體。若在其他平台遊玩，請找對應平台的追加內容。"
+      },
+      "es-419": {
+        "about": "Antes de explorar Pywel con Kliff, distingue el juego completo de los complementos de Crimson Desert.",
+        "tip": "Si ya tienes el juego, la actualización a Enhanced es gratuita. Revisa tu biblioteca y distingue la actualización de la expansión adicional Charting the Unknown.",
+        "redeem": "El equipo del Deluxe Pack forma parte del complemento. Compara la armadura, el escudo y los arreos con tu edición.",
+        "payment": "El Deluxe Pack de Steam requiere el juego base en Steam. Si juegas en otra plataforma, busca el complemento correspondiente."
+      },
+      "es-es": {
+        "about": "Antes de recorrer Pywel con Kliff, distingue el juego base de los complementos de Crimson Desert.",
+        "tip": "Si ya tienes el juego, la mejora a Enhanced es gratuita. Consulta tu biblioteca para distinguirla de la expansión adicional Charting the Unknown.",
+        "redeem": "El equipamiento del Deluxe Pack pertenece al complemento. Contrasta la armadura, el escudo y los arreos con lo incluido en tu edición.",
+        "payment": "El Deluxe Pack de Steam exige el juego base en Steam. Si juegas en otra plataforma, comprueba la compatibilidad del complemento."
+      },
+      "pt-br": {
+        "about": "Antes de explorar Pywel com Kliff, diferencie o jogo completo dos complementos de Crimson Desert.",
+        "tip": "Quem já tem o jogo recebe a atualização Enhanced sem custo. Confira a biblioteca e veja separadamente a expansão Charting the Unknown.",
+        "redeem": "O equipamento do Deluxe Pack faz parte do complemento. Compare a armadura, o escudo e os acessórios do cavalo com os da sua edição.",
+        "payment": "O Deluxe Pack do Steam exige o jogo base no Steam. Se você joga em outra plataforma, procure o complemento correspondente."
+      },
+      "ru": {
+        "about": "Прежде чем отправиться с Клиффом в Пайвел, отличите полную версию Crimson Desert от дополнений.",
+        "tip": "Владельцы игры получают обновление Enhanced бесплатно. Проверьте его в библиотеке и отдельно посмотрите, есть ли дополнение Charting the Unknown.",
+        "redeem": "Снаряжение Deluxe Pack входит в состав дополнения. Сравните броню, щит и конскую сбрую со списком предметов вашего издания.",
+        "payment": "Для Deluxe Pack в Steam нужна основная игра в Steam. Если вы играете на другой платформе, проверьте совместимость дополнения."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z",
+    "names": {
+      "ko": "붉은사막",
+      "en": "Crimson Desert",
+      "ja": "紅の砂漠",
+      "zh-tw": "赤血沙漠"
+    }
+  },
+  "summoners-war": {
+    "name": "Summoners War: Sky Arena",
+    "names": {
+      "ko": "서머너즈 워: 천공의 아레나",
+      "ja": "サマナーズウォー: Sky Arena",
+      "zh-tw": "魔靈召喚: 天空之役"
+    },
+    "sources": [
+      {
+        "label": "Com2uS · Sky Arena",
+        "url": "https://customer-m.withhive.com/com2us/faq/game/313"
+      },
+      {
+        "label": "Hive · Summoners War",
+        "url": "https://coupon.withhive.com/313"
+      }
+    ],
+    "redeem": "https://coupon.withhive.com/313",
+    "text": {
+      "ko": {
+        "about": "서머너즈 워에서 보상을 받을 서버와 프로필의 Hive ID를 먼저 확인하세요. 게스트 계정은 코드를 등록할 수 없습니다.",
+        "tip": "존재하지 않는 코드라고 나오면 영문 O와 숫자 0, 영문 I와 숫자 1을 대조하세요. 다른 게임용 쿠폰인지도 확인하세요.",
+        "redeem": "iOS에서 입력 메뉴가 보이지 않으면 Hive 쿠폰 교환소에서 서버를 고르고 Hive ID와 코드를 입력하세요. 게임 우편함에서 보상을 받습니다.",
+        "payment": "공식 웹 상점에서 받은 다이아몬드는 선택한 서버의 우편함에 도착합니다. 잔액이 바뀌지 않았다면 같은 서버의 우편부터 확인하세요."
+      },
+      "en": {
+        "about": "In Summoners War, check your server and the Hive ID on your profile. Guest accounts cannot redeem promo codes.",
+        "tip": "If the code is not recognized, compare O with 0 and I with 1. Make sure the offer is for Sky Arena.",
+        "redeem": "If iOS has no entry field, open the Hive coupon center. Choose your server, enter your Hive ID and code, then check your in-game inbox.",
+        "payment": "Diamonds from the official web shop go to the selected server’s inbox. Check that inbox before reporting a missing balance."
+      },
+      "ja": {
+        "about": "サマナーズウォーでは、報酬を受け取るサーバーとプロフィールのHive IDを確認します。ゲストアカウントでは交換できません。",
+        "tip": "コードが見つからない場合は、Oと0、Iと1を見比べ、Sky Arena用かどうかを確認しましょう。",
+        "redeem": "iOSで入力欄が見当たらないときは、Hiveのクーポン交換所でサーバーを選び、Hive IDとコードを入力します。報酬はゲーム内のポストに届きます。",
+        "payment": "公式ウェブショップのダイヤは、選択したサーバーのポストに届きます。残高が増えないときはそのポストを確認しましょう。"
+      },
+      "zh-tw": {
+        "about": "在《魔靈召喚》確認要領獎的伺服器及個人資料中的 Hive ID。訪客帳號無法兌換。",
+        "tip": "若顯示查無此碼，請核對 O 和 0、I 和 1，並確認是《天空之役》適用的序號。",
+        "redeem": "若 iOS 沒有輸入欄位，在 Hive 兌換中心選擇伺服器，填寫 Hive ID 和序號，再到遊戲信箱領獎。",
+        "payment": "官方網路商店的鑽石會寄到所選伺服器的信箱。餘額沒變時，先查看該伺服器的信箱。"
+      },
+      "es-419": {
+        "about": "Revisa tu servidor de Summoners War y el ID de Hive de tu perfil. Las cuentas de invitado no pueden canjear códigos.",
+        "tip": "Si el código no aparece, compara la O con el 0 y la I con el 1. Comprueba que sea para Sky Arena.",
+        "redeem": "Si no ves la opción en iOS, elige el servidor en el centro de canje de Hive. Ingresa tu ID y el código. Revisa el buzón del juego.",
+        "payment": "Los diamantes de la tienda web oficial llegan al buzón del servidor elegido. Si el saldo no cambia, revisa ese buzón."
+      },
+      "es-es": {
+        "about": "Comprueba en tu perfil de Summoners War el ID de Hive y confirma el servidor. Las cuentas de invitado no admiten códigos.",
+        "tip": "Si el código no se reconoce, comprueba que no hayas confundido O y 0 o I y 1. Verifica que corresponda a Sky Arena.",
+        "redeem": "Si en iOS no aparece el campo de canje, selecciona tu servidor en la web de cupones de Hive, introduce tu ID y el código y abre el buzón del juego.",
+        "payment": "Los diamantes de la tienda web oficial se envían al buzón del servidor que hayas seleccionado. Consúltalo si no cambia el saldo."
+      },
+      "pt-br": {
+        "about": "No Summoners War, confira o servidor e o ID Hive no perfil. Contas de convidado não podem resgatar códigos.",
+        "tip": "Se o código não for reconhecido, compare O com 0 e I com 1. Veja se o cupom é para Sky Arena.",
+        "redeem": "Se não houver campo no iOS, escolha o servidor na central de cupons da Hive, digite o ID Hive e o código e abra a caixa de entrada do jogo.",
+        "payment": "Os diamantes da loja oficial na web chegam à caixa de entrada do servidor escolhido. Confira as mensagens desse servidor se o saldo não mudar."
+      },
+      "ru": {
+        "about": "В Summoners War проверьте сервер и свой Hive ID в профиле. Гостевые аккаунты не могут активировать промокоды.",
+        "tip": "Если код не найден, проверьте пары O и 0, I и 1. Убедитесь, что код предназначен для Sky Arena.",
+        "redeem": "Если на iOS нет поля ввода, выберите сервер в центре обмена Hive, введите Hive ID и код. Заберите награду из игровой почты.",
+        "payment": "Алмазы из официального веб-магазина приходят на почту выбранного сервера. Если баланс не изменился, проверьте почту именно там."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "dead-by-daylight": {
+    "name": "Dead by Daylight",
+    "names": {
+      "ko": "데드 바이 데이라이트",
+      "ja": "デッドバイデイライト",
+      "zh-tw": "黎明死線"
+    },
+    "sources": [
+      {
+        "label": "Behaviour · Redeem",
+        "url": "https://support.deadbydaylight.com/hc/en-us/articles/23192427851156-How-do-I-redeem-a-code"
+      },
+      {
+        "label": "Behaviour · Cross-Progression",
+        "url": "https://support.deadbydaylight.com/hc/en-us/articles/28143341034644-Cross-Progression-FAQ"
+      },
+      {
+        "label": "Behaviour · Bone Chill 10.3.2",
+        "url": "https://support.deadbydaylight.com/hc/en-us/articles/56324115608596-10-3-2-Patch-Notes"
+      }
+    ],
+    "text": {
+      "ko": {
+        "about": "데드 바이 데이라이트의 Bone Chill 이벤트는 공식 패치 노트 기준 2027년 1월 5일 16:00 UTC에 끝납니다.",
+        "tip": "코드 등록 오류가 나면 만료일과 이미 해당 아이템을 보유했는지부터 확인하세요.",
+        "redeem": "게임 내 상점의 추천 탭으로 이동해 왼쪽 아래의 교환 버튼을 누릅니다. 코드를 입력하고 교환을 확정하세요.",
+        "payment": "진행도를 연동해도 Nintendo Switch의 오릭 세포 잔액은 다른 플랫폼과 공유되지 않습니다."
+      },
+      "en": {
+        "about": "The Dead by Daylight 10.3.2 notes set the end of Bone Chill at 16:00 UTC on January 5, 2027.",
+        "tip": "If a code fails, check the deadline and whether the item is already in your collection.",
+        "redeem": "Open the in-game Store and select Featured. Select Redeem at the bottom left, enter the code and confirm.",
+        "payment": "Nintendo Switch keeps a separate Auric Cell balance even when you sync progression across platforms."
+      },
+      "ja": {
+        "about": "パッチ10.3.2の告知によると、デッドバイデイライトのBone Chillは2027年1月5日16:00 UTCに終了します。",
+        "tip": "コード入力でエラーが出たら、有効期限とアイテムの所持状況を確認してください。",
+        "redeem": "ゲーム内ストアのおすすめタブを開き、左下の引き換えボタンからコードを入力して確定します。",
+        "payment": "進行状況を同期しても、Nintendo Switchのオーリックセル残高は他の機種と共有できません。"
+      },
+      "zh-tw": {
+        "about": "《黎明死線》10.3.2 更新公告列出的 Bone Chill 活動結束時間是 2027 年 1 月 5 日 16:00 UTC。",
+        "tip": "兌換失敗時，先確認期限，以及收藏中是否已有該物品。",
+        "redeem": "開啟遊戲商店的精選分頁，按左下角的兌換按鈕，輸入序號後確認。",
+        "payment": "即使已同步遊戲進度，Nintendo Switch 上的 Auric Cells 餘額仍無法跨平台共用。"
+      },
+      "es-419": {
+        "about": "Según las notas de la versión 10.3.2 de Dead by Daylight, Bone Chill termina el 5 de enero de 2027 a las 16:00 UTC.",
+        "tip": "Si aparece un error, revisa la vigencia del código y busca el objeto en tu colección.",
+        "redeem": "En la tienda del juego, abre la pestaña de destacados. Selecciona Canjear abajo a la izquierda, ingresa el código y confirma.",
+        "payment": "Las células áuricas de Nintendo Switch se mantienen aparte aunque sincronices tu progreso con otras plataformas."
+      },
+      "es-es": {
+        "about": "Las notas de la versión 10.3.2 de Dead by Daylight fijan el final de Bone Chill el 5 de enero de 2027 a las 16:00 UTC.",
+        "tip": "Si falla el canje, comprueba si el código ha caducado o si ya tienes el objeto.",
+        "redeem": "Abre la tienda del juego y ve a destacados. Pulsa Canjear en la esquina inferior izquierda, introduce el código y confírmalo.",
+        "payment": "El saldo de células áuricas de Nintendo Switch no se comparte con otras plataformas aunque sincronices el progreso."
+      },
+      "pt-br": {
+        "about": "Segundo as notas da versão 10.3.2 de Dead by Daylight, o evento Bone Chill termina em 5 de janeiro de 2027 às 16h UTC.",
+        "tip": "Se houver erro, confira a validade do código e veja se o item já está na sua coleção.",
+        "redeem": "Na loja do jogo, abra a aba de destaques. Selecione Resgatar no canto inferior esquerdo, digite o código e confirme.",
+        "payment": "O saldo de Células Áuricas do Nintendo Switch fica separado mesmo após a sincronização do progresso com outras plataformas."
+      },
+      "ru": {
+        "about": "По описанию обновления 10.3.2 для Dead by Daylight событие Bone Chill завершится 5 января 2027 года в 16:00 UTC.",
+        "tip": "При ошибке проверьте срок действия кода и посмотрите, нет ли предмета в вашей коллекции.",
+        "redeem": "В игровом магазине откройте вкладку Featured, нажмите Redeem слева внизу, введите код и подтвердите.",
+        "payment": "Даже при синхронизации прогресса баланс Auric Cells на Nintendo Switch остаётся отдельным от других платформ."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  },
+  "arc-raiders": {
+    "name": "ARC Raiders",
+    "names": {
+      "ko": "아크 레이더스",
+      "ja": "ARC Raiders",
+      "zh-tw": "ARC Raiders"
+    },
+    "sources": [
+      {
+        "label": "Embark · 2.9.0",
+        "url": "https://arcraiders.com/news/live-update-2-9-0"
+      },
+      {
+        "label": "Embark · Flickering Flames",
+        "url": "https://arcraiders.com/news/29-reward-pass-and-dlc"
+      },
+      {
+        "label": "Embark ID",
+        "url": "https://id.embark.games/arc-raiders/support/faq/231-what-is-embark-id"
+      }
+    ],
+    "text": {
+      "ko": {
+        "about": "ARC Raiders의 Flickering Flames 프로젝트 2부는 1부를 마친 뒤에 열립니다. 스페란자에서 각 구역 대표의 부탁을 확인하세요.",
+        "tip": "펜돌라 고개의 Snowblind에서는 지도에 가까운 곳만 보입니다. 눈 속의 비상 열쇠를 찾아 대피소 문을 다시 작동시키세요.",
+        "redeem": "2.9 패치의 무료 이벤트 패스에는 기본 Ragno 의상이 포함됩니다. 공지에 나온 무료 진행 기한은 2026년 12월 28일이며 정확한 시각은 게임에서 확인하세요.",
+        "payment": "이 이벤트의 프리미엄 패스는 기한 뒤에도 진행할 수 있습니다. 기존 주요 패스에는 이 마감일이 적용되지 않습니다."
+      },
+      "en": {
+        "about": "Finish Part One of the Flickering Flames project to unlock Part Two in ARC Raiders. Check the requests from each district representative in Speranza.",
+        "tip": "During Snowblind on Pendola Pass, the map shows only your immediate surroundings. Look for override keys in the snow to restart the Storm Huts.",
+        "redeem": "The free event pass in update 2.9 includes the base Ragno outfit. The announced deadline is December 28, 2026. Check the game for the exact cutoff.",
+        "payment": "The Premium event track remains playable after that date. The deadline also leaves regular major passes unaffected."
+      },
+      "ja": {
+        "about": "ARC RaidersのFlickering Flamesは第1部を終えると第2部に進めます。スペランザで各地区の代表の依頼を確認しましょう。",
+        "tip": "ペンドラ峠のSnowblindではマップに周辺しか表示されません。雪の中から解除キーを探し、避難小屋を再起動しましょう。",
+        "redeem": "バージョン2.9の無料イベントパスにはRagnoの基本衣装が含まれます。公表された期限は2026年12月28日です。終了時刻はゲーム内で確認してください。",
+        "payment": "イベントのプレミアムパスは期限後も進められます。通常のメインパスにこの期限は適用されません。"
+      },
+      "zh-tw": {
+        "about": "在 ARC Raiders 完成 Flickering Flames 第一部分後，才會開放第二部分。到 Speranza 查看各區代表的委託。",
+        "tip": "Pendola Pass 出現 Snowblind 時，地圖只顯示身邊的區域。到雪地裡找備用鑰匙，重新啟動避難屋。",
+        "redeem": "2.9 版活動免費通行證包含 Ragno 基本造型。公告期限為 2026 年 12 月 28 日，實際截止時間請查看遊戲內說明。",
+        "payment": "此活動的進階通行證在期限後仍可繼續推進。一般主要通行證不受這個期限影響。"
+      },
+      "es-419": {
+        "about": "En ARC Raiders completa la primera parte de Flickering Flames para abrir la segunda. Consulta los encargos de los representantes de cada distrito en Speranza.",
+        "tip": "Con Snowblind en Pendola Pass solo ves la zona cercana en el mapa. Busca las llaves en la nieve para reactivar los refugios.",
+        "redeem": "El pase gratuito del evento de la versión 2.9 incluye el atuendo básico de Ragno. La fecha límite anunciada es el 28 de diciembre de 2026. Confirma la hora en el juego.",
+        "payment": "El pase prémium del evento permite seguir avanzando después de esa fecha. Los pases principales mantienen su disponibilidad habitual."
+      },
+      "es-es": {
+        "about": "Termina la primera parte de Flickering Flames en ARC Raiders para acceder a la segunda. Revisa las tareas de los representantes de los distritos de Speranza.",
+        "tip": "Durante Snowblind en Pendola Pass, el mapa solo muestra los alrededores. Busca las llaves de emergencia en la nieve para reactivar los refugios.",
+        "redeem": "El pase gratuito del evento 2.9 incluye el traje básico de Ragno. El plazo anunciado acaba el 28 de diciembre de 2026. Consulta la hora exacta en el juego.",
+        "payment": "Podrás seguir progresando en el pase prémium de este evento tras esa fecha. El plazo no afecta a los pases principales."
+      },
+      "pt-br": {
+        "about": "Em ARC Raiders, conclua a primeira parte de Flickering Flames para liberar a segunda. Confira os pedidos dos representantes dos distritos em Speranza.",
+        "tip": "Durante Snowblind em Pendola Pass, o mapa só mostra os arredores. Procure as chaves de emergência na neve para reativar os abrigos.",
+        "redeem": "O passe gratuito do evento da versão 2.9 inclui o traje básico de Ragno. O prazo anunciado é 28 de dezembro de 2026. Confira o horário exato no jogo.",
+        "payment": "O passe premium do evento permite continuar depois dessa data. Os passes principais não estão sujeitos a esse prazo."
+      },
+      "ru": {
+        "about": "В ARC Raiders завершите первую часть проекта Flickering Flames, чтобы открыть вторую. Проверьте поручения представителей районов в Сперанце.",
+        "tip": "Во время Snowblind на перевале Pendola Pass карта показывает только ближайшие окрестности. Ищите в снегу аварийные ключи для запуска укрытий.",
+        "redeem": "В бесплатную часть пропуска события 2.9 входит базовый костюм Ragno. Объявленный срок — до 28 декабря 2026 года. Точное время уточните в игре.",
+        "payment": "В премиальном пропуске события можно продолжать задания и после этой даты. На основные пропуски этот срок не распространяется."
+      }
+    },
+    "checkedAt": "2026-12-25T05:57:52.780Z"
+  }
+}

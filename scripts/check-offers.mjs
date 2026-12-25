@@ -1,0 +1,115 @@
+// Offline by design. Reads only local catalog and authorized snapshots, never follows affiliate links.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import catalog from '../data/catalog.json' with {type:'json'};
+import policy from '../data/offers.json' with {type:'json'};
+import {matchesReferral,offerFor,referralStatus} from '../src/offers.mjs';
+
+const byUrl=new Map(catalog.items.map(g=>[g.url,g]));
+const slugSet=new Set(catalog.items.map(g=>g.slug));
+
+export function inspectInventory(snapshot,now=Date.now()){
+  const age=now-Date.parse(snapshot?.checkedAt);
+  if(snapshot?.schemaVersion!==1||snapshot.provider!=='lootbar'||!Array.isArray(snapshot.products)||
+     !/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(snapshot.checkedAt)||
+     !new Date(Date.parse(snapshot.checkedAt)).toISOString().startsWith(snapshot.checkedAt.slice(0,19))||
+     !(age>=0&&age<14*86400000))throw Error('invalid-or-stale-inventory');
+  const result=new Map();
+  for(const v of snapshot.products){
+    if(!slugSet.has(v?.slug)||result.has(v.slug))throw Error('unknown-or-duplicate-product');
+    const item=byUrl.get(v.url);
+    const state=!item||item.slug!==v.slug?'url-mismatch':
+      v.httpStatus!==200?'http-failure':
+      !matchesReferral(item,v.finalUrl)?'destination-or-campaign-mismatch':
+      v.status!=='available'?'seller-hold':'matched';
+    result.set(v.slug,state);
+  }
+  return result;
+}
+
+export function assess({snapshot=null,now=Date.now()}={}){
+  const inventory=snapshot===null?null:inspectInventory(snapshot,now);
+  if(policy.promoCode?.show!==false||policy.promoCode.status!=='unverified')throw Error('promotion-needs-reviewed-evidence');
+  if(byUrl.size!==catalog.items.length||slugSet.size!==catalog.items.length||
+    Object.keys(policy.products).some(slug=>!slugSet.has(slug)))throw Error('catalog-policy-mismatch');
+  const errors=[],rows=catalog.items.map(g=>{
+    const current=offerFor(g,'',now),proof=referralStatus(g);
+    const feed=inventory?(inventory.get(g.slug)||'not-in-inventory'):'not-connected';
+    if(proof!=='archived-match'||!Object.hasOwn(policy.products,g.slug)||
+        ['expired-review','unverified-product','invalid-region-data','missing-exclusions','missing-public-listing'].includes(current.reason)||
+        (['listed','restricted'].includes(policy.products[g.slug]?.state)&&!current.enabled)||
+        (current.enabled&&inventory&&feed!=='matched'))errors.push(g.slug);
+    return {slug:g.slug,category:g.category,originalUrl:proof==='archived-match'?g.url:'REDACTED',
+      proof,renderedCampaign:g.renderedVerification?.finalUrl===g.url?'shop-ten':'utm-ten',
+      status:current.state,reason:current.reason,exposeLink:current.enabled,inventory:feed,
+      source:current.source||'',productChecked:current.checkedAt||'',internalExpiry:current.expiresAt||'',
+      discoveryOnly:policy.products[g.slug]?.indexLanguages||'absent',indexChecked:policy.publicDiscovery.checkedAt,
+      servers:current.servers.join('|'),excludedServers:current.excluded.join('|'),countryFulfillment:'unknown',
+      commission:'unverified',luckup:'unverified'};
+  });
+  return {rows,errors,counts:{catalog:rows.length,reviewOnly:rows.filter(r=>r.status==='review').length,
+    unsupported:rows.filter(r=>r.status==='unsupported').length,
+    eligible:rows.filter(r=>r.exposeLink).length,restricted:rows.filter(r=>r.status==='restricted').length,
+    referralMatches:rows.filter(r=>r.proof==='archived-match').length,
+    archivedUtm:rows.filter(r=>r.renderedCampaign==='utm-ten').length}};
+}
+
+export function scanHTML(html,now=Date.now(),strict=false){
+  const found=[];let unsafe=0;
+  for(const match of html.matchAll(/<a\s[^>]*>/gi)){
+    const tag=match[0],pairs=[...tag.matchAll(/\s([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+))/g)]
+      .map(m=>[m[1].toLowerCase(),m[2]??m[3]??m[4]]);
+    const attrs=new Map(pairs);
+    const href=attrs.get('href')||'';
+    if(!/lootbar\./i.test(tag)&&attrs.get('data-outbound')!=='lootbar')continue;
+    const g=byUrl.get(href),rel=(attrs.get('rel')||'').split(/\s+/);
+    const offer=g&&offerFor(g,'',now);
+    if(attrs.size!==pairs.length||!offer?.enabled||attrs.get('data-game')!==g.slug||
+      (strict&&(attrs.get('data-review-until')!==offer.expiresAt||attrs.get('data-excluded')!==offer.excluded.join(',')||
+        !attrs.get('data-position')||attrs.get('target')!=='_blank'))||
+      !rel.includes('sponsored')||!rel.includes('noopener')||attrs.get('data-outbound')!=='lootbar'){
+      unsafe++;continue;
+    }
+    found.push(g.slug);
+  }
+  return {unsafe,found};
+}
+
+export async function checkHTML(folder,now=Date.now()){
+  const files=(await fs.readdir(folder,{recursive:true})).filter(f=>f.endsWith('.html'));
+  let unsafe=0,count=0;const active=new Set();
+  for(const file of files){
+    const s=scanHTML(await fs.readFile(path.join(folder,file),'utf8'),now,true);
+    unsafe+=s.unsafe;count+=s.found.length;
+    for(const slug of s.found)active.add(slug);
+  }
+  return {htmlFiles:files.length,linkInstances:count,linkedProducts:active.size,unsafe};
+}
+const csvCell=v=>'"'+String(v).replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';
+export function exportCSV(rows){
+  const keys=Object.keys(rows[0]);
+  return '\ufeff'+[keys,...rows.map(row=>keys.map(k=>row[k]))].map(a=>a.map(csvCell).join(',')).join('\r\n')+'\r\n';
+}
+
+async function main(){
+  const args=process.argv.slice(2);
+  let scan=false,out=null,snapshot;
+  for(let i=0;i<args.length;i++){
+    if(args[i]==='--dist')scan=true;
+    else if(args[i]==='--csv')out=args[++i];
+    else if(args[i]==='--inventory')snapshot=JSON.parse(await fs.readFile(args[++i],'utf8'));
+    else throw Error('bad-flags');
+  }
+  const {rows,errors,counts}=assess({snapshot});
+  if(out){
+    if(!out.endsWith('.csv'))throw Error('bad-export-extension');
+    await fs.writeFile(out,exportCSV(rows),{flag:'wx'});
+  }
+  const rendered=scan?await checkHTML('dist'):null;
+  console.log(JSON.stringify({counts,rendered,flaggedCount:errors.length,inventory:snapshot?'supplied':'not-connected'}));
+  if(errors.length||rendered?.unsafe||(scan&&!rendered?.htmlFiles))process.exitCode=1;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  main().catch(()=>{console.error('Offer review failed. Check the input schema, snapshot freshness and output path.');process.exitCode=2;});
+}

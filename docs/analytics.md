@@ -13,9 +13,13 @@ The existing Measurement ID is **G-1TS6F1NK5K**, restored from the live site's H
 | language_change | Language selector activation; includes target_locale |
 | sticky_cta_click | Sticky outbound CTA activation |
 | outbound_recharge_click | Exactly one canonical event per outbound activation |
-| hub_view | Page initialization |
+| hub_view | Once per non-market page with consent, including consent first granted on the page |
+| affiliate_impression | At least half the link in the viewport for one continuous second, once per game, provider and placement per page |
+| community_open | Internal community route selected, with placement |
+| discord_click | Activation of a still-valid invitation on the community route |
+| coupon_copy | Clipboard write completed on a current code. The coupon text is omitted |
 
-All six requested events include game, locale, page, cta_position and destination. Search game is a slug only for a single matching product, otherwise an empty string. Language changes include the detail-page slug when available. Outbound events also include provider, game_name, game_slug, link_url and device (viewport bucket). Page excludes query strings. Search sends result_count, query_length and category, never arbitrary typed search text. Identical settled searches are deduplicated until cleared or changed.
+Recharge and search events include game, locale, page, cta_position and destination. Search game is a slug only for a single matching product, otherwise an empty string. Language changes include the detail-page slug when available. Outbound events also include provider, game_name, game_slug, link_url and device (viewport bucket). Page excludes query strings. Search sends result_count, query_length and category, never arbitrary typed search text. Identical settled searches are deduplicated until cleared or changed.
 
 ## Reporting and consent
 

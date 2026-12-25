@@ -5,12 +5,12 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {JSDOM} from 'jsdom';
-import {collectStats,count,kstDate,query,withGrowthCount} from '../scripts/ga4-stats.mjs';
+import {collectStats,count,kstDate,query,publicStats} from '../scripts/ga4-stats.mjs';
 import {formatViews,usableStats,loadViews} from '../public/page-views.mjs';
 import {viewCounter} from '../src/page-views.mjs';
 const now=new Date('2026-09-21T05:00:00Z');
 const report=n=>({metricHeaders:[{name:'eventCount',type:'TYPE_INTEGER'}],metadata:{timeZone:'Asia/Seoul'},rowCount:1,rows:[{metricValues:[{value:String(n)}]}]});
-const fixture={actualPageViews:12841,displayGrowthCount:12841000,totalPageViews:12841,todayPageViews:438,updatedAt:'2026-09-21T14:00:00+09:00',reportingDate:'2026-09-21',source:'GA4',metric:'page_view',propertyTimeZone:'Asia/Seoul'};
+const fixture={totalPageViews:12841,todayPageViews:438,updatedAt:'2026-09-21T14:00:00+09:00',reportingDate:'2026-09-21',source:'GA4',metric:'page_view',propertyTimeZone:'Asia/Seoul'};
 test('GA report counts only production page_view events and uses KST date boundaries',async()=>{
  const calls=[];const responses=[{timeZone:'Asia/Seoul',createTime:'2025-01-01T16:00:00Z'},{dataStreams:[{webStreamData:{measurementId:'G-1TS6F1NK5K'}}]},{reports:[report(12841),report(438)]}];
  const actual=await collectStats('test-token',{now,request:async(url,options)=>{calls.push({url,options});return{ok:true,json:async()=>responses.shift()};}});
@@ -39,7 +39,7 @@ test('formatting boundaries, stale cutoff and KST midnight prevent incorrect tod
 test('all eight locales render real-response values, KST timestamp, and hide on failed fetch',async()=>{
  for(const locale of ['ko','en','ja','zh-tw','es-419','es-es','pt-br','ru']){
   const dom=new JSDOM(viewCounter(locale));try{const el=dom.window.document.querySelector('[data-page-views]');assert.ok(!el.textContent.includes('12841'));
-   await loadViews(el,{now:+now,locale,request:async()=>({ok:true,json:async()=>fixture})});assert.equal(el.dataset.state,'ready');assert.ok(el.textContent.includes('438'));assert.ok(el.querySelector('[data-total-views]').textContent.includes(formatViews(12841000,locale))); assert.ok(el.textContent.includes('KST'));
+   await loadViews(el,{now:+now,locale,request:async()=>({ok:true,json:async()=>fixture})});assert.equal(el.dataset.state,'ready');assert.ok(el.textContent.includes('438'));assert.ok(el.querySelector('[data-total-views]').textContent.includes(formatViews(12841,locale))); assert.ok(el.textContent.includes('KST'));
    await loadViews(el,{now:+now,locale,request:async()=>{throw new Error('offline');}});assert.equal(el.dataset.state,'unavailable');assert.equal(el.getAttribute('aria-hidden'),'true');
   }finally{dom.window.close();}
  }
@@ -56,7 +56,46 @@ test('each full-page navigation initializes page_view once; redirect stubs never
  for(const route of ['','wos/','kingshot/'])assert.ok(!(await fs.readFile('dist/'+route+'index.html','utf8')).includes('data-ga='));
 });
 
-test('growth calculation preserves actual totals and today, updates each run, and rejects overflow',()=>{
- for(const n of [656,657]){const raw={...fixture,totalPageViews:n};const result=withGrowthCount(raw);assert.equal(result.actualPageViews,n);assert.equal(result.displayGrowthCount,n*1000);assert.equal(result.todayPageViews,438);assert.deepEqual(raw,{...fixture,totalPageViews:n});assert.ok(usableStats(result,+now));assert.ok(!usableStats({...result,displayGrowthCount:1},+now));}
- assert.throws(()=>withGrowthCount({...fixture,totalPageViews:Number.MAX_SAFE_INTEGER}),/Unsafe/);
+test('the public snapshot retains only actual counts and allowlisted metadata',()=>{
+ const prior={...fixture,actualPageViews:12841,displayGrowthCount:12841000,rawData:'private'};
+ const sanitized=publicStats(prior);
+ assert.deepEqual(JSON.parse(JSON.stringify(sanitized)),{...fixture,staleAfterHours:3});
+ assert.equal(publicStats({...fixture,totalPageViews:Number.MAX_SAFE_INTEGER}).totalPageViews,Number.MAX_SAFE_INTEGER);
+ assert.throws(()=>publicStats({...fixture,totalPageViews:Number.MAX_SAFE_INTEGER+1}));
+});
+
+test('stale or previous-day snapshots show dated totals only, then expire entirely',async()=>{
+ const hour=3600000;
+ const dom=new JSDOM(viewCounter('en'));
+ try{
+  const el=dom.window.document.querySelector('[data-page-views]');
+  const snapshot={...fixture,updatedAt:'2026-09-21T23:59:00+09:00',displayGrowthCount:12841000};
+  const captured=Date.parse(snapshot.updatedAt);
+  const show=async(data,at)=>loadViews(el,{now:at,locale:'en',request:async()=>({ok:true,json:async()=>data})});
+  await show(snapshot,captured);
+  assert.equal(el.dataset.freshness,'fresh');
+  assert.equal(el.querySelector('[data-total-views]').textContent,'Total views: 12,841');
+  assert.equal(el.querySelector('[data-today-views]').hidden,false);
+  assert.equal(el.querySelector('[data-today-views]').textContent,'Today: 438 views');
+  for(const [data,at]of [[snapshot,captured+60000],[fixture,+now+3*hour],[fixture,+now+48*hour-1]]){
+   await show(data,at);
+   assert.equal(el.dataset.state,'ready');
+   assert.equal(el.dataset.freshness,'snapshot');
+   assert.equal(el.querySelector('[data-total-views]').textContent,'Total views: 12,841');
+   assert.ok(el.querySelector('[data-today-views]').hidden);
+   assert.equal(el.querySelector('[data-today-views]').textContent,'');
+   assert.ok(el.querySelector('[data-stats-time]').textContent.includes('KST'));
+  }
+  for(const at of [+now+48*hour,+now-1]){
+   await show(fixture,at);
+   assert.equal(el.dataset.state,'unavailable');
+   assert.equal(el.querySelector('[data-total-views]').textContent,'');
+   assert.equal(el.querySelector('[data-stats-time]').textContent,'');
+  }
+  for(const patch of [{updatedAt:'2026-09-21'},{reportingDate:'2026-09-20'},{source:'demo'},{totalStartDate:'2026-09-22'},{totalPageViews:5},{todayPageViews:null}]){
+   await show({...fixture,...patch},+now);
+   assert.equal(el.getAttribute('aria-hidden'),'true');
+   assert.equal(el.dataset.state,'unavailable');
+  }
+ }finally{dom.window.close();}
 });

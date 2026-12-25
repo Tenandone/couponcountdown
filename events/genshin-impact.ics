@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Coupon Countdown//Game Events//EN
+BEGIN:VEVENT
+UID:genshin-impact-genshin-impact-discord-quest-20261216T040000Z@couponcountdown.com
+DTSTAMP:20261216T040000Z
+SUMMARY:genshin-impact - Genshin Impact Discord Quest
+DTSTART:20261216T040000Z
+DTEND:20261230T155900Z
+URL:https://genshin.hoyoverse.com/m/en/news/detail/168399
+END:VEVENT
+END:VCALENDAR

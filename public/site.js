@@ -3,6 +3,141 @@ const locale=body.dataset.locale||'en';
 const safeStore={get(key,fallback=null){try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}},set(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{}}};
 const recentSlugs=()=>{const value=safeStore.get('cc-recent',[]);return Array.isArray(value)?value.filter(x=>typeof x==='string'):[];};
 const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+
+// Saved choices are local. Never infer the account's market from its UI language.
+const regionOptions=[...document.querySelectorAll('[data-region]')];
+const knownMarkets='KR JP TW VN US GB DE FR IT ES IN ID BR MX PH TR CA TH AU SG MY HK MO RU PL SA AE NL AR CL PT NZ UA'.split(' ');
+let region=safeStore.get('cc-region','');
+if(!knownMarkets.includes(region))region='';
+let experiment='',variant='';
+const keyedLinks=new WeakMap();
+const statusText=new WeakMap();
+function refreshEligibility(){
+  let wait=Infinity;
+  for(const link of document.querySelectorAll('a[data-review-until]')){
+    if(!keyedLinks.has(link))keyedLinks.set(link,[link.getAttribute('href'),link.innerHTML]);
+    const [href,html]=keyedLinks.get(link);
+    const remaining=Date.parse(link.dataset.reviewUntil)-Date.now();
+    const excluded=region&&link.dataset.excluded?.split(',').includes(region);
+    const disabled=!(remaining>0)||excluded;
+    if(remaining>0)wait=Math.min(wait,remaining);
+    if(disabled){
+      link.removeAttribute('href');
+      link.setAttribute('aria-disabled','true');
+      if(!statusText.has(link))statusText.set(link,link.textContent);
+      link.textContent=excluded?body.dataset.excludedLabel:body.dataset.expiredLabel;
+    }else if(!link.hasAttribute('href')){
+      link.removeAttribute('aria-disabled');
+      link.setAttribute('href',href);
+      link.innerHTML=html;
+    }
+  }
+  return wait;
+}
+let reviewTimer;
+function scheduleReview(){
+  clearTimeout(reviewTimer);
+  const next=refreshEligibility();
+  if(Number.isFinite(next))reviewTimer=setTimeout(scheduleReview,Math.min(next,2147483647));
+}
+for(const picker of regionOptions){
+  picker.value=region;
+  picker.addEventListener('change',()=>{
+    if(picker.value&&!knownMarkets.includes(picker.value))return;
+    region=picker.value;safeStore.set('cc-region',region);
+    for(const el of regionOptions)el.value=region;
+    scheduleReview();
+    updateClocks();
+    refreshImpressions();
+    track('market_selected',dimensions());
+  });
+}
+scheduleReview();
+window.addEventListener('pageshow',scheduleReview);
+document.addEventListener('visibilitychange',scheduleReview);
+
+const savedSet=()=>{const slugs=safeStore.get('cc-games',[]);return new Set(Array.isArray(slugs)?slugs.filter(x=>typeof x==='string'&&/^[a-z0-9-]+$/.test(x)).slice(0,80):[]);};
+const favorites=savedSet(),guideSearch=document.querySelector('[data-guide-search]'),savedOnly=document.querySelector('[data-favorites]');
+if(savedOnly&&location.hash==='#saved')savedOnly.checked=true;
+function drawDirectory(){
+  const query=normalize(guideSearch?.value||'');
+  let count=0;
+  for(const b of document.querySelectorAll('[data-save]')){
+    const yes=favorites.has(b.dataset.save);
+    b.setAttribute('aria-pressed',String(yes));
+    b.textContent=yes?b.dataset.on:b.dataset.off;
+  }
+  for(const entry of document.querySelectorAll('[data-entry]')){
+    entry.hidden=(savedOnly?.checked&&!favorites.has(entry.dataset.entry))||!normalize(entry.dataset.lookup).includes(query);
+    if(!entry.hidden)count++;
+  }
+  const empty=document.querySelector('[data-empty-guides]');
+  if(empty)empty.hidden=count>0;
+}
+guideSearch?.addEventListener('input',drawDirectory);
+savedOnly?.addEventListener('change',drawDirectory);
+window.addEventListener('hashchange',()=>{if(savedOnly){savedOnly.checked=location.hash==='#saved';drawDirectory();}});
+for(const b of document.querySelectorAll('[data-save]'))b.addEventListener('click',()=>{
+  const slug=b.dataset.save;
+  if(favorites.has(slug))favorites.delete(slug);else favorites.add(slug);
+  safeStore.set('cc-games',[...favorites]);drawDirectory();
+  track('game_saved',{...dimensions(),game:slug,saved:favorites.has(slug)?1:0});
+});
+drawDirectory();
+for(const group of document.querySelectorAll('[data-compare]')){
+  const [cost,units]=group.querySelectorAll('input');
+  group.addEventListener('input',()=>{
+    const result=cost.valueAsNumber/units.valueAsNumber;
+    const ok=cost.validity.valid&&units.validity.valid&&Number.isFinite(result);
+    group.querySelector('output').value=ok?new Intl.NumberFormat(document.documentElement.lang||'en',{maximumSignificantDigits:7}).format(result):'—';
+    if(ok&&!group.dataset.calculated){
+      group.dataset.calculated='1';track('calculator_used',{...dimensions(),calculator:'unit_cost'});
+    }
+  });
+}
+const theme=document.querySelector('[data-theme-toggle]');
+function setTheme(value){
+  document.documentElement.dataset.theme=value;
+  theme?.setAttribute('aria-pressed',String(value==='dark'));
+}
+setTheme(safeStore.get('cc-theme')==='dark'?'dark':'light');
+theme?.addEventListener('click',()=>{
+  const value=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  safeStore.set('cc-theme',value);setTheme(value);
+});
+function runExperiment(){
+  if(experiment||!granted())return;
+  const id=body.dataset.experiment;
+  const local=['127.0.0.1','localhost'].includes(location.hostname);
+  const request=local?new URLSearchParams(location.search).get('test'):'';
+  const [test,choice]=/^(E01|E02|E03|E37)_[AB]$/.test(request||'')?request.split('_'):[id,null];
+  const target=['E02','E37'].includes(test)?document.querySelector('.detail-main .product'):document.querySelector('.dispatch');
+  if(!target||!['E01','E02','E03','E37'].includes(test)||['E02','E37'].includes(test)&&!target.querySelector('[data-outbound]'))return;
+  experiment=test;
+  const key='cc-'+test;
+  variant=choice||safeStore.get(key);
+  if(!['A','B'].includes(variant)){variant=Math.random()<0.5?'A':'B';safeStore.set(key,variant);}
+  if(variant==='B'){
+    if(test==='E01'){
+      const catalog=document.querySelector('.catalog'),primary=document.querySelector('.search-zone');
+      if(catalog&&primary){primary.classList.add('shell');target.before(primary);}
+    }
+    if(test==='E02'){
+      const faq=document.querySelector('.faq');
+      if(faq){target.classList.add('shell');faq.after(target);}
+    }
+    if(test==='E37'){
+      const link=target.querySelector('[data-outbound]');
+      if(link?.dataset.alternative&&link.hasAttribute('href')){
+        link.textContent=link.dataset.alternative+' ↗';
+        keyedLinks.set(link,[link.getAttribute('href'),link.innerHTML]);
+      }
+    }
+    if(test==='E03')target.querySelector('.utility a[href$="/events/"]')?.classList.add('featured');
+  }
+  track('experiment_view',dimensions());
+}
+
 const search=document.querySelector('#game-search');
 const cards=[...document.querySelectorAll('#all-grid .game-card')];
 const indexed=cards.map(el=>({el,text:normalize(el.dataset.search),category:el.dataset.category}));
@@ -12,16 +147,19 @@ function filter(){
   const query=normalize(search.value),parts=query.split(/\s+/).filter(Boolean);let count=0;
   for(const item of indexed){const match=(category==='all'||item.category===category)&&parts.every(p=>item.text.includes(p));if(match)count++;item.el.hidden=!match||(!query&&count>visibleLimit);}
   const more=document.querySelector('[data-show-more]');if(more)more.hidden=!!query||count<=visibleLimit;
-  document.querySelector('#result-count').textContent=body.dataset.results.replace('{count}',count);
+  document.querySelector('#result-count').textContent=body.dataset.results.replace('{count}',String(count));
   document.querySelector('#all-heading').textContent=query?body.dataset.filteredTitle:body.dataset.allTitle;
   document.querySelector('#popular').hidden=!!query||category!=='all';
   document.querySelector('.catalog .link-reason').hidden=!!query;
+  document.querySelector('.catalog .tiktok').hidden=!!query||category!=='all';
   const recent=document.querySelector('.recent-section');if(recent)recent.hidden=!!query||!recent.querySelector('.recent-list').children.length;
   document.querySelector('.empty').hidden=count!==0;
   document.querySelector('.clear-search').hidden=!search.value;
   document.querySelector('.search-key').hidden=!!search.value;
   for(const b of document.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter===category));
   for(const a of document.querySelectorAll('#all-grid [data-outbound]'))a.dataset.position=query?'search':'catalog';
+  if(document.querySelector('.mobile-sticky') && (query||category!=='all'))document.querySelector('.mobile-sticky').hidden=true;
+  if(window.IntersectionObserver)queueMicrotask(refreshImpressions);
 }
 let searchTimer,lastSearch='';
 function recordSearch(position='search'){
@@ -42,39 +180,241 @@ if(search)filter();
 document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{search.value=b.dataset.query;category='all';filter();recordSearch('quick_pick');search.focus();}));
 function clear(){if(!search)return;clearTimeout(searchTimer);lastSearch='';visibleLimit=12;search.value='';category='all';filter();search.focus();}
 document.querySelector('.clear-search')?.addEventListener('click',clear);document.querySelector('[data-reset]')?.addEventListener('click',clear);
-document.addEventListener('keydown',e=>{if(e.key==='/'&&search&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable){e.preventDefault();search.focus();}if(e.key==='Escape'){document.querySelectorAll('.language[open]').forEach(x=>x.open=false);}});
-document.querySelectorAll('[data-language]').forEach(a=>a.addEventListener('click',()=>{safeStore.set('cc-locale',a.dataset.language);track('language_change',{...dimensions(),game:location.pathname.match(/\/games\/([^/]+)/)?.[1]||'',target_locale:a.dataset.language,cta_position:'language_menu',destination:a.href});}));
+document.addEventListener('keydown',e=>{if(e.key==='/'&&search&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!(document.activeElement instanceof HTMLElement&&document.activeElement.isContentEditable)){e.preventDefault();search.focus();}if(e.key==='Escape'){document.querySelectorAll('.language[open]').forEach(x=>x.open=false);}});
+document.querySelectorAll('[data-language]').forEach(a=>a.addEventListener('click',()=>{safeStore.set('cc-locale',a.dataset.language);track('language_change',{...dimensions(),game:location.pathname.match(/\/games\/([^/]+)/)?.[1]||'',target_locale:a.dataset.language,cta_position:'language_menu',destination:a.origin+a.pathname});}));
+// The language selector is a stable x-default page. Pass inbound campaign data to the chosen path only.
 if(body.dataset.root==='true'){
-  const supported=['ko','en','ja','zh-tw','es-419','es-es','pt-br','ru'];
   const saved=safeStore.get('cc-locale');
-  function match(lang){lang=lang.toLowerCase();if(supported.includes(lang))return lang;if(lang.startsWith('zh'))return'zh-tw';if(lang.startsWith('es'))return lang==='es-es'?'es-es':'es-419';if(lang.startsWith('pt'))return'pt-br';return supported.find(x=>x===lang.split('-')[0]);}
-  const target=supported.includes(saved)?saved:(navigator.languages||[navigator.language]).map(match).find(Boolean)||'en';
-  location.replace('/'+target+'/');
+  for(const a of document.querySelectorAll('[data-language]')){
+    const next=new URL(a.href);
+    next.search=location.search;
+    next.hash=location.hash;
+    a.href=next.href;
+    if(a.dataset.language===saved)a.classList.add('preferred');
+  }
 }
-function showRecent(){const section=document.querySelector('.recent-section'),list=document.querySelector('.recent-list');if(!section)return;list.replaceChildren();for(const slug of recentSlugs().slice(0,5)){const card=cards.find(x=>x.dataset.slug===slug);if(!card||card.dataset.availability==='maintenance')continue;const original=card.querySelector('[data-outbound]'),a=original.cloneNode(false),image=card.querySelector('img').cloneNode();a.className='';a.dataset.position='recent';image.width=40;image.height=40;a.append(image,document.createTextNode(original.dataset.name+' ↗'));list.append(a);}section.hidden=!list.children.length;}
+
+const params=new URLSearchParams(location.search);
+const selected=params.get('game')||'';
+const contextGame=body.dataset.gameSlugs?.split(' ').includes(selected)?selected:(selected==='kingshot'?'kingshot':'');
+const helpGame=document.querySelector('.help-game');
+if(helpGame&&contextGame){
+  helpGame.textContent=contextGame;
+  helpGame.hidden=false;
+  for(const a of document.querySelectorAll('[data-language]'))a.search='?game='+contextGame;
+}
+
+const topic=document.querySelector('[data-topic]'),draft=document.querySelector('[data-draft]');
+if(topic&&draft){
+ const choose=()=>{
+  const category=topic.value;
+  draft.hidden=!['code','bug','correction','request'].includes(category);
+  if(draft.hidden){draft.removeAttribute('href');return;}
+  const subject=['Coupon Countdown',locale,category,contextGame].filter(Boolean).join(' · ');
+  const page='https://couponcountdown.com/'+locale+'/'+(contextGame?'games/'+contextGame+'/':'');
+  draft.href='mailto:nomadten@nomadeten.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(page+'\r\n');
+ };
+ choose();
+ topic.addEventListener('change',choose);
+ draft.addEventListener('click',()=>{if(!draft.hidden)track('support_draft',{...dimensions(),game:contextGame,category:topic.value});});
+}
+
+function expireInvite(){
+  const link=document.querySelector('[data-invite]');
+  if(!link)return;
+  const remaining=Date.parse(link.dataset.expires)-Date.now();
+  if(!(remaining>0)){
+    link.removeAttribute('href');
+    link.removeAttribute('data-invite');
+    link.hidden=true;
+    document.querySelector('[data-invite-off]').hidden=false;
+  }else{
+    link.href=link.dataset.invite;
+    link.hidden=false;
+    document.querySelector('[data-invite-off]').hidden=true;
+    setTimeout(expireInvite,Math.min(remaining,2147483647));
+  }
+}
+expireInvite();
+
+const timed=[...document.querySelectorAll('[data-timer]')];
+function updateClocks(){
+  const now=Date.now();
+  let pending=false;
+  for(const item of timed){
+    const start=Date.parse(item.dataset.start),end=Date.parse(item.dataset.end);
+    const finished=!(now<end),early=now<start;
+    const sec=Math.max(0,Math.ceil(((early?start:end)-now)/1000));
+    const hhmmss=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':');
+    item.querySelector('.timer').textContent=finished?body.dataset.ended:(early?body.dataset.starts+' ':'')+hhmmss;
+    if(item.classList.contains('code')){
+      const outside=region&&item.dataset.countries&&!item.dataset.countries.split(',').includes(region);
+      item.hidden=!!(finished||early||outside);
+    }
+    item.classList.toggle('ended',finished);
+    if(!finished)pending=true;
+  }
+  const empty=document.querySelector('[data-no-code]');
+  if(empty)empty.hidden=!!document.querySelector('.code:not([hidden])');
+  const box=document.querySelector('.spotlight');
+  if(box)box.hidden=!box.querySelector('[data-timer]:not(.ended)');
+  return pending;
+}
+let tick;
+function resume(){
+  clearInterval(tick);
+  if(!document.hidden&&updateClocks())tick=setInterval(()=>{if(!updateClocks())clearInterval(tick);},1000);
+}
+resume();
+document.addEventListener('visibilitychange',resume);
+window.addEventListener('pageshow',resume);
+window.addEventListener('pagehide',()=>clearInterval(tick));
+document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+  const item=button.closest('.code');
+  updateClocks();
+  if(item.hidden)return;
+  const status=item.querySelector('[role=status]');
+  try{
+    await navigator.clipboard.writeText(button.dataset.copy);
+    status.textContent=body.dataset.copied;
+    track('coupon_copy',{...dimensions(),game:location.pathname.split('/')[3]});
+  }catch{
+    const range=document.createRange();
+    range.selectNodeContents(item.querySelector('code'));
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent=body.dataset.manual;
+  }
+}));
+
+function showRecent(){const section=document.querySelector('.recent-section'),list=document.querySelector('.recent-list');if(!section)return;list.replaceChildren();for(const slug of recentSlugs().slice(0,5)){const card=cards.find(x=>x.dataset.slug===slug);if(!card||card.dataset.availability!=='available'||!card.querySelector('a[data-outbound][href]'))continue;const original=card.querySelector('[data-outbound]'),a=/** @type {HTMLAnchorElement} */(original.cloneNode(false)),image=/** @type {HTMLImageElement} */(card.querySelector('img').cloneNode());a.className='';a.dataset.position='recent';image.width=40;image.height=40;a.append(image,document.createTextNode(original.dataset.name+' ↗'));list.append(a);}section.hidden=!list.children.length;}
 showRecent();
 const primaryCTA=document.querySelector('.hero-actions [data-outbound], .product [data-outbound]');
 const stickyCTA=document.querySelector('.mobile-sticky');
 if(primaryCTA&&stickyCTA&&'IntersectionObserver' in window){
-  const visibility=new IntersectionObserver(([entry])=>{stickyCTA.hidden=entry.isIntersecting;},{threshold:0});
+  const visibility=new IntersectionObserver(([entry])=>{stickyCTA.hidden=entry.isIntersecting||!entry.boundingClientRect||entry.boundingClientRect.bottom>=0||!!primaryCTA.closest('[hidden]');},{threshold:0});
   visibility.observe(primaryCTA);
 }
 // The adapter works without a GA account: all events are observable through
 // `cc:analytics`. GA4 forwarding is enabled only with a real ID and consent.
 window.dataLayer=window.dataLayer||[];
-function gtag(){window.dataLayer.push(arguments);}
-let analyticsReady=false,marketViewParams=null,marketViewForwarded=false;
-function enableAnalytics(){if(analyticsReady||safeStore.get('cc-consent')!=='yes'||!/^G-[A-Z0-9]+$/.test(body.dataset.ga||''))return;analyticsReady=true;gtag('js',new Date());gtag('config',body.dataset.ga,{send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false});const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(body.dataset.ga);document.head.append(script);if(marketViewParams&&!marketViewForwarded){gtag('event','market_page_view',{...marketViewParams,transport_type:'beacon'});marketViewForwarded=true;}}
-function track(name,params){if(name==='market_page_view')marketViewParams=params;const detail={event:name,...params};document.dispatchEvent(new CustomEvent('cc:analytics',{detail}));if(safeStore.get('cc-consent')==='yes'){if(analyticsReady){gtag('event',name,{...params,transport_type:'beacon'});if(name==='market_page_view')marketViewForwarded=true;}else window.dataLayer.push(detail);}}
-enableAnalytics();
+/** @param {...unknown} args */
+function gtag(...args){if(args.length)window.dataLayer.push(arguments);}
+let analyticsReady=false,view=null,viewSent=false;
+const granted=()=>safeStore.get('cc-consent')==='yes';
+function forward(name,params){
+  gtag('event',name,{...params,transport_type:'beacon'});
+}
+function enableAnalytics(){
+  if(analyticsReady||!granted()||!/^G-[A-Z0-9]+$/.test(body.dataset.ga||''))return;
+  analyticsReady=true;
+  gtag('js',new Date());
+  gtag('config',body.dataset.ga,{page_location:location.origin+location.pathname,page_referrer:(()=>{try{return new URL(document.referrer).origin}catch{return ''}})(),send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+  const script=document.createElement('script');
+  script.async=true;
+  script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(body.dataset.ga);
+  if(location.hostname==='couponcountdown.com'||new URLSearchParams(location.search).get('qa')==='1'&&location.hostname==='127.0.0.1')document.head.append(script);
+  if(view&&!viewSent){
+    forward(view.name,view.params);
+    viewSent=true;
+  }
+}
+function track(name,params){
+  const isView=name==='hub_view'||name==='market_page_view';
+  if(isView)view={name,params};
+  const detail={event:name,...params};
+  document.dispatchEvent(new CustomEvent('cc:analytics',{detail}));
+  if(!granted())return;
+  if(analyticsReady){
+    if(!isView||!viewSent)forward(name,params);
+    if(isView)viewSent=true;
+  }else window.dataLayer.push(detail);
+}
+
+// Count a placement once per page, after a full second at 50% visibility with analytics consent.
+const impressed=new Set(),timers=new Map();
+let impressionObserver;
+function stopImpressions(){
+  impressionObserver?.disconnect();
+  for(const id of timers.values())clearTimeout(id);
+  timers.clear();
+}
+function observeImpressions(){
+  if(!granted()||document.hidden||!('IntersectionObserver' in window))return;
+  impressionObserver??=new IntersectionObserver(entries=>{
+    for(const {target:a,isIntersecting,intersectionRatio} of entries){
+      if(!(a instanceof HTMLAnchorElement))continue;
+      clearTimeout(timers.get(a));
+      timers.delete(a);
+      if(!a.hasAttribute('href')||!isIntersecting||intersectionRatio<0.5||!granted()||document.hidden)continue;
+      const pos=a.dataset.position,game=a.dataset.game||'tiktok-coins';
+      const key=[a.dataset.outbound,pos,game].join('|');
+      if(impressed.has(key))continue;
+      timers.set(a,setTimeout(()=>{
+        timers.delete(a);
+        if(!a.hasAttribute('href')||impressed.has(key)||!a.isConnected||a.closest('[hidden]')||a.dataset.position!==pos||document.hidden||!granted())return;
+        impressed.add(key);
+        track('affiliate_impression',{...dimensions(),provider:a.dataset.outbound,game,game_slug:game,cta_position:pos});
+      },1000));
+    }
+  },{threshold:0.5});
+  for(const a of document.querySelectorAll('[data-outbound]'))impressionObserver.observe(a);
+}
+function refreshImpressions(){
+  stopImpressions();
+  observeImpressions();
+}
+function syncConsent(){
+  if(granted()){
+    window['ga-disable-'+body.dataset.ga]=false;
+    if(analyticsReady)gtag('consent','update',{analytics_storage:'granted'});
+    enableAnalytics();
+    runExperiment();
+    observeImpressions();
+  }else{
+    stopImpressions();
+    if(analyticsReady){
+      window['ga-disable-'+body.dataset.ga]=true;
+      gtag('consent','update',{analytics_storage:'denied'});
+    }
+  }
+}
 const consent=document.querySelector('.consent');
 if(consent&&body.dataset.ga&&!safeStore.get('cc-consent'))consent.hidden=false;
 document.querySelectorAll('[data-analytics-settings]').forEach(b=>b.addEventListener('click',()=>{if(consent)consent.hidden=false;}));
-document.querySelectorAll('[data-consent]').forEach(b=>b.addEventListener('click',()=>{safeStore.set('cc-consent',b.dataset.consent);if(consent)consent.hidden=true;if(b.dataset.consent==='yes'){if(analyticsReady)gtag('consent','update',{analytics_storage:'granted'});enableAnalytics();}else if(analyticsReady){gtag('consent','update',{analytics_storage:'denied'});}}));
-function dimensions(){return{locale,device:matchMedia('(max-width: 650px)').matches?'mobile':matchMedia('(max-width: 1100px)').matches?'tablet':'desktop',page:location.pathname};}
+document.querySelectorAll('[data-consent]').forEach(b=>b.addEventListener('click',()=>{
+  safeStore.set('cc-consent',b.dataset.consent);
+  if(consent)consent.hidden=true;
+  syncConsent();
+}));
+window.addEventListener('storage',e=>{if(!e.key||e.key==='cc-consent')syncConsent();});
+document.addEventListener('visibilitychange',refreshImpressions);
+window.addEventListener('pagehide',stopImpressions);
+window.addEventListener('pageshow',refreshImpressions);
+syncConsent();
+function dimensions(){return{locale,game:document.querySelector('[data-game-page]')?.dataset.gamePage||'',account_market:region||'unspecified',experiment_id:experiment||'none',variant:variant||'none',device:matchMedia('(max-width: 650px)').matches?'mobile':matchMedia('(max-width: 1100px)').matches?'tablet':'desktop',page:location.pathname};}
 function click(event){
   if(event.type==='auxclick'&&event.button!==1)return;
   const a=event.target.closest('a');if(!a)return;
+  if(a.hasAttribute('data-review-until')){
+    refreshEligibility();
+    if(!a.hasAttribute('href')){event.preventDefault();return;}
+  }
+  if(a.hasAttribute('data-event-link')||a.pathname?.endsWith('/events/'))track('event_open',{...dimensions(),cta_position:a.hasAttribute('data-event-link')?'calendar':'navigation'});
+  if(a.dataset.resource==='partner'||['kingshotdata.kr','tilessurvive.net'].includes(a.hostname)){
+    track('guide_site_click',{...dimensions(),target_host:a.hostname,cta_position:a.dataset.resource||'contact'});
+    if(!a.dataset.communityPosition)return;
+  }
+  if(a.hasAttribute('data-invite')){
+    if(!(Date.parse(a.dataset.expires)>Date.now())){event.preventDefault();expireInvite();return;}
+    track('discord_click',{...dimensions(),game:contextGame,cta_position:'community',community:'slg_nexus'});
+    return;
+  }
+  if(a.dataset.communityPosition){
+    track('community_open',{...dimensions(),game:location.pathname.match(/\/games\/([^/]+)/)?.[1]||'',cta_position:a.dataset.communityPosition});
+    return;
+  }
   const marketEvent=a.dataset.marketEvent;
   if(['market_asset_click','markets_to_games_click','markets_to_tiktok_click'].includes(marketEvent)){
     track(marketEvent,{...dimensions(),asset:a.dataset.asset||body.dataset.marketPage||'overview',source_section:a.dataset.sourceSection||'market_list'});
@@ -82,8 +422,8 @@ function click(event){
   const card=a.closest('.game-card'),game=a.dataset.game||card?.dataset.slug||'';
   const params={...dimensions(),game:game||'tiktok-coins',cta_position:a.dataset.position||card?.querySelector('[data-outbound]')?.dataset.position||'card',destination:a.href};
   if(card)track('game_card_click',{...params,interaction:a.dataset.outbound?'recharge':'details'});
-  if(!a.dataset.outbound)return;
-  if(game){safeStore.set('cc-recent',[game,...recentSlugs().filter(x=>x!==game)].slice(0,5));showRecent();}
+  if(!a.dataset.outbound||!a.hasAttribute('href'))return;
+  if(game){safeStore.set('cc-recent',[game,...recentSlugs().filter(x=>x!==game)].slice(0,5));showRecent();observeImpressions();}
   const outbound={...params,provider:a.dataset.outbound,game_name:a.dataset.name||'TikTok Coins',game_slug:game||'tiktok-coins',link_url:a.href};
   track(a.dataset.outbound==='tiktok'?'tiktok_cta_click':'lootbar_click',outbound);
   if(a.dataset.position?.includes('sticky'))track('sticky_cta_click',outbound);
@@ -92,7 +432,7 @@ function click(event){
 }
 document.addEventListener('click',click);document.addEventListener('auxclick',click);
 if(body.dataset.marketPage)track('market_page_view',{...dimensions(),asset:body.dataset.marketPage,source_section:'markets'});
-else track('hub_view',{locale,page:location.pathname});
+else if(!body.dataset.root)track('hub_view',dimensions());
 if(search&&document.modelContext?.registerTool){
   const lifecycle=new AbortController();
   try{Promise.resolve(document.modelContext.registerTool({
@@ -100,7 +440,43 @@ if(search&&document.modelContext?.registerTool){
     description:'Filter the visible catalog by name or alias and return up to 20 direct product links. Does not navigate or purchase.',
     inputSchema:{type:'object',properties:{query:{type:'string',maxLength:256}},required:['query'],additionalProperties:false},
     annotations:{readOnlyHint:false,untrustedContentHint:false},
-    execute(input){if(!input||typeof input.query!=='string'||input.query.length>256||Object.keys(input).some(k=>k!=='query'))throw new Error('Expected query string, at most 256 characters.');search.value=input.query;category='all';filter();recordSearch('assistant_search');const matches=cards.filter(x=>!x.hidden);return{count:matches.length,locale,results:matches.slice(0,20).map(x=>{const a=x.querySelector('[data-outbound], [data-maintenance]');return{slug:x.dataset.slug,name:a.dataset.name,status:x.dataset.availability,rechargeUrl:a.dataset.maintenance?null:a.href};})};}
+    execute(input){if(!input||typeof input.query!=='string'||input.query.length>256||Object.keys(input).some(k=>k!=='query'))throw new Error('Expected query string, at most 256 characters.');search.value=input.query;category='all';filter();recordSearch('assistant_search');const matches=cards.filter(x=>!x.hidden);return{count:matches.length,locale,results:matches.slice(0,20).map(x=>{const a=x.querySelector('[data-outbound], [data-maintenance], [data-restricted]');return{slug:x.dataset.slug,name:a.dataset.name,status:x.dataset.availability,rechargeUrl:a.dataset.outbound&&a.hasAttribute('href')?a.getAttribute('href'):null};})};}
   },{signal:lifecycle.signal})).catch(()=>{});}catch{}
   addEventListener('pagehide',()=>lifecycle.abort(),{once:true});
+}
+
+// Local opt-in, scoped to the open event tab. Calendar export is always available.
+for(const button of document.querySelectorAll('[data-tab-reminder]')){
+  const box=button.parentElement;
+  const due=Date.parse(button.dataset.tabReminder)-86400000;
+  if(!(due>Date.now())||!window.isSecureContext||!('serviceWorker' in navigator)||!('Notification' in window))continue;
+  box.hidden=false;
+  let timer,enabled=false;
+  const toggle=on=>{
+    enabled=on;
+    button.setAttribute('aria-pressed',String(on));
+    button.textContent=on?button.dataset.cancel:button.dataset.add;
+  };
+  const unavailable=()=>{toggle(false);box.querySelector('[role=status]').textContent=button.dataset.error;};
+  button.addEventListener('click',async()=>{
+    if(enabled){clearTimeout(timer);toggle(false);return;}
+    button.disabled=true;
+    try{
+      if(Date.now()>=due||await Notification.requestPermission()!=='granted')return unavailable();
+      await navigator.serviceWorker.register('/reminders.js',{scope:'/'});
+      const worker=await navigator.serviceWorker.ready;
+      if(!worker.active)return unavailable();
+      box.querySelector('[role=status]').textContent='';
+      toggle(true);
+      function check(){
+        if(!enabled)return;
+        if(Date.now()<due){timer=setTimeout(check,Math.min(due-Date.now(),2147483647));return;}
+        toggle(false);box.hidden=true;
+        if(Notification.permission==='granted'&&Date.now()<due+86400000){
+          worker.active.postMessage({type:'due',path:location.pathname,end:button.dataset.tabReminder,title:button.dataset.title,name:button.closest('article').querySelector('strong').textContent});
+        }
+      }
+      check();
+    }catch{unavailable();}finally{button.disabled=false;}
+  });
 }

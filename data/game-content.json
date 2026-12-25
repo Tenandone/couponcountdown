@@ -17,14 +17,15 @@
   "genshin-impact": {
     "names": {
       "en": "Genshin Impact",
-      "ko": "원신·공월의 노래",
+      "ko": "원신",
       "ja": "原神",
       "zh-tw": "原神"
     },
     "aliases": [
       "genshin",
       "원신",
-      "原神"
+      "原神",
+      "원신·공월의 노래"
     ],
     "content": {}
   },
@@ -246,10 +247,15 @@
   },
   "pokemon-go": {
     "names": {
-      "en": "Pokémon Go",
-      "ko": "포켓몬 고"
+      "en": "Pokémon GO",
+      "ko": "포켓몬 GO",
+      "ja": "Pokémon GO",
+      "zh-tw": "Pokémon GO"
     },
-    "aliases": [],
+    "aliases": [
+      "Pokémon Go",
+      "포켓몬 고"
+    ],
     "content": {}
   },
   "age-of-empires-mobile": {
@@ -291,9 +297,15 @@
   "free-fire": {
     "names": {
       "en": "Free Fire",
-      "ko": "Free Fire"
+      "ko": "프리 파이어",
+      "ja": "Free Fire",
+      "zh-tw": "Free Fire"
     },
-    "aliases": [],
+    "aliases": [
+      "프리파이어",
+      "Garena Free Fire",
+      "フリーファイア"
+    ],
     "content": {}
   },
   "knivesout": {
@@ -590,10 +602,14 @@
   "roblox-robux": {
     "names": {
       "en": "Roblox Robux",
-      "ko": "RBLX"
+      "ko": "로블록스 로벅스",
+      "ja": "ロブロックス Robux",
+      "zh-tw": "Roblox Robux"
     },
     "aliases": [
-      "RBLX"
+      "RBLX",
+      "로블록스",
+      "Roblox"
     ],
     "content": {}
   },
@@ -728,7 +744,9 @@
   "fortnite": {
     "names": {
       "en": "Fortnite",
-      "ko": "Fortnite"
+      "ko": "포트나이트",
+      "ja": "フォートナイト",
+      "zh-tw": "Fortnite"
     },
     "aliases": [],
     "content": {}
@@ -1811,10 +1829,18 @@
   },
   "roblox-gift-card-global": {
     "names": {
-      "en": "RBLX",
-      "ko": "로블록스 기프트 카드 글로벌"
+      "en": "Roblox Gift Card (Global)",
+      "ko": "로블록스 기프트 카드 (글로벌)",
+      "ja": "Roblox ギフトカード（グローバル版）",
+      "zh-tw": "Roblox 禮物卡（全球版）",
+      "es-419": "Tarjeta de regalo de Roblox (Global)",
+      "es-es": "Tarjeta regalo de Roblox (Global)",
+      "pt-br": "Cartão-presente Roblox (Global)",
+      "ru": "Подарочная карта Roblox (Global)"
     },
-    "aliases": [],
+    "aliases": [
+      "RBLX"
+    ],
     "content": {}
   },
   "nintendo-eshop-gift-card-jp": {
@@ -1995,10 +2021,18 @@
   },
   "roblox-gift-card-us": {
     "names": {
-      "en": "RBLX",
-      "ko": "Roblox 기프트 카드 (US)"
+      "en": "Roblox Gift Card (US)",
+      "ko": "로블록스 기프트 카드 (미국)",
+      "ja": "Roblox ギフトカード（米国版）",
+      "zh-tw": "Roblox 禮物卡（美國版）",
+      "es-419": "Tarjeta de regalo de Roblox (EE. UU.)",
+      "es-es": "Tarjeta regalo de Roblox (EE. UU.)",
+      "pt-br": "Cartão-presente Roblox (EUA)",
+      "ru": "Подарочная карта Roblox (США)"
     },
-    "aliases": [],
+    "aliases": [
+      "RBLX"
+    ],
     "content": {}
   }
 }

@@ -1,0 +1,7 @@
+# Content-addressed assets must keep the same bytes on Windows and in release archives.
+public/*.js text eol=lf
+public/*.mjs text eol=lf
+public/*.css text eol=lf
+dist/assets/*.js text eol=lf
+dist/assets/*.css text eol=lf
+dist/events/*.ics -text

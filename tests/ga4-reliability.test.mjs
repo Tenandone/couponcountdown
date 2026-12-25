@@ -6,7 +6,7 @@ import path from 'node:path';
 import {generateKeyPairSync} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
-import {authorize,collectStats,count,dailyQuery,query,requestJSON,safeDiagnostic,verifyDailyReport,withGrowthCount} from '../scripts/ga4-stats.mjs';
+import {authorize,collectStats,count,dailyQuery,query,requestJSON,safeDiagnostic,verifyDailyReport} from '../scripts/ga4-stats.mjs';
 import {collectAndSave} from '../scripts/fetch-stats.mjs';
 
 // Synthetic credentials only. Every request and retry delay is replaced by a fixture.
@@ -168,17 +168,17 @@ test('property, streams and report failure stages remain distinguishable and san
  });
 });
 
-test('successful collection after retry preserves KST, production filters and growth multiplier',async()=>{
+test('successful collection after retry preserves KST, production filters and raw counts',async()=>{
  const calls=[],delays=[];let reportAttempts=0;
  const raw=await collectStats(TOKEN,{now:NOW,clock:()=>+NOW,sleep:async ms=>delays.push(ms),request:fixtureRequest({stage:'report',reply:async()=>++reportAttempts===1?failed(503):ok(responses('126.0','0.0').report),calls})});
  assert.equal(calls.length,4);assert.equal(reportAttempts,2);assert.deepEqual(delays,[1000]);assert.equal(raw.totalPageViews,126);assert.equal(raw.todayPageViews,0);assert.equal(raw.reportingDate,'2026-11-06');assert.equal(raw.updatedAt,'2026-11-06T00:00:00+09:00');assert.equal(raw.totalStartDate,'2025-01-02');
  const expected={dateRanges:[{startDate:'2025-01-02',endDate:'2026-11-06'}],metrics:[{name:'eventCount'}],dimensionFilter:{andGroup:{expressions:[{filter:{fieldName:'eventName',stringFilter:{matchType:'EXACT',value:'page_view',caseSensitive:true}}},{filter:{fieldName:'hostName',inListFilter:{values:['couponcountdown.com','www.couponcountdown.com'],caseSensitive:false}}}]}},keepEmptyRows:false,returnPropertyQuota:true};
  assert.deepEqual(query('2025-01-02','2026-11-06'),expected);assert.deepEqual(JSON.parse(calls.at(-1).options.body).requests,[expected,{...expected,dateRanges:[{startDate:'2026-11-06',endDate:'2026-11-06'}]}]);
- const grown=withGrowthCount(raw);assert.equal(grown.actualPageViews,126);assert.equal(grown.displayGrowthCount,126000);assert.equal(grown.todayPageViews,0);noLeaks(JSON.stringify(grown));
+ assert.ok(!('displayGrowthCount' in raw));assert.ok(!('actualPageViews' in raw));noLeaks(JSON.stringify(raw));
 });
 
 test('all failed collection stages preserve existing output bytes and create no initial placeholder',async t=>{
- const cases=[{name:'credentials',credential:CANARY},{name:'oauth',stage:'oauth'},{name:'property',stage:'property'},{name:'streams',stage:'streams'},{name:'report',stage:'report'},{name:'fractional-report',values:responses('12.5',0)},{name:'rounded-unsafe-report',values:responses('9007199254740991.1',0)},{name:'growth-overflow',values:responses('9007199254740991',0)},{name:'today-exceeds-total',values:responses(1,2)},{name:'non-KST-property',values:{...responses(),property:{timeZone:'UTC',createTime:'2025-01-01T00:00:00Z'}}},{name:'wrong-stream',values:{...responses(),streams:{dataStreams:[{webStreamData:{measurementId:CANARY}}]}}}];
+ const cases=[{name:'credentials',credential:CANARY},{name:'oauth',stage:'oauth'},{name:'property',stage:'property'},{name:'streams',stage:'streams'},{name:'report',stage:'report'},{name:'fractional-report',values:responses('12.5',0)},{name:'rounded-unsafe-report',values:responses('9007199254740991.1',0)},{name:'count-overflow',values:responses('9007199254740992',0)},{name:'today-exceeds-total',values:responses(1,2)},{name:'non-KST-property',values:{...responses(),property:{timeZone:'UTC',createTime:'2025-01-01T00:00:00Z'}}},{name:'wrong-stream',values:{...responses(),streams:{dataStreams:[{webStreamData:{measurementId:CANARY}}]}}}];
  for(const entry of cases)await t.test(entry.name,()=>temporary(async dir=>{
   const output=path.join(dir,'data','stats.json');const calls=[];const request=fixtureRequest({stage:entry.stage,reply:async()=>failed(403),values:entry.values,calls});
   const invoke=()=>collectAndSave({output,credential:entry.credential??CREDENTIAL,request,now:NOW,sleep:noSleep,clock:()=>+NOW});
@@ -192,7 +192,7 @@ test('a positive all-time count cannot be replaced with zero, while genuine zero
  const output=path.join(dir,'stats.json');await fs.writeFile(output,PRIOR_BYTES);
  const error=await rejection(()=>collectAndSave({output,credential:CREDENTIAL,request:fixtureRequest({values:responses(0,0)}),now:NOW,sleep:noSleep}));noLeaks(safeDiagnostic(error));assert.equal(await fs.readFile(output,'utf8'),PRIOR_BYTES);await assert.rejects(fs.access(output+'.tmp'));
  await collectAndSave({output,credential:CREDENTIAL,request:fixtureRequest({values:responses('126.0','0.0')}),now:NOW,sleep:noSleep});
- const saved=JSON.parse(await fs.readFile(output,'utf8'));assert.equal(saved.totalPageViews,126);assert.equal(saved.actualPageViews,126);assert.equal(saved.displayGrowthCount,126000);assert.equal(saved.todayPageViews,0);assert.equal(saved.updatedAt,'2026-11-06T00:00:00+09:00');noLeaks(JSON.stringify(saved));await assert.rejects(fs.access(output+'.tmp'));
+ const saved=JSON.parse(await fs.readFile(output,'utf8'));assert.equal(saved.totalPageViews,126);assert.ok(!('displayGrowthCount' in saved));assert.ok(!('actualPageViews' in saved));assert.equal(saved.todayPageViews,0);assert.equal(saved.updatedAt,'2026-11-06T00:00:00+09:00');noLeaks(JSON.stringify(saved));await assert.rejects(fs.access(output+'.tmp'));
 }));
 
 test('malformed empty today rows cannot overwrite valid prior stats with an invented zero',async t=>{
@@ -209,7 +209,7 @@ test('genuine empty today rows still save zero for a valid positive lifetime cou
   const output=path.join(dir,'stats.json');await fs.writeFile(output,PRIOR_BYTES);
   const values=responses(126,0);values.report.reports[1]={...metric(0,'TYPE_FLOAT'),rowCount:0,rows};if(rows===undefined)delete values.report.reports[1].rows;
   await collectAndSave({output,credential:CREDENTIAL,request:fixtureRequest({values}),now:NOW,sleep:noSleep});
-  const saved=JSON.parse(await fs.readFile(output,'utf8'));assert.equal(saved.totalPageViews,126);assert.equal(saved.todayPageViews,0);assert.equal(saved.displayGrowthCount,126000);noLeaks(JSON.stringify(saved));
+  const saved=JSON.parse(await fs.readFile(output,'utf8'));assert.equal(saved.totalPageViews,126);assert.equal(saved.todayPageViews,0);assert.ok(!('displayGrowthCount' in saved));assert.ok(!('actualPageViews' in saved));noLeaks(JSON.stringify(saved));
  }));
 });
 
@@ -249,7 +249,7 @@ test('metadata-only today requires a separate daily report reconciled to the pos
  assert.throws(()=>count(empty),error=>error.code==='METRIC_SCHEMA');assert.throws(()=>count(empty,{allowEmptyReport:true}),error=>error.code==='METRIC_SCHEMA');
  const output=path.join(dir,'stats.json');await fs.writeFile(output,PRIOR_BYTES);const values={...responses(126,0),daily:dailyReport([['20261105','126.0']])},diagnostics=[],calls=[];values.report.reports[1]=empty;
  await collectAndSave({output,credential:CREDENTIAL,request:fixtureRequest({values,calls}),now:NOW,sleep:noSleep,onDiagnostic:value=>diagnostics.push(value)});
- const saved=JSON.parse(await fs.readFile(output,'utf8'));assert.equal(saved.totalPageViews,126);assert.equal(saved.actualPageViews,126);assert.equal(saved.displayGrowthCount,126000);assert.equal(saved.todayPageViews,0);
+ const saved=JSON.parse(await fs.readFile(output,'utf8'));assert.equal(saved.totalPageViews,126);assert.ok(!('displayGrowthCount' in saved));assert.ok(!('actualPageViews' in saved));assert.equal(saved.todayPageViews,0);
  assert.equal(calls.length,5);assert.equal(calls.filter(c=>c.stage==='daily').length,1);assert.match(calls.at(-1).url,/properties\/528476729:runReport$/);assert.equal(calls.at(-1).options.method,'POST');assert.deepEqual(JSON.parse(calls.at(-1).options.body),{...query('2025-01-02','2026-11-06'),dimensions:[{name:'date'}],limit:250000});
  assert.deepEqual(diagnostics[1],{stage:'report',code:'REPORT_SCHEMA',summary:'TODAY; headers=MISSING; name=MISSING; type=MISSING; rows=MISSING; rowCount=MISSING; timezone=KST'});
  assert.deepEqual(diagnostics.filter(d=>d.code==='DAILY_RECHECK'),[{stage:'daily_report',code:'DAILY_RECHECK',result:'TODAY_ABSENT'}]);noLeaks(JSON.stringify(diagnostics));noLeaks(JSON.stringify(saved));
@@ -430,5 +430,21 @@ test('CLI failure logs never expose forged trusted-prefix errors, API bodies or 
   await fs.writeFile(loader,`const values=${JSON.stringify(responses())};globalThis.fetch=async(url)=>{const stage=url.includes('oauth2.googleapis.com')?'oauth':url.includes('dataStreams')?'streams':url.includes(':batchRunReports')?'report':'property';if(stage===${JSON.stringify(stage)})throw new Error(${JSON.stringify('GA request HTTP 403 '+CANARY+' Bearer '+TOKEN+' '+PRIVATE_KEY)});return {ok:true,status:200,headers:new Headers(),json:async()=>values[stage]};};\n`);
   const result=spawnSync(process.execPath,['--import',pathToFileURL(loader).href,script],{cwd:dir,env:{...process.env,GA4_SERVICE_ACCOUNT_JSON:CREDENTIAL},encoding:'utf8',timeout:5000});
   assert.equal(result.error,undefined);assert.equal(result.status,1);noLeaks(result.stdout+result.stderr);assert.ok((result.stdout+result.stderr).trim().length>0,'CLI must report a safe failure');assert.equal(await fs.readFile(output,'utf8'),PRIOR_BYTES);
+ }));
+});
+
+test('an older run cannot overwrite a later verified snapshot or malformed prior data',async t=>{
+ for(const [label,prior,code] of [
+  ['newer',{...PRIOR,updatedAt:'2026-11-06T01:00:00+09:00',reportingDate:'2026-11-06'},'OLDER_SNAPSHOT'],
+  ['invalid',{...PRIOR,todayPageViews:-1},'PREVIOUS_STATS'],
+  ['null',null,'PREVIOUS_STATS'],
+ ])await t.test(label,()=>temporary(async dir=>{
+  const output=path.join(dir,'stats.json');
+  const bytes=JSON.stringify(prior);
+  await fs.writeFile(output,bytes);
+  const error=await rejection(()=>collectAndSave({output,credential:CREDENTIAL,request:fixtureRequest(),now:NOW,sleep:noSleep}));
+  assert.equal(error.code,code);
+  assert.equal(await fs.readFile(output,'utf8'),bytes);
+  await assert.rejects(fs.access(output+'.tmp'));
  }));
 });

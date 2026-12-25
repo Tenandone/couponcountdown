@@ -5,3 +5,12 @@ artifacts/
 data/lootbar-app.js
 data/lootbar-common.js
 data/lootbar-source.html
+
+.env.*
+!.env.example
+.vs/
+*.sqlite*
+*.log
+*.patch
+*.bundle
+*.zip

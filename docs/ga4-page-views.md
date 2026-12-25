@@ -1,63 +1,33 @@
-# GA4 page views deployment runbook
+# GA4 실측 조회수 운영 안내
 
-Status: real GA4 connection verified on 2026-09-21. GitHub manual verification run 35576469334 succeeded. Existing project turing-nature-473308-t4; dedicated service account has GA4 Viewer with cost/revenue restrictions and no Cloud IAM roles. Secret registered; downloaded key removed after encrypted transfer.
+이 문서는 배포 전 검토용이다. 기존 통계 수집 방식과 키, GA4 속성, 운영 스케줄은 변경하지 않는다.
 
-## One-time account setup
+## 표시 기준
 
-1. Enable Google Analytics Data API and Google Analytics Admin API in the service account's Google Cloud project.
-2. Grant the service account email **Viewer** on existing GA4 Property **528476729**, whose stream must contain **G-1TS6F1NK5K**. Do not create a new GA property.
-3. Save the service account JSON directly in repository Actions Secret **GA4_SERVICE_ACCOUNT_JSON**. Never send its value in chat or commit it.
-4. Leave repository variable **GA4_STATS_ENABLED** unset until a manual real-data collection succeeds.
+- 공개 데이터는 GA4의 `eventCount` 중 `page_view` 이벤트만 집계한다. 호스트는 `couponcountdown.com`, `www.couponcountdown.com`이다. 방문자 수나 구매 건수로 해석할 수 없다.
+- 원본 `totalPageViews`와 `todayPageViews`를 여덟 언어에서 그대로 현지화해 표시한다. 기존 성장 지표와 파생 배수는 생성하지 않는다. 과거 JSON에 이들 필드가 남아 있어도 새 화면은 무시한다.
+- 누적은 속성 생성일 `totalStartDate`부터, 오늘은 한국 표준시 자정부터 집계한 수치다. 집계 시각은 화면에 KST로 표시한다. 처리 지연이나 동의 거부로 인한 누락을 추정하여 보정하지 않는다.
+- `updatedAt`은 수집 시각이며 GA4 처리 완료 시각은 아니다. `reportingDate`와 집계 시각의 한국 날짜가 같아야 한다.
 
-## Meaning and timezone
+| 마지막 집계 시점 | 표시 |
+| --- | --- |
+| 한국 날짜가 같고 3시간 미만 | 누적과 오늘 조회수, 집계 시각 |
+| 3시간 이상 또는 한국 날짜 변경, 48시간 미만 | 누적 조회수와 집계 시각만 |
+| 48시간 이상, 미래 시각, 데이터 오류, 요청 실패 | 조회수 영역 숨김 |
 
-The Data API eventCount metric is filtered to eventName=page_view and hostName in couponcountdown.com / www.couponcountdown.com. This includes hub, games, Markets, archives and locale pages, excluding previews. It does not estimate unconsented or blocked traffic. Total begins at the property's creation date; GA processing, historical availability and corrections affect totals. Today is the current KST calendar day, not a realtime API guarantee.
+3시간은 기존 `staleAfterHours` 기준이다. 48시간은 집계 지연 시 과거 누적만 제한적으로 보여 주기 위해 추가한 화면 정책이다. 탭을 열어 둔 경우에도 날짜와 유효 시간을 다시 판단한다. 새 집계 파일을 가져오는 시점은 페이지 로드 시점이다.
 
-The collector first reads the property timezone and validates the Measurement ID. It requires Asia/Seoul and verifies report metadata. If timezone differs it fails without replacing data: property-day aggregates cannot reliably be converted to KST after aggregation. Do not silently change the GA property timezone; resolve the reporting basis with the owner before activation. Actual Admin API and report metadata both confirm Asia/Seoul.
+## 수집과 장애 대응
 
-Public JSON fields: totalPageViews (integer), todayPageViews (integer), updatedAt (ISO8601 +09:00), reportingDate (KST YYYY-MM-DD), source=GA4, metric=page_view, propertyTimeZone, totalStartDate, staleAfterHours=3. No raw events, identifiers or credentials are published.
+1. 수집기는 기존 GA4 속성의 시간대와 스트림을 확인한다. 보고서가 표본 추출 또는 임계값 제한 상태이거나 날짜나 수치 형식이 유효하지 않으면 저장하지 않는다.
+2. 오늘 집계 응답에 헤더와 행 정보가 모두 빠진 경우 같은 조건의 일자별 자료를 다시 조회한다. 전체 합계와 양수 누적 값이 정확히 일치할 때만 오늘 조회수를 산출한다. 한국 시간 기준 오늘 행이 없고 총합 검증에 성공한 경우에만 이를 0으로 처리한다.
+3. OAuth 및 API 요청은 일시적인 네트워크 오류와 429, 500, 502, 503, 504에서 최대 세 번 시도한다. 각 시도는 본문 해석을 포함해 30초 이내다. 기본 대기는 1초, 2초이며 서버 지정 대기가 10초를 넘으면 중단한다.
+4. 인증이나 스키마 오류, 이전 파일 손상, 기존 양수 누적의 갑작스러운 0, 더 오래된 스냅샷은 저장을 중단한다. 실제 수집기가 API 오류나 파일 쓰기 오류를 만나면 이전 파일을 유지한다. 파일이 없는 첫 실행에서 가짜 초기값을 만들지 않는다.
+5. 로그에서는 허용한 단계명과 오류 코드만 확인한다. `PREVIOUS_STATS`면 기존 파일과 백업을, `OLDER_SNAPSHOT`이면 실행 시각과 최신 커밋의 시각을 먼저 대조한다. 서비스 계정 키와 응답 본문을 로그나 이슈에 붙이지 않는다.
 
-## Release sequence
+## 최종 확인과 배포 전 점검
 
-GitHub requires a workflow_dispatch workflow to be registered on the default branch. Once credentials are ready, register the manual-only/disabled-by-variable workflow and collector on main first (without exposing the counter). Run **Update GA4 page views** manually and inspect its real stats.json and success. Only after that succeeds merge the counter/build changes, run build/test and prepare:pages, push normally, verify the Pages SHA and production pages. Finally set GA4_STATS_ENABLED=true and verify a scheduled run. Manual verification registration was performed at 82cf1a4d98813ebc37c4626469b67f46e1632f65 without changing production HTML.
-
-Cron `0 * * * *` is UTC hourly, corresponding to every KST hour at :00. GitHub schedules can be delayed. Each run requests an OAuth token, two Admin resources and one batch containing two Data reports. No npm install, static generator or site build runs hourly. The existing legacy Pages main/root delivery still republishes the static files after only data/stats.json changes. CNAME, DNS and Pages source remain untouched.
-
-## Failure behavior
-
-API/auth/schema/timezone errors leave the existing file byte-for-byte unchanged and fail the workflow before publish. A suspicious all-time zero after a positive total is rejected. Genuine zero today is valid. Git push conflicts fail without force push. Frontend fetch is nonblocking, credential-free, hourly-cache-keyed and time-limited. Missing, invalid, older-than-three-hours or prior-KST-day data is hidden in reserved space. No manufactured zero appears. GA tracking is unchanged and does not depend on the counter fetch.
-
-### Collector reliability update (2026-11-06)
-
-Each OAuth, property, stream-list and batch-report HTTP call makes at most **three attempts total**. Each attempt has a 30-second deadline covering both the HTTP request and JSON body consumption. Retries apply only to timeouts, recognized transient network errors, HTTP 429, and HTTP 500/502/503/504. The default waits are 1 then 2 seconds. A valid `Retry-After` delay (seconds or HTTP date) can increase a wait within the 10-second wait budget. If the server requests more than 10 seconds, collection stops with `RETRY_DELAY_LIMIT` and retains prior stats instead of retrying before the server's requested time. A call therefore has a bounded wait budget of at most 110 seconds; the usual four sequential calls have at most 440 seconds of request/deadline/backoff time. An ambiguous empty today report adds one daily recheck, for at most 550 seconds across five calls, excluding local overhead. Manual verification allows 12 minutes and the production update allows 18 minutes including Pages publication. The hourly schedule is unchanged.
-
-Authentication/permission failures such as HTTP 400/401/403, other non-retryable HTTP responses, invalid JSON and schema/timezone failures stop immediately. Retrying does not relax any production host/event filter or change property **528476729**, stream **G-1TS6F1NK5K**, KST dates, or the Growth Count multiplier.
-
-The single `eventCount` header may be `TYPE_INTEGER` or `TYPE_FLOAT`, but its value must still be an exact nonnegative safe integer. Decimal strings such as `12` and `12.0` are accepted. Negative, fractional, exponent-form and out-of-range values are rejected before conversion; no rounding or `parseInt` is used. Thresholded, sampled, incomplete, unexpected-row and non-KST reports remain rejected. An empty aggregate can omit `rows`, use `null`, or use an empty array; any other non-array container is rejected rather than converted to zero. A successful schema check can log only the normalized header enum (`TYPE_INTEGER` / `TYPE_FLOAT`); it adds no public JSON fields.
-
-Workflow error diagnostics use fixed, locally allowlisted codes and stages (`oauth`, `property`, `streams`, `report`, `daily_report`, `stats`, or `storage`). HTTP error bodies are never read for logging. Arbitrary exception messages, stacks, request bodies, tokens, service-account JSON and private keys are not printed, even when an exception starts with a formerly accepted message prefix. An unknown exception receives a fixed generic diagnostic. For example, `[GA4:report:TIMEOUT]` identifies the failed step without exposing its response.
-
-Only a fully validated collection can write the adjacent temporary file and rename it over `data/stats.json`. A missing prior file is allowed on the first successful run; an unreadable or malformed prior file fails closed. A failed write/rename leaves the prior published file untouched and attempts to remove the temporary file. A positive prior lifetime total cannot be replaced with zero; zero today remains valid.
-
-The verification run [42071709022, attempt 2](https://github.com/Tenandone/couponcountdown/actions/runs/42071709022/attempts/2) returned a valid lifetime `eventCount` / `TYPE_INTEGER` aggregate but a KST today report with `metricHeaders`, `rows`, and `rowCount` all omitted. The previous mandatory header check rejected that empty report. This shape triggers a separate `runReport` over the same lifetime dates and production filters with the `date` dimension. The recheck requires valid eventCount and date headers, complete rows, unique valid dates within the requested range, KST and unsampled metadata, exact integer values, and a positive sum identical to the previously validated lifetime aggregate. Only then can an absent today date mean zero; a present today date supplies its actual count. A failed request, missing header, malformed or truncated daily response, or mismatched sum fails closed. The standalone `count()` remains strict, and missing lifetime headers or partially missing today fields never take this path. Attempt 1 separately exhausted three report request deadlines; this does not prove the cause of older runs.
-
-Before validation, workflow logs can report both report structures using only fixed labels and categories: `LIFETIME` / `TODAY`, `MISSING` / `MALFORMED` / `ZERO` / `ONE` / `MULTIPLE`, expected metric-name match, allowlisted metric type, and KST match. Response strings and values are never echoed.
-
-Offline regression tests inject fetch, clock and sleep, including deadlines during JSON consumption, exact numeric edge cases, stage diagnostics and atomic-file failures. These fixtures do not establish the cause of an earlier live failure. A successful real verification run and verification of its published aggregate are still required to establish live recovery; the historical successful run below is not evidence for the current patch.
-
-## Actions runtime compatibility (2026-11-06)
-
-The collector verification, production statistics update and recharge validation workflows use `actions/checkout@v7.0.1`, `actions/setup-node@v7.1.0`, and (for the verification artifact) `actions/upload-artifact@v7.0.2`, whose action runtime is Node 24. Application Node remains 24. Workflows that previously had no npm cache explicitly disable automatic package-manager caching; the existing validation npm cache remains enabled. No credentials, permissions, triggers, schedules or Pages settings change.
-
-`ubuntu-latest` currently supplies Ubuntu 24.04; the observed verification runner was 2.338.2, newer than the actions' 2.327.1 minimum. Both build/test CI and real collection must pass on the updated actions before merge. Legacy Pages uses GitHub's managed publishing workflow and is not replaced by this change.
-
-## Verification
-
-31 automated tests passed, including API response mocks, production event filters, KST midnight, preserved fallback file, 8 locales, K/M formatting, and one GA config per full page navigation. Mock values exist only in test fixtures; they are not production stats. Real API and workflow_dispatch succeeded: 656 total / 7 today at 2026-09-21T17:10:07+09:00. Scheduled execution and GA DebugView receipt require separate verification.
-
-Official references: https://developers.google.com/analytics/devguides/reporting/data/v1/basics and https://developers.google.com/analytics/devguides/config/admin/v1/rest/v1beta/properties
-
-Browser integration: 15 checks passed, including all 8 locales at 320/375/390/430px and counter height before/after load. The initial es-419 320px height shift was fixed and the complete browser suite rerun successfully.
-
-## Growth Count display (2026-09-21)
-The GA4 query is unchanged. totalPageViews remains the actual aggregate for compatibility; actualPageViews mirrors it. After each successful collection, displayGrowthCount is computed as actualPageViews * 1000 with a safe-integer guard. Public labels distinguish Growth Count from today's actual page views in all eight locales. Numbers use locale-specific thousands separators. Failed collection preserves the whole prior JSON, including the derived value.
+- 오프라인 검증은 `node --test tests/page-views.test.mjs tests/ga4-reliability.test.mjs`로 수행한다. 페이지 통합 테스트에는 최신 로컬 빌드가 필요하다. 테스트 응답은 모의 데이터다.
+- 운영 워크플로는 매시 정각 예약이며 실행 완료 시각이 보장되지 않는다. 실행 지연과 수집 실패를 구분해 최근 정상 집계와 예약 실행 기록을 확인한다.
+- 승인 후 병합할 때는 최신 운영 집계의 실제 조회수와 시각을 보존한다. `scripts/ga4-stats.mjs`의 `publicStats`가 허용한 필드만 공개한다. 리뷰 브랜치의 이전 시각으로 덮어쓰지 않는다.
+- 운영 확인은 최종 승인 이후에만 진행한다. 공개 JSON, 데스크톱과 모바일의 여덟 언어별 숫자, 집계 시각, 자정 전후 표시 동작을 대조한다. 로컬 모의 테스트만으로 실제 운영 수집 성공을 판단하지 않는다.

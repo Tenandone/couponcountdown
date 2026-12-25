@@ -1,0 +1,31 @@
+// DOM contracts for selectors used by public/site.js. Kept outside the public assets.
+interface SiteNodes {
+  '[data-tab-reminder]': HTMLButtonElement
+  '[data-region]': HTMLSelectElement
+  '[data-topic]': HTMLSelectElement
+  '[data-guide-search]': HTMLInputElement
+  '[data-favorites]': HTMLInputElement
+  '#game-search': HTMLInputElement
+  '[data-outbound]': HTMLAnchorElement
+  '[data-draft]': HTMLAnchorElement
+  '[data-language]': HTMLAnchorElement
+  '[data-invite]': HTMLAnchorElement
+  'a[data-review-until]': HTMLAnchorElement
+  '#all-grid [data-outbound]': HTMLAnchorElement
+  '.language[open]': HTMLDetailsElement
+  '[data-copy]': HTMLButtonElement
+  '[data-consent]': HTMLButtonElement
+  '[data-filter]': HTMLButtonElement
+  '[data-query]': HTMLButtonElement
+}
+type SiteSelector = keyof SiteNodes | `.${string}` | `#${string}` | `[data-${string}` | '[role=status]'
+type SiteElement<S extends SiteSelector> = S extends keyof SiteNodes ? SiteNodes[S] : HTMLElement
+interface ParentNode {
+ querySelector<S extends SiteSelector>(selector:S):SiteElement<S>|null
+ querySelectorAll<S extends SiteSelector>(selector:S):NodeListOf<SiteElement<S>>
+}
+interface Element {
+ closest(selector:'.game-card'|'.code'):HTMLElement|null
+}
+interface Window {dataLayer: unknown[]}
+interface Document {modelContext?:{registerTool(tool:{name:string,title:string,description:string,inputSchema:object,execute:(input:{query?:unknown})=>unknown,annotations:object},options:{signal:AbortSignal}):unknown}}

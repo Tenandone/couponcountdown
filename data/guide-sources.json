@@ -1,0 +1,66 @@
+{
+  "kingshot": {
+    "redeem": "https://ks-giftcode.centurygame.com/",
+    "guide": "https://kingshotdata.kr/",
+    "archive": "kingshot",
+    "events": [
+      {
+        "name": "Winter Wishes",
+        "source": "https://www.centurygames.com/kingshot-event-preview/",
+        "start": "2026-12-22T00:00:00Z",
+        "end": "2026-12-28T23:59:59Z"
+      },
+      {
+        "name": "Winter Gift Shop",
+        "source": "https://www.centurygames.com/kingshot-event-preview/",
+        "start": "2026-12-22T00:00:00Z",
+        "end": "2026-12-29T23:59:59Z"
+      }
+    ]
+  },
+  "whiteout-survival": {
+    "redeem": "https://wos-giftcode.centurygame.com/",
+    "archive": "wos"
+  },
+  "last-war-survival": {
+    "redeem": "https://lastwar-h5.lastwargame.com/platform/cdkey/index.html#/login",
+    "guide": "https://wiki.lastwar.com/en/show/217",
+    "archive": "lastwar"
+  },
+  "tiles-survive": {
+    "official": "https://tilessurvive.com/en",
+    "guide": "https://tilessurvive.net/en/guides/gift-code-how-to-use/",
+    "archive": "tilessurvive"
+  },
+  "genshin-impact": {
+    "redeem": "https://genshin.hoyoverse.com/en/gift",
+    "events": [
+      {
+        "name": "Genshin Impact Discord Quest",
+        "source": "https://genshin.hoyoverse.com/m/en/news/detail/168399",
+        "start": "2026-12-16T04:00:00Z",
+        "end": "2026-12-30T15:59:00Z"
+      }
+    ]
+  },
+  "honkai-star-rail": {
+    "redeem": "https://hsr.hoyoverse.com/gift"
+  },
+  "pokemon-go": {
+    "redeem": "https://store.pokemongo.com/offer-redemption",
+    "events": [
+      {
+        "name": "GO Battle League - Holiday Cup Great League",
+        "source": "https://www.pokemongo.com/news/go-battle-league-daydream-destinations",
+        "start": "2026-12-15T21:00:00Z",
+        "end": "2026-12-29T21:00:00Z"
+      },
+      {
+        "name": "GO Battle League - Great Ultra Master Mega Editions",
+        "source": "https://www.pokemongo.com/news/go-battle-league-daydream-destinations",
+        "start": "2026-12-29T21:00:00Z",
+        "end": "2027-01-05T21:00:00Z"
+      }
+    ]
+  }
+}

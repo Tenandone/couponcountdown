@@ -1,3 +1,4 @@
+import {hreflang} from '../src/seo.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -48,7 +49,7 @@ test('all Markets and weekly archive pages have localized metadata, reciprocal r
    const suffix=slug?slug+'/':'';const html=await fs.readFile(`dist/${l}/markets/${suffix}index.html`,'utf8');const d=new JSDOM(html).window.document;
    assert.equal(d.querySelectorAll('h1').length,1);assert.equal(d.querySelector('link[rel=canonical]').href,`https://couponcountdown.com/${l}/markets/${suffix}`);
    assert.equal(d.body.dataset.ga,'G-1TS6F1NK5K');
-   for(const k of localeOrder){assert.ok(d.querySelector(`link[hreflang="${locales[k].tag}"]`));assert.equal(d.querySelector(`[data-language="${k}"]`).getAttribute('href'),`/${k}/markets/${suffix}`);}
+   for(const k of localeOrder){assert.ok(d.querySelector(`link[hreflang="${hreflang(k)}"]`));assert.equal(d.querySelector(`[data-language="${k}"]`).getAttribute('href'),`/${k}/markets/${suffix}`);}
    assert.equal(d.querySelectorAll('[data-market-event="markets_to_games_click"]').length,1);
    assert.equal(d.querySelector('[data-market-event="markets_to_tiktok_click"]').href,'https://www.tiktok.com/coin?rc=MNN8WQ8P');
    if(slug&&!slug.startsWith('weeks/')){const q=snapshot.items.find(x=>x.slug===slug);if(!validWeekly(q,snapshot.week)){assert.equal(d.querySelector('meta[name=robots]').content,'noindex,follow');assert.ok(!sitemap.includes(`<loc>https://couponcountdown.com/${l}/markets/${suffix}</loc>`));}}

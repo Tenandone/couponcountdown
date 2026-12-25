@@ -1,0 +1,1314 @@
+{
+  "schemaVersion": 1,
+  "provider": "lootbar",
+  "reviewPolicyDays": 14,
+  "reviewedAt": "2026-12-24",
+  "evidence": "1차 검수 14번 공개 상품 렌더링 및 조건 검토. 미검토 제품은 노출하지 않음. 날짜는 일 단위.",
+  "promoCode": {
+    "name": "luckup",
+    "status": "unverified",
+    "show": false
+  },
+  "products": {
+    "kingshot": {
+      "state": "unsupported",
+      "reason": "category-redirect",
+      "checkedAt": "2026-12-25",
+      "source": "https://www.lootbar.com/ko/top-up/kingshot",
+      "destination": "https://www.lootbar.com/ko/top-up/",
+      "indexLanguages": ""
+    },
+    "genshin-impact": {
+      "state": "listed",
+      "reason": "reviewed-product-page",
+      "checkedAt": "2026-12-24",
+      "expiresAt": "2027-01-07T00:00:00+09:00",
+      "source": "https://www.lootbar.com/ko/top-up/genshin-impact",
+      "servers": [
+        "America",
+        "Europe",
+        "Asia",
+        "TW/HK/MO"
+      ],
+      "excluded": [],
+      "indexLanguages": "ko|ja|zh-Hant|es|ru"
+    },
+    "honkai-star-rail": {
+      "state": "listed",
+      "reason": "reviewed-product-page",
+      "checkedAt": "2026-12-24",
+      "expiresAt": "2027-01-07T00:00:00+09:00",
+      "source": "https://www.lootbar.com/ko/top-up/honkai-star-rail",
+      "servers": [
+        "Global"
+      ],
+      "excluded": [],
+      "indexLanguages": "ko|ja|zh-Hant|es|ru"
+    },
+    "zenless-zone-zero": {
+      "state": "listed",
+      "reason": "reviewed-product-page",
+      "checkedAt": "2026-12-24",
+      "expiresAt": "2027-01-07T00:00:00+09:00",
+      "source": "https://www.lootbar.com/ko/top-up/zenless-zone-zero",
+      "servers": [
+        "Global"
+      ],
+      "excluded": [],
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "last-war-survival": {
+      "state": "listed",
+      "reason": "reviewed-product-page",
+      "checkedAt": "2026-12-24",
+      "expiresAt": "2027-01-07T00:00:00+09:00",
+      "source": "https://www.lootbar.com/ko/top-up/last-war-survival",
+      "servers": [
+        "International"
+      ],
+      "excluded": [],
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "pubg": {
+      "state": "restricted",
+      "reason": "reviewed-product-page",
+      "checkedAt": "2026-12-24",
+      "expiresAt": "2027-01-07T00:00:00+09:00",
+      "source": "https://www.lootbar.com/ko/top-up/pubg",
+      "servers": [],
+      "excluded": [
+        "KR",
+        "JP",
+        "VN",
+        "TW"
+      ],
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "whiteout-survival": {
+      "state": "unsupported",
+      "reason": "category-redirect",
+      "checkedAt": "2026-12-25",
+      "source": "https://www.lootbar.com/ko/top-up/whiteout-survival",
+      "destination": "https://www.lootbar.com/ko/top-up/",
+      "indexLanguages": ""
+    },
+    "last-z-survival-shooter": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "dark-war-survival": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "afk-journey": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "nikke": {
+      "state": "listed",
+      "reason": "reviewed-product-page",
+      "checkedAt": "2026-12-24",
+      "expiresAt": "2027-01-07T00:00:00+09:00",
+      "source": "https://www.lootbar.com/ko/top-up/nikke",
+      "servers": [
+        "KR",
+        "JP",
+        "Global",
+        "NA",
+        "SEA"
+      ],
+      "excluded": [],
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "brawl-stars": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|ja|zh-Hant|es|ru"
+    },
+    "tiles-survive": {
+      "state": "listed",
+      "reason": "reviewed-product-page",
+      "checkedAt": "2026-12-24",
+      "expiresAt": "2027-01-07T00:00:00+09:00",
+      "source": "https://www.lootbar.com/ko/top-up/tiles-survive",
+      "servers": [
+        "International"
+      ],
+      "excluded": [],
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "rise-of-kingdoms": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "maplestory-idle-rpg": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "wuthering-waves": {
+      "state": "listed",
+      "reason": "reviewed-product-page",
+      "checkedAt": "2026-12-24",
+      "expiresAt": "2027-01-07T00:00:00+09:00",
+      "source": "https://www.lootbar.com/ko/top-up/wuthering-waves",
+      "servers": [
+        "America",
+        "Asia",
+        "Europe",
+        "HMT",
+        "SEA"
+      ],
+      "excluded": [],
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "arknights-endfield": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "the-seven-deadly-sins-origin": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "valorant": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "heartopia": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "delta-force": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "pokemon-go": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "age-of-empires-mobile": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "top-lords": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "mobile-legends-bang-bang": {
+      "state": "review",
+      "reason": "country-products",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "neverness-to-everness": {
+      "state": "review",
+      "reason": "audit-hold",
+      "indexLanguages": ""
+    },
+    "free-fire": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|ja|zh-Hant|es|ru"
+    },
+    "knivesout": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "marvel-rivals": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "where-winds-meet": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "last-asylum-plague": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "sword-x-staff": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "umamusume-pretty-derby": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "identity-v": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "pokemon-tcg-pocket": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "arknights": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "punishing-gray-raven": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "fate-war": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "blood-strike": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "chaos-zero-nightmare": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|ja|zh-Hant|es|ru"
+    },
+    "duck-survival": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "chatgpt": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "clash-of-clans": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "clash-royale": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "watcher-of-realms": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "top-heroes-kingdom-saga": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "gossip-harbor-merge-story": {
+      "state": "listed",
+      "reason": "reviewed-product-page",
+      "checkedAt": "2026-12-24",
+      "expiresAt": "2027-01-07T00:00:00+09:00",
+      "source": "https://www.lootbar.com/ko/top-up/gossip-harbor-merge-story",
+      "servers": [],
+      "excluded": [],
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "nte-neverness-to-everness": {
+      "state": "review",
+      "reason": "audit-hold",
+      "indexLanguages": ""
+    },
+    "bleach-soul-resonance": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "palmon-survival": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "x-clash-survival-challenge": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "love-and-deepspace": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "infinity-nikki": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "sd-gundam-g-generation-eternal": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "destiny-rising": {
+      "state": "review",
+      "reason": "audit-hold",
+      "indexLanguages": ""
+    },
+    "arena-breakout": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "reverse-1999": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "blueprotocol-starresonance": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "dragon-nest-m-classic": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "foundation-galactic-frontier": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "hay-day": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "honor-of-kings": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "roblox-robux": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|ja|zh-Hant|es|ru"
+    },
+    "league-of-legends-wild-rift": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "dunk-city-dynasty": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "once-human": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "duet-night-abyss": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "stella-sora": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "snowbreak-containment-zone": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "candy-crush-saga": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "royal-match": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "evony-the-kings-return": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "age-of-origin": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "raid-shadow-legends": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "seven-knights-re-birth": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "limbus-company": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "efootball": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "state-of-survival-zombie-war": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "monopoly-go": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "fortnite": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "war-and-order": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "puzzles-survival": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "silver-and-blood": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "path-to-nowhere": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "sonic-rumble": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "resident-evil-survival": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "gunsofglory-lostisland": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "ragnarok-m-classic": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "bigolive": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "poppo-live": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "chamet": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "likee": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "sugo": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "yoho-group-voice-chat": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "reelshort-stream-drama-tv": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "starmaker": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "mico": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "yalla-ludo-ludo-jackaroo": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "ragnarok-m-eternal-love": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "top-war-battle-game": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "township": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "gardenscapes": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "apex-legends": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|ja|zh-Hant|es|ru"
+    },
+    "girls-frontline-2-exilium": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "crystal-of-atlan": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "etheria-restart": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "rememento-white-shadow": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "persona5-the-phantom-x": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "mechabreak": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "migo-live": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "dragonheir-silent-gods": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "haikyu-fly-high": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "new-state-mobile": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "ragnarokoriginglobal": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "legend-of-mushroom": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "sawa-play": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "yalla-play-game-voice-chat": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "dazz-live-live-stream-chat": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "mo-co": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "archero2": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "dragon-ball-z-dokkan-battle": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "capcut": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "squad-busters": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "azur-lane": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "browndust2": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "honkai-nexus-anima": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "toptop": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "strinova-mobile": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "petit-planet": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "fate-trigger": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "rainbow-six-mobile": {
+      "state": "review",
+      "reason": "audit-hold",
+      "indexLanguages": ""
+    },
+    "zombie-waves": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "lost-sword": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "2xko": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "dramabox": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "telegram-final": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "clash-of-kings": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "aniimo": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "hago": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "the-division-resurgence": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "dragon-traveler": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "tft-teamfight-tactics": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "standoff2": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "hatsune-miku-colorful-stage": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "sword-of-justice": {
+      "state": "listed",
+      "reason": "reviewed-product-page",
+      "checkedAt": "2026-12-24",
+      "expiresAt": "2027-01-07T00:00:00+09:00",
+      "source": "https://www.lootbar.com/ko/top-up/sword-of-justice",
+      "servers": [
+        "NA",
+        "Europe",
+        "SEA"
+      ],
+      "excluded": [],
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "ea-sports-fc-mobile-soccer-26": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "mabinogi-mobile": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "one-piece-bounty-rush": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "digimon-up": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "marvel-contest-of-champions": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "shadowverse-worlds-beyond": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "hololive-dreams": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "racing-master": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "call-of-dragons": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "starsavior": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "flambe-merge-and-cook": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "jojos-bizarre-adventure-gs": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "onestate-rp-role-play-online": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "xena-live": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "yoyo": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "arena-breakout-infinite": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "pokemon-champions": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "gangstar-mirage-city": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "hunter-hunter-nen-survivor": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "cookierun-ovensmash": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "eggy-party": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "doomsday-last-survivors": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "viking-rise": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "mongil-star-dive": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "wild-water-world": {
+      "state": "review",
+      "reason": "audit-hold",
+      "indexLanguages": ""
+    },
+    "taka": {
+      "state": "listed",
+      "reason": "reviewed-product-page",
+      "checkedAt": "2026-12-24",
+      "expiresAt": "2027-01-07T00:00:00+09:00",
+      "source": "https://www.lootbar.com/ko/top-up/taka",
+      "servers": [
+        "International"
+      ],
+      "excluded": [],
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "lootfiend-idle-dungeons": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "heesay": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "lords-mobile-kingdom-wars": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "livu": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "blood-strike-max": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "plants-on-fire": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "royal-kingdom": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "whoa-adventrue": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "jaco": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "land-of-jail": {
+      "state": "review",
+      "reason": "audit-hold",
+      "indexLanguages": ""
+    },
+    "disney-solitaire": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "epic-seven": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|ja|zh-Hant|es|ru"
+    },
+    "tomb-busters": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "evo-defense": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "total-battle-war-strategy": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "solo-leveling-arise": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "girls-frontline-blue-butterfly-contract": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "clash-of-critters": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "kingdom-fall-zombie-defense": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "soulchill-voice-chat-room": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "zomline-survival": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "wardogs": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "age-of-empires-iii-definitive-edition": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "clair-obscur-expedition-33": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "7-days-to-die": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "ready-or-not": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "no-mans-sky": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "octopath-traveler": {
+      "state": "review",
+      "reason": "audit-hold",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "dark-souls-ii-scholar-of-the-first-sin": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "soulmask": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "phantom-blade-zero": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "arma-3": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "pubgcoins": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": ""
+    },
+    "xbox-gift-card-us": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "free-fire-gift-card": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "riot-game-giftcard-na": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "nintendo-eshop-gift-card-us": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "itunes-gift-card-us": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "itunes-gift-card-uk": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "razer-giftcard-us": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "itunes-gift-card-tr": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "xbox-game-pass": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "itunes-gift-card-fr": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "roblox-gift-card-global": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "nintendo-eshop-gift-card-jp": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "valorant-gift-card": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "playstation-gift-card": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "netflix-gift-card": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "google-play-gift-card-us": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "steam-gift-card-my": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "nintendo-eshop-gift-card-de": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "playstation-gift-card-de": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "likee-gift-card": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "bigo-live-gift-card": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "tiktok-gift-card-de": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "league-of-legends-gift-card": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "apex-legends-gift-card": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "tiktok-gift-card-uk": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "steam-wallet-code": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "soulchill": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "itunes-gift-card-jp": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "discord-nitro-subscription": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "amazon-gift-card-de": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "itunes-gift-card-de": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "google-play-gift-card-de": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "zalando-gift-card-de": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|en|ja|zh-Hant|es|ru"
+    },
+    "roblox-gift-card-us": {
+      "state": "review",
+      "reason": "insufficient-evidence",
+      "indexLanguages": "ko|ja|zh-Hant|es|ru"
+    }
+  },
+  "publicDiscovery": {
+    "checkedAt": "2026-12-25",
+    "source": "https://www.lootbar.com/sitemap.xml",
+    "languages": [
+      "ko",
+      "en",
+      "ja",
+      "zh-Hant",
+      "es",
+      "ru"
+    ],
+    "purpose": "Index discovery only. No evidence of sales, region, payment, discounts or attribution."
+  }
+}

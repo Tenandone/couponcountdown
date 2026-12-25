@@ -2,6 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {hreflang} from '../src/seo.mjs';
+import {guideSlugs} from '../src/guides.mjs';
 import {locales,localeOrder} from '../src/locales.mjs';
 import {escape,TIKTOK,detail} from '../src/render.mjs';
 const catalog=JSON.parse(await fs.readFile('data/catalog.json','utf8'));
@@ -19,13 +21,13 @@ test('Every locale is complete and regional Spanish is independently configurabl
  assert.notEqual(locales['es-419'].gameDescription,locales['es-es'].gameDescription);
 });
 test('All generated pages have correct canonical, 8 reciprocal alternates, one H1 and parseable schema',async()=>{
- for(const l of localeOrder){for(const suffix of ['', 'privacy/',...catalog.items.map(g=>`games/${g.slug}/`)]){
+ for(const l of localeOrder){for(const suffix of ['', 'privacy/', 'community/',...catalog.items.map(g=>`games/${g.slug}/`)]){
   const html=await fs.readFile(`dist/${l}/${suffix}index.html`,'utf8');
   assert.ok(html.includes(`<html lang="${locales[l].tag}">`));
   assert.ok(html.includes('data-ga="G-1TS6F1NK5K"'),`Missing legacy GA ID: ${l}/${suffix}`);
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${l}/${suffix}`);
   assert.ok(html.includes(`rel="canonical" href="https://couponcountdown.com/${l}/${suffix}"`));
-  for(const alt of localeOrder)assert.ok(html.includes(`hreflang="${locales[alt].tag}" href="https://couponcountdown.com/${alt}/${suffix}"`));
+  for(const alt of localeOrder)assert.ok(html.includes(`hreflang="${hreflang(alt)}" href="https://couponcountdown.com/${alt}/${suffix}"`));
   assert.ok(!/undefined|null<|src=""|src="undefined"/.test(html));
   for(const block of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)){const data=JSON.parse(block[1]);assert.ok(data['@context']);}
  }}
@@ -36,11 +38,11 @@ test('All static internal page and asset targets resolve; no guessed outbound de
   const links=[...html.matchAll(/href="(https:\/\/(?:www\.)?(?:lootbar|tiktok)\.com[^\"]+)"/g)].map(x=>x[1]);
   const expected=new Set([TIKTOK,...catalog.items.map(x=>x.url)]);links.forEach(x=>assert.ok(expected.has(x),x));
  }});
-test('Sitemap covers every locale product and redirects preserve existing game intent',async()=>{
+test('Sitemap preserves all catalog pages and guides and redirects preserve existing game intent',async()=>{
  const sitemap=await fs.readFile('dist/sitemap.xml','utf8');
  const idx=JSON.parse(await fs.readFile('data/markets/weekly-index.json','utf8'));
  const markets=JSON.parse(await fs.readFile('data/markets/weeks/'+idx.latest+'.json','utf8'));
- assert.equal((sitemap.match(/<loc>/g)||[]).length,1921+8+8*markets.items.filter(x=>x.price>0).length+8*idx.weeks.length);
+ assert.equal((sitemap.match(/<loc>/g)||[]).length,1+8*(9+new Set([...guideSlugs,...catalog.items.map(x=>x.slug)]).size+markets.items.filter(x=>x.price>0).length+idx.weeks.length));
  const redirects=JSON.parse(await fs.readFile('data/redirects.json','utf8'));
  for(const key of ['/wos/','/kingshot/','/lastwar/','/tilessurvive/'])await fs.access('dist'+redirects[key]+'index.html');
  assert.ok((await fs.readFile('dist/robots.txt','utf8')).includes('https://couponcountdown.com/sitemap.xml'));

@@ -1,19 +1,24 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {authorize,collectStats,validStats,withGrowthCount,collectionError,safeDiagnostic} from './ga4-stats.mjs';
+import {authorize,collectStats,validStats,publicStats,collectionError,safeDiagnostic} from './ga4-stats.mjs';
 
 export async function collectAndSave({output='data/stats.json',credential=process.env.GA4_SERVICE_ACCOUNT_JSON,request=fetch,now=new Date(),sleep,clock,timeoutMs,onDiagnostic,fileSystem=fs}={}){
  const options={request,now,sleep,clock,timeoutMs,onDiagnostic};
  const token=await authorize(credential,request,now,options);
- const stats=withGrowthCount(await collectStats(token,options));
+ const stats=publicStats(await collectStats(token,options));
  let raw;
  try{raw=await fileSystem.readFile(output,'utf8');}catch(error){
   if(error?.code!=='ENOENT')throw collectionError('storage','STORAGE_READ');
-  raw='null';
+  // The first successful collection may create this file.
  }
- let previous;try{previous=JSON.parse(raw);}catch{throw collectionError('stats','PREVIOUS_STATS');}
- if(validStats(previous)&&previous.totalPageViews>0&&stats.totalPageViews===0)throw collectionError('stats','UNEXPECTED_ZERO');
+ if(raw!==undefined){
+  let previous;
+  try{previous=JSON.parse(raw);}catch{throw collectionError('stats','PREVIOUS_STATS');}
+  if(!validStats(previous))throw collectionError('stats','PREVIOUS_STATS');
+  if(Date.parse(previous.updatedAt)>Date.parse(stats.updatedAt))throw collectionError('stats','OLDER_SNAPSHOT');
+  if(previous.totalPageViews>0&&stats.totalPageViews===0)throw collectionError('stats','UNEXPECTED_ZERO');
+ }
  const temporary=output+'.tmp';
  try{
   await fileSystem.mkdir(path.dirname(output),{recursive:true});

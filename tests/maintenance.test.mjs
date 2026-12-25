@@ -2,25 +2,165 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
-import {maintenanceLabels,underMaintenance} from '../src/availability.mjs';
-const items=JSON.parse(await fs.readFile('data/catalog.json','utf8')).items;
-test('only the two maintenance games move to the end; all locales retain URLs and detail SEO',async()=>{
- for(const [l,label]of Object.entries(maintenanceLabels)){
-  const dom=new JSDOM(await fs.readFile('dist/'+l+'/index.html','utf8')),d=dom.window.document;
-  const slugs=[...d.querySelectorAll('#all-grid .game-card')].map(x=>x.dataset.slug);
-  assert.deepEqual(slugs.slice(-2),['kingshot','whiteout-survival']);
-  assert.deepEqual(slugs.slice(0,-2),items.filter(x=>!underMaintenance(x)).map(x=>x.slug));
-  for(const slug of ['kingshot','whiteout-survival']){
-   assert.equal(d.querySelector('#popular [data-slug="'+slug+'"]'),null);
-   const card=d.querySelector('#all-grid [data-slug="'+slug+'"]');
-   assert.equal(card.querySelector('[data-maintenance]').textContent,label);
-   assert.equal(card.querySelector('[data-outbound]'),null);
-   assert.equal(card.querySelector('[data-maintenance]').dataset.destination,items.find(x=>x.slug===slug).url);
-   const detail=new JSDOM(await fs.readFile('dist/'+l+'/games/'+slug+'/index.html','utf8')),p=detail.window.document;
-   assert.ok(p.querySelector('link[rel="canonical"]'));
-   for(const selector of ['.product','.mobile-sticky'])assert.ok(p.querySelector(selector+' [data-maintenance]').disabled);
-   assert.equal(p.querySelector('.related [data-slug="kingshot"],.related [data-slug="whiteout-survival"]'),null);
-   detail.window.close();
-  }dom.window.close();
- }
+import {availability, catalogOrder, underMaintenance} from '../src/availability.mjs';
+import {locales, localeOrder} from '../src/locales.mjs';
+import {detail, gameName, home} from '../src/render.mjs';
+
+const catalog = JSON.parse(await fs.readFile('data/catalog.json', 'utf8')).items;
+const overrides = JSON.parse(await fs.readFile('data/game-content.json', 'utf8'));
+const games = catalog.map(g => ({...g, ...overrides[g.slug]}));
+const unsupported = ['kingshot', 'whiteout-survival'];
+const review = [
+  'neverness-to-everness', 'nte-neverness-to-everness', 'destiny-rising',
+  'land-of-jail', 'rainbow-six-mobile', 'wild-water-world', 'octopath-traveler'
+];
+const blocked = [...unsupported, ...review];
+const origin = 'https://couponcountdown.com';
+const assets = {css:'/site.css', js:'/site.js'};
+const game = slug => games.find(g => g.slug === slug);
+const wrap = (html, check) => {
+  const dom = new JSDOM(html);
+  try { check(dom.window.document); } finally { dom.window.close(); }
+};
+
+test('eligibility distinguishes unsupported products, links under review and region restrictions', () => {
+  assert.deepEqual(games.filter(underMaintenance).map(g => g.slug).sort(), [...blocked].sort());
+  assert.deepEqual(catalogOrder(games).slice(-2).map(g => g.slug), unsupported);
+  for (const locale of localeOrder) {
+    for (const slug of blocked) {
+      const offer = availability(game(slug), locale);
+      assert.equal(offer.state, unsupported.includes(slug) ? 'unsupported' : 'review');
+      assert.deepEqual(offer, availability(slug, locale));
+      assert.ok(offer.note && offer.label);
+    }
+    assert.notEqual(availability('kingshot', locale).label, availability('octopath-traveler', locale).label);
+    assert.equal(availability('pubgcoins', locale).state, 'listed');
+    assert.equal(availability('pubg', locale).state, 'restricted');
+    assert.equal(availability('genshin-impact', locale).state, 'listed');
+  }
+});
+
+test('all locales disclose commissions and avoid unsupported savings or referral rewards', () => {
+  for (const locale of localeOrder) {
+    const copy = locales[locale];
+    assert.ok(copy.adLabel && copy.affiliate && copy.privacyText.includes('Discord'));
+    assert.doesNotMatch(JSON.stringify(copy), /25\s*[%％]|\bTen\b|luckup/i);
+    assert.ok(copy.gameDescription.includes('{game}'));
+    assert.ok(copy.gameFaq.length && copy.faqItems.length);
+  }
+});
+
+test('product variants in each category are distinguishable in every locale', () => {
+  for (const locale of localeOrder) {
+    const seen = new Map();
+    for (const item of games) {
+      const key = item.category + '/' + gameName(item, locale).normalize('NFKC').toLowerCase().trim();
+      assert.equal(seen.has(key), false, `${locale}: ${item.slug} duplicates ${seen.get(key)}`);
+      seen.set(key, item.slug);
+    }
+    const variants = ['roblox-gift-card-global', 'roblox-gift-card-us'].map(slug => {
+      const product = game(slug);
+      assert.ok(product.names[locale] && product.aliases.includes('RBLX'));
+      const html = detail(locale, product, games, origin, assets, '');
+      return new JSDOM(html).window.document;
+    });
+    try {
+      for (const selector of ['title', 'h1', 'meta[name="description"]']) {
+        const [globalCard, usCard] = variants.map(doc => {
+          const element = doc.querySelector(selector);
+          return element.content || element.textContent;
+        });
+        assert.notEqual(globalCard, usCard, locale + ' ' + selector);
+      }
+    } finally {
+      for (const doc of variants) doc.defaultView.close();
+    }
+  }
+});
+
+test('blocked products remain searchable without purchase links or contradictory instructions', () => {
+  for (const locale of localeOrder) {
+    const listing = home(locale, games, origin, assets, '');
+    wrap(listing, doc => {
+      const slugs = [...doc.querySelectorAll('#all-grid .game-card')].map(x => x.dataset.slug);
+      assert.deepEqual(slugs, catalogOrder(games).map(g => g.slug), locale);
+      for (const slug of blocked) {
+        const card = doc.querySelector(`#all-grid [data-slug="${slug}"]`);
+        assert.equal(doc.querySelector(`#popular [data-slug="${slug}"]`), null);
+        assert.equal(card.querySelector('[data-maintenance]').textContent.trim(), availability(slug, locale).label);
+        assert.equal(card.querySelector('[data-outbound], [data-destination]'), null);
+        assert.ok(!listing.includes(game(slug).url));
+      }
+      const pubg = doc.querySelector('#all-grid [data-slug="pubg"]');
+      assert.equal(pubg.querySelector('[data-outbound]'), null);
+      assert.equal(pubg.querySelector('a[data-restricted]').getAttribute('href'), `/${locale}/games/pubg/`);
+      assert.ok(!listing.includes(game('pubg').url));
+    });
+    for (const slug of blocked) {
+      const product = game(slug);
+      const offer = availability(product, locale);
+      const html = detail(locale, product, games, origin, assets, '');
+      assert.ok(!html.includes(product.url), slug);
+      for (const [question] of locales[locale].gameFaq) {
+        const text = question.replaceAll('{game}', gameName(product, locale));
+        assert.ok(!html.includes(text), `${locale} ${slug} retained a purchase FAQ`);
+      }
+      wrap(html, doc => {
+        assert.ok(doc.querySelector('link[rel="canonical"]'));
+        assert.equal(!!doc.querySelector('meta[name="robots"][content*="noindex"]'), false);
+        assert.ok(doc.querySelector('.product').textContent.includes(offer.note));
+        assert.ok(doc.querySelector('.product [data-maintenance]').disabled);
+        assert.equal(doc.querySelector('.mobile-sticky, .steps, .product [data-outbound]'), null);
+        for (const other of blocked) assert.equal(doc.querySelector(`.related [data-slug="${other}"]`), null);
+      });
+    }
+  }
+});
+
+test('PUBG displays the regional warning before its original affiliate link, without a sticky bypass', () => {
+  const pubg = game('pubg');
+  for (const locale of localeOrder) {
+    const html = detail(locale, pubg, games, origin, assets, '');
+    const note = availability(pubg, locale).note;
+    assert.ok(note && html.includes(note) && html.indexOf(note) < html.indexOf(pubg.url), locale);
+    wrap(html, doc => {
+      assert.equal(doc.querySelector('.mobile-sticky'), null);
+      const cta = doc.querySelector('.product [data-outbound="lootbar"]');
+      assert.equal(cta.href, pubg.url);
+      assert.ok(cta.relList.contains('sponsored'));
+      assert.ok(cta.relList.contains('noopener'));
+      assert.ok(doc.querySelector('.product').textContent.includes(note));
+      assert.ok(doc.querySelector('.product').textContent.includes(locales[locale].affiliate));
+      assert.ok(doc.querySelector('.product').textContent.includes(locales[locale].adLabel));
+    });
+  }
+});
+
+test('saved recent items and assistant search cannot bypass product eligibility', async () => {
+  const source = await fs.readFile('public/site.js', 'utf8');
+  const html = home('en', games, origin, assets, '');
+  // No resource loader or navigation. A stale selection can predate the eligibility change.
+  const dom = new JSDOM(html, {url: origin + '/en/', runScripts: 'outside-only'});
+  const w = dom.window;
+  const doc = w.document;
+  try {
+    let tool;
+    Object.defineProperty(doc, 'modelContext', {value: {registerTool: spec => { tool = spec; }}});
+    w.matchMedia = () => ({matches:false});
+    w.localStorage.setItem('cc-consent', JSON.stringify('no'));
+    w.localStorage.setItem('cc-recent', JSON.stringify(['pubg', 'kingshot', 'octopath-traveler', 'genshin-impact']));
+    w.eval(source);
+    assert.ok(doc.querySelector('.recent-list a[data-game="genshin-impact"]'));
+    for (const slug of [...blocked, 'pubg']) {
+      assert.equal(doc.querySelector(`.recent-list a[href="${game(slug).url}"]`), null);
+      const {results} = await tool.execute({query:slug});
+      const result = results.find(x => x.slug === slug);
+      assert.ok(result, slug);
+      assert.equal(result.rechargeUrl, null, slug);
+    }
+    const {results} = await tool.execute({query:'genshin-impact'});
+    assert.equal(results.find(x => x.slug === 'genshin-impact').rechargeUrl, game('genshin-impact').url);
+  } finally {
+    dom.window.close();
+  }
 });

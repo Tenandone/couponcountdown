@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Coupon Countdown//Game Events//EN
+BEGIN:VEVENT
+UID:kingshot-winter-wishes-20261222T000000Z@couponcountdown.com
+DTSTAMP:20261222T000000Z
+SUMMARY:kingshot - Winter Wishes
+DTSTART:20261222T000000Z
+DTEND:20261228T235959Z
+URL:https://www.centurygames.com/kingshot-event-preview/
+END:VEVENT
+BEGIN:VEVENT
+UID:kingshot-winter-gift-shop-20261222T000000Z@couponcountdown.com
+DTSTAMP:20261222T000000Z
+SUMMARY:kingshot - Winter Gift Shop
+DTSTART:20261222T000000Z
+DTEND:20261229T235959Z
+URL:https://www.centurygames.com/kingshot-event-preview/
+END:VEVENT
+END:VCALENDAR
