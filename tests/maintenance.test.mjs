@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
 import {availability, catalogOrder, underMaintenance} from '../src/availability.mjs';
+import {storefrontOrder,browseUrl} from '../src/storefront.mjs';
 import {locales, localeOrder} from '../src/locales.mjs';
+import ui from '../data/home-ux.json' with {type:'json'};
 import {detail, gameName, home} from '../src/render.mjs';
 
 const catalog = JSON.parse(await fs.readFile('data/catalog.json', 'utf8')).items;
@@ -83,18 +85,19 @@ test('blocked products remain searchable without purchase links or contradictory
     const listing = home(locale, games, origin, assets, '');
     wrap(listing, doc => {
       const slugs = [...doc.querySelectorAll('#all-grid .game-card')].map(x => x.dataset.slug);
-      assert.deepEqual(slugs, catalogOrder(games).map(g => g.slug), locale);
+      assert.deepEqual(slugs, storefrontOrder(games).map(g => g.slug), locale);
       for (const slug of blocked.filter(x=>x!=='kingshot')) {
         const card = doc.querySelector(`#all-grid [data-slug="${slug}"]`);
         assert.equal(doc.querySelector(`#popular [data-slug="${slug}"]`), null);
-        assert.equal(card.querySelector('[data-maintenance]').textContent.trim(), availability(slug, locale).label);
+        if(review.includes(slug))assert.equal(card.querySelector('[data-discovery]').href,browseUrl(slug));
+        else assert.equal(card.querySelector('[data-maintenance]').getAttribute('href'),'/'+locale+'/games/'+slug+'/');
         assert.equal(card.querySelector('[data-outbound], [data-destination]'), null);
         assert.ok(!listing.includes(game(slug).url));
       }
       const pubg = doc.querySelector('#all-grid [data-slug="pubg"]');
-      assert.equal(pubg.querySelector('[data-outbound]'), null);
-      assert.equal(pubg.querySelector('a[data-restricted]').getAttribute('href'), `/${locale}/games/pubg/`);
-      assert.ok(!listing.includes(game('pubg').url));
+      assert.equal(pubg.querySelector('[data-outbound][href]'), null);
+      assert.equal(pubg.querySelector('[data-market-url]').dataset.marketUrl,game('pubg').url);
+      assert.equal(pubg.querySelector('[data-discovery]'),null);
     });
     for (const slug of blocked.filter(x=>x!=='kingshot')) {
       const product = game(slug);
@@ -108,8 +111,15 @@ test('blocked products remain searchable without purchase links or contradictory
       wrap(html, doc => {
         assert.ok(doc.querySelector('link[rel="canonical"]'));
         assert.equal(!!doc.querySelector('meta[name="robots"][content*="noindex"]'), false);
-        assert.ok(doc.querySelector('.product').textContent.includes(offer.note));
-        assert.ok(doc.querySelector('.product [data-maintenance]').disabled);
+        if(review.includes(slug)){
+          assert.equal(doc.querySelector('.product [data-discovery]').href,browseUrl(slug));
+          assert.ok(!doc.querySelector('.product').textContent.includes(offer.note));
+        }else{
+          assert.ok(doc.querySelector('.product').textContent.includes(offer.note));
+          assert.equal(doc.querySelector('.product [data-maintenance]').tagName,'P');
+          assert.equal(doc.querySelector('.product button[disabled]'),null);
+          assert.equal(doc.querySelector('.product [data-discovery]'),null);
+        }
         assert.equal(doc.querySelector('.mobile-sticky, .steps, .product [data-outbound]'), null);
         for (const other of blocked) assert.equal(doc.querySelector(`.related [data-slug="${other}"]`), null);
       });
@@ -122,11 +132,14 @@ test('PUBG displays the regional warning before its original affiliate link, wit
   for (const locale of localeOrder) {
     const html = detail(locale, pubg, games, origin, assets, '');
     const note = availability(pubg, locale).note;
-    assert.ok(note && html.includes(note) && html.indexOf(note) < html.indexOf(pubg.url), locale);
+    assert.ok(note && html.includes(note) && html.indexOf(ui[locale].risks.pubg)>=0 && html.indexOf(ui[locale].risks.pubg) < html.indexOf(pubg.url), locale);
     wrap(html, doc => {
-      assert.equal(doc.querySelector('.mobile-sticky'), null);
+      assert.ok(doc.querySelector('.mobile-sticky [data-market-url]'));
+      assert.equal(doc.querySelectorAll('[data-market-url]').length,3);
+      assert.equal(doc.querySelector('[data-outbound][href]'),null);
       const cta = doc.querySelector('.product [data-outbound="lootbar"]');
-      assert.equal(cta.href, pubg.url);
+      assert.equal(cta.dataset.marketUrl,pubg.url);
+      assert.ok(!cta.hasAttribute('href'));
       assert.ok(cta.relList.contains('sponsored'));
       assert.ok(cta.relList.contains('noopener'));
       assert.ok(doc.querySelector('.product').textContent.includes(note));

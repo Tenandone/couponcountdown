@@ -5,6 +5,7 @@ import {JSDOM} from 'jsdom';
 import {partnerFor} from '../src/partners.mjs';
 import {localeOrder} from '../src/locales.mjs';
 import policy from '../data/partners.json' with {type:'json'};
+import ui from '../data/home-ux.json' with {type:'json'};
 import copy from '../data/buffhub-copy.json' with {type:'json'};
 
 const url='https://buffhub.com/top-up/kingshot.html?aff_short=kingshot';
@@ -29,27 +30,42 @@ test('only the reviewed provider, game, path and exact referral are routable',()
 
 for(const l of localeOrder)test(l+' routes Kingshot only and preserves local anchors, disclosures and WOS restrictions',async()=>{
   const detail=`/${l}/games/kingshot/`;
-  for(const [route,position,links] of [['','catalog',1],['games/kingshot/','detail_hero',2],['top-up/','topup',0],['guides/',null,1],['events/',null,1],['games/whiteout-survival/',null,0]]){
+  for(const [route,position,links] of [['','catalog',0],['games/kingshot/','detail_hero',4],['top-up/','topup',0],['guides/',null,1],['events/','calendar',1],['games/whiteout-survival/',null,0]]){
     const dom=new JSDOM(await page(l+'/'+route));
     try{
       const d=dom.window.document;
       const direct=d.querySelectorAll('a[href*="buffhub.com"]');
-      assert.equal(direct.length,position?1:0);
+      const count=!position?0:(!route||position==='topup')?4:position==='detail_hero'?3:1;
+      assert.equal(direct.length,count);
+      for(const link of direct){
+        assert.equal(link.getAttribute('href'),url);assert.equal(link.dataset.outbound,'buffhub');
+        assert.equal(link.dataset.game,ks);assert.ok(link.relList.contains('sponsored'));
+      }
       assert.equal(d.querySelectorAll('a[data-partner="buffhub"]').length,links);
-      for(const a of d.querySelectorAll('a[data-partner="buffhub"]'))assert.equal(a.getAttribute('href'),detail+'#offers');
+      for(const a of d.querySelectorAll('a[data-partner="buffhub"]'))assert.equal(new URL(a.getAttribute('href'),'https://couponcountdown.com/'+l+'/'+route).href,'https://couponcountdown.com'+detail+'#offers');
       assert.equal(d.querySelector('[data-outbound=lootbar]:is([data-game=kingshot],[data-game=whiteout-survival])'),null);
       if(route.startsWith('games/')){
-        assert.equal(d.querySelectorAll('[data-outbound][href]').length,position?1:0);
+        assert.equal(d.querySelectorAll('[data-outbound][href]').length,count);
         if(!position)assert.ok(d.querySelector('.product'));
       }
       if(!position)continue;
-      const a=direct[0];
+      const a=[...direct].find(a=>a.dataset.position===position&&!a.hasAttribute('data-affinity'));
       assert.equal(a.getAttribute('href'),url);
       assert.equal(a.dataset.outbound,'buffhub');assert.equal(a.dataset.game,ks);
       assert.equal(a.dataset.position,position);assert.equal(a.target,'_blank');
       for(const r of ['sponsored','noopener','noreferrer'])assert.ok(a.relList.contains(r));
-      const panel=a.closest('.partner-card, .partner-panel');
-      for(const field of route?['terms','summary','disclosure','button']:['fee','caution','short'])assert.ok(panel.textContent.includes(copy[l][field]),field);
+      const panel=a.closest('.store-card, .partner-panel');
+      if(position==='calendar'){
+        assert.ok(a.closest('.charge-strip').textContent.includes(ui[l].fee));
+        assert.ok(a.closest('.charge-strip').textContent.includes(ui[l].risks.kingshot));
+      }else if(position==='detail_hero'){
+        for(const field of ['terms','summary','disclosure'])assert.ok(panel.textContent.includes(copy[l][field]),field);
+        assert.ok(a.textContent.includes(ui[l].buy));
+      }
+      else{
+        assert.equal(panel.querySelector('.store-terms[href$="#offers"]').getAttribute('href'),detail+'#offers');
+        for(const word of [ui[l].fee,ui[l].risks.kingshot,ui[l].buy,'BuffHub'])assert.ok(panel.textContent.includes(word));
+      }
       if(position==='detail_hero'){
         assert.ok(d.querySelector('#codes a[data-partner=buffhub]'));
         assert.ok(d.querySelector('#events'));assert.equal(panel.id,'offers');

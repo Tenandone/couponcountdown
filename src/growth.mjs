@@ -1,3 +1,4 @@
+import ui from '../data/home-ux.json' with {type:'json'};
 import {network} from './network-copy.mjs';
 import {calculator} from './network.mjs';
 import deals from '../data/deals.json' with {type:'json'};
@@ -21,7 +22,7 @@ export function compare(l){
 }
 export function latest(l,games,display){
  const cards=['nikke','sword-of-justice','pubg','wuthering-waves'].map(slug=>games.find(g=>g.slug===slug)).filter(Boolean);
- return `<section class="shell fresh"><div class="fresh-head"><h2>${labels[l][0]}</h2><a href="/${l}/guides/">${network[l].guides} →</a></div>
+ return `<section class="shell fresh"><div class="fresh-head"><h2>${ui[l].latest}</h2><a href="/${l}/guides/">${network[l].guides} →</a></div>
  <div data-recommend>${cards.map(g=>`<a data-pick="${g.slug}" href="/${l}/games/${g.slug}/"><img loading="lazy" width="48" height="48" src="${g.smallImage}" alt=""><strong>${display(g,l)}</strong><span aria-hidden="true">↗</span></a>`).join('')}</div></section>`;
 }
 

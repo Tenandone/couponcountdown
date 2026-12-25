@@ -26,7 +26,7 @@ export function reviewText(l,slug){
 }
 export function reviewGame(l,slug){
  const t=network[l],entry=editorial[slug],x=reviewText(l,slug);
- return `<section class="review-grid"><div><h2>${t.intro}</h2><p>${e(x.about)}</p></div><div><h2>${t.tip}</h2><p>${e(x.tip)}</p></div></section>`;
+ return `<section class="review-grid" id="guide"><div><h2>${t.intro}</h2><p>${e(x.about)}</p></div><div><h2>${t.tip}</h2><p>${e(x.tip)}</p></div></section>`;
 }
 export function sourcesPanel(l,slug){
  const t=network[l],item=editorial[slug];

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {buildReport,audienceColumns,providerAudienceColumns,orderColumns} from '../scripts/revenue.mjs';
+import {buildReport,audienceColumns,providerAudienceColumns,orderColumns,performanceColumns,settlementColumns,payoutColumns,surfaceColumns} from '../scripts/revenue.mjs';
 import offers from '../data/offers.json' with {type:'json'};
 import {createHash} from 'node:crypto';
 
@@ -200,4 +200,117 @@ test('unrelated historical products cannot contaminate current provider rates or
   const unknown=buildReport(file(traffic(king,'buffhub',10,100,'no')),ledger());
   assert.equal(unknown.providerMonthly[0].approved,null);
   assert.equal(unknown.providerMonthly[0].approvedMicros,null);
+});
+
+const performance=(...rows)=>pack(performanceColumns,...rows);
+const settlements=(...rows)=>pack(settlementColumns,...rows);
+const mobile=[...traffic(king,'buffhub',10,100),'mobile',150,12,4,130];
+const desktop=[...traffic(king,'buffhub',5,50),'desktop',80,6,2,130];
+const initial=[...sale(king,'buffhub','a',4000000),'mobile','first'];
+const again=[...sale(king,'buffhub','b',2000000),'mobile','repeat'];
+test('new provider exports separate click revenue, visitor income, devices and seller-classified repeat orders',()=>{
+  const a=performance(mobile,desktop),o=settlements(initial,again,again);
+  const r=buildReport(a,o,source(a,o)),m=r.providerMonthly[0];
+  assert.equal(r.eligibleForAffiliateReconciliation,true);
+  assert.equal(r.duplicates,1);assert.equal(m.uniqueVisitors,130);assert.equal(m.cardImpressions,230);
+  assert.equal(m.searches,18);assert.equal(m.searchOutbounds,6);assert.equal(m.searchOutboundRate,.333333);
+  assert.equal(m.epcMicros,400000);assert.equal(m.affiliatePer1000VisitorsMicros,46153846.153846);
+  assert.equal(m.repeatOrders,1);assert.equal(m.repeatMicros,2000000);assert.equal(m.repeatOrderShare,.5);
+  assert.equal(r.providerDevices[0].device,'mobile');assert.equal(r.providerDevices[0].approvedOrdersPerClick,.2);
+  assert.equal(r.providerDevices[1].approvedOrdersPerClick,0);assert.equal(r.providerDevices[1].repeatOrderShare,null);
+  assert.equal(r.providerCountries[0].country,king[2]);assert.equal(r.providerCountries[0].clicksPerImpression,.1);
+  assert.equal(r.providerGames[0].affiliatePer1000VisitorsMicros,null);
+  assert.equal(r.segments[0].affiliatePer1000VisitorsMicros,60000000);
+  assert.ok(!JSON.stringify(r).includes('a'.repeat(32)));
+});
+test('mixed device coverage, legacy classification and missing visitors cannot invent an approved rate',()=>{
+  const a=performance(mobile),legacy=ledger(sale(king,'buffhub')),r=buildReport(a,legacy);
+  assert.equal(r.unmatched,1);
+  assert.ok(r.providerDevices.every(v=>v.approvedOrdersPerClick===null));
+  assert.ok(r.segments.every(v=>v.epcMicros===null));
+  assert.equal(r.providerMonthly[0].repeatOrders,null);
+  const historical=buildReport(file(traffic(king,'buffhub')),legacy);
+  assert.equal(historical.providerMonthly[0].repeatOrders,null);
+  assert.equal(historical.providerMonthly[0].affiliatePer1000VisitorsMicros,null);
+  assert.equal(historical.providerDevices[0].approvedOrdersPerClick,null);
+  assert.equal(buildReport(a).providerMonthly[0].epcMicros,null);
+  const zero=[...mobile];zero[10]=0;
+  assert.equal(buildReport(performance(zero),settlements(initial)).providerMonthly[0].epcMicros,null);
+});
+test('unknown repeat history, partial seller statements and no ad statements remain independent',()=>{
+  const unclassified=[...initial];unclassified[unclassified.length-1]='unknown';
+  const ignored=[...again];ignored[9]='c'.repeat(32);ignored[10]='refunded';
+  const row=[...mobile];row[11]='';
+  const a=performance(row),o=settlements(unclassified,again,ignored);
+  const r=buildReport(a,o,{...source(a,o),ads:'unavailable'}),m=r.providerMonthly[0];
+  assert.equal(r.eligibleForAffiliateReconciliation,true);assert.equal(r.eligibleForManualReconciliation,false);
+  assert.equal(m.approved,2);assert.equal(m.repeatOrders,null);assert.equal(m.repeatMicros,null);
+  assert.equal(m.epcMicros,600000);assert.equal(r.segments[0].revenueMicros,null);
+  row[14]='no';
+  const partial=buildReport(performance(row),o).providerMonthly[0];
+  for(const k of ['epcMicros','repeatOrders','repeatOrderShare','approvedOrdersPerClick','affiliatePer1000VisitorsMicros'])assert.equal(partial[k],null);
+});
+test('v3 rejects device mismatches, unapproved fields, conflicting purchase flags and impossible counts',()=>{
+  const a=performance(mobile);
+  for(const [i,v]of [[17,'laptop'],[18,'-1'],[20,13],[21,99]]){
+    const bad=[...mobile];bad[i]=v;assert.throws(()=>buildReport(performance(bad)));
+  }
+  const conflict=[...desktop];conflict[21]=150;assert.throws(()=>buildReport(performance(mobile,conflict)));
+  const change=[...initial];change[13]='repeat';
+  assert.throws(()=>buildReport(a,settlements(initial,change)));
+  assert.throws(()=>buildReport(a,settlements(initial).replace('first','client-user-id')));
+  assert.throws(()=>buildReport(a,settlements(initial).replace('purchase_kind','email')));
+  assert.throws(()=>buildReport(a,settlements(initial).replace('mobile','identifier')));
+});
+
+const payouts=(...rows)=>pack(payoutColumns,...rows);
+test('only direct button actions count toward button CTR while every affiliate surface contributes to EPC',()=>{
+  const both=pack(surfaceColumns,[...mobile,7],[...desktop,2]);
+  const m=buildReport(both,settlements(initial,again)).providerCountryGames[0];
+  assert.equal(m.buttonClicks,9);assert.equal(m.buttonClicksPerImpression,.06);
+  assert.equal(m.affiliateClicks,15);assert.equal(m.epcMicros,400000);
+  const legacy=buildReport(performance(mobile)).providerMonthly[0];
+  assert.equal(legacy.buttonClicksPerImpression,null);
+  assert.throws(()=>buildReport(pack(surfaceColumns,[...mobile,11])));
+});
+const firstPaid=[...initial,3500000,'2027-01',1,1];
+const repeatPaid=[...again,0,'','',''];
+test('seller figures separate first/repeat orders from unique buyers and actual disbursements',()=>{
+  const later=[...repeatPaid];later[9]='c'.repeat(32);later[14]=1500000;later[15]='2027-02';
+  const r=buildReport(performance(mobile),payouts(firstPaid,repeatPaid,later,later));
+  const m=r.providerMonthly[0];
+  assert.deepEqual([m.firstOrders,m.firstMicros,m.repeatOrders,m.repeatMicros],[1,4000000,2,4000000]);
+  assert.deepEqual([m.firstBuyers,m.repeatBuyers],[1,1]);
+  assert.equal(m.approvedMicros,8000000);assert.equal(m.payoutMicros,5000000);
+  assert.deepEqual(m.payoutPeriods,['2027-01','2027-02']);assert.equal(r.duplicates,1);
+  assert.equal(r.providerCountryGames[0].countryGame,'KR / kingshot');
+  assert.equal(r.providerCountryGames[0].payoutMicros,5000000);
+  assert.equal(r.providerCountryGames[0].firstBuyers,null);
+  assert.ok(!JSON.stringify(r).includes(firstPaid[9]));
+});
+test('omitted commissions, disbursements, buyer counts and attribution stay unknown independently',()=>{
+  const only=[...initial,'','','',''];only[11]='';
+  const a=performance(mobile),o=payouts(only);
+  const r=buildReport(a,o,source(a,o)),m=r.providerMonthly[0];
+  assert.equal(m.firstOrders,1);assert.equal(m.approved,1);
+  for(const k of ['approvedMicros','firstMicros','firstBuyers','repeatBuyers','payoutMicros','payoutPeriods','epcMicros'])assert.equal(m[k],null);
+  assert.equal(r.eligibleForAffiliateReconciliation,false);
+  const old=buildReport(a,settlements(initial,again)).providerMonthly[0];
+  assert.equal(old.firstOrders,1);assert.equal(old.firstBuyers,null);assert.equal(old.payoutMicros,null);
+  const no=[...mobile];no[14]='no';
+  const partial=buildReport(performance(no),payouts(firstPaid,repeatPaid)).providerMonthly[0];
+  assert.equal(partial.firstOrders,null);assert.equal(partial.payoutMicros,null);assert.equal(partial.repeatBuyers,null);
+  const u=[...mobile],sale=[...firstPaid];u[2]=sale[2]='unknown';sale[17]='';
+  assert.equal(buildReport(performance(u),payouts(sale)).providerCountryGames[0].firstOrders,null);
+});
+test('conflicting payouts, invalid periods and unsupported identity columns are rejected',()=>{
+  const a=performance(mobile);
+  for(const [i,v]of [[14,-1],[14,4000001],[15,'2026-01'],[15,'2027-13'],[15,''],[10,'refunded'],[16,2],[17,2]]){
+    const bad=[...firstPaid];bad[i]=v;assert.throws(()=>buildReport(a,payouts(bad,repeatPaid)));
+  }
+  const conflict=[...repeatPaid];conflict[16]=0;
+  assert.throws(()=>buildReport(a,payouts(firstPaid,conflict)));
+  const changed=[...firstPaid];changed[14]=3000000;
+  assert.throws(()=>buildReport(a,payouts(firstPaid,repeatPaid,changed)));
+  assert.throws(()=>buildReport(a,payouts(firstPaid,repeatPaid).replace('provider_new_buyers','customer_id')));
 });

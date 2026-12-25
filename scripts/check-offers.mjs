@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url';
 import catalog from '../data/catalog.json' with {type:'json'};
 import policy from '../data/offers.json' with {type:'json'};
 import {matchesReferral,offerFor,referralStatus} from '../src/offers.mjs';
+import {browseUrl} from '../src/storefront.mjs';
 import {checkedQuotes,issuerFor} from '../src/deal.mjs';
 
 const byUrl=new Map(catalog.items.map(g=>[g.url,g]));
@@ -69,8 +70,16 @@ export function scanHTML(html,now=Date.now(),strict=false){
       .map(m=>/** @type {[string,string]} */([m[1].toLowerCase(),m[2]??m[3]??m[4]]));
     const attrs=new Map(pairs);
     const href=attrs.get('href')||'';
+    const rel=(attrs.get('rel')||'').split(/\s+/);
+    if(attrs.has('data-discovery')){
+      if(attrs.size!==pairs.length||attrs.get('data-discovery')!=='lootbar'||attrs.has('data-outbound')||
+        !href||href!==browseUrl(attrs.get('data-game'))||attrs.has('data-market-url')||
+        !rel.includes('sponsored')||!rel.includes('noopener')||attrs.get('target')!=='_blank'||!attrs.get('data-position'))unsafe++;
+      continue;
+    }
     if(!/lootbar\./i.test(tag)&&attrs.get('data-outbound')!=='lootbar')continue;
-    const g=byUrl.get(href),rel=(attrs.get('rel')||'').split(/\s+/);
+    const deferred=attrs.get('data-market-url'),g=byUrl.get(deferred||href);
+    if(attrs.has('data-market-url')&&(!deferred||attrs.has('href')||g?.slug!=='pubg'||attrs.get('aria-disabled')!=='true')){unsafe++;continue;}
     const offer=g&&offerFor(g,'',now);
     if(attrs.size!==pairs.length||!offer?.enabled||attrs.get('data-game')!==g.slug||
       (strict&&(attrs.get('data-review-until')!==offer.expiresAt||attrs.get('data-excluded')!==offer.excluded.join(',')||

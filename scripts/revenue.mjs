@@ -11,6 +11,13 @@ export const audienceColumns=[...dimensions,'visitors','new_users','affiliate_cl
 // The legacy traffic file has no provider. Never infer it from the game, campaign or ledger.
 export const providerAudienceColumns=[...audienceColumns,'provider','affiliate_impressions'];
 export const orderColumns=[...dimensions,'provider','transaction_key','status','commission_micros'];
+// Device appears in both files. Repeat classification comes only from the seller.
+export const performanceColumns=[...providerAudienceColumns,'device','game_card_impressions','searches','search_outbounds','provider_unique_visitors'];
+export const surfaceColumns=[...performanceColumns,'button_clicks'];
+export const settlementColumns=[...orderColumns,'device','purchase_kind'];
+// Optional seller statement. Buyer counts are provider-level monthly distinct counts,
+// not per-transaction flags. Payouts are actual amounts attributed to each order.
+export const payoutColumns=[...settlementColumns,'payout_micros','payout_period','provider_new_buyers','provider_repeat_buyers'];
 const providers=['buffhub','lootbar','unknown'];
 const lootbarGames=new Set(['genshin-impact','honkai-star-rail','zenless-zone-zero','last-war-survival',
   'pubg','nikke','tiles-survive','wuthering-waves','gossip-harbor-merge-story','sword-of-justice','taka']);
@@ -22,7 +29,7 @@ function currentScope({site,game,provider}){
 }
 const sites=['couponcountdown.com','kingshotdata.kr','tilessurvive.net','unknown'];
 function requireValue(ok,field='schema'){if(!ok)throw Error('Invalid input: '+field);}
-function table(source,columns,extended=null){
+function table(source,...schemas){
   requireValue(typeof source==='string'&&source.length<=16*1024*1024);
   const lines=source.replace(/^\ufeff/,'').replace(/\r?\n$/,'').split(/\r?\n/);
   // Restrict imports to a narrow format, never echo the row or a customer-provided header.
@@ -32,7 +39,7 @@ function table(source,columns,extended=null){
   });
   const header=fields(lines.shift());
   const matches=c=>header.length===c.length&&c.every(k=>header.includes(k));
-  requireValue(matches(columns)||(extended&&matches(extended)),'columns');
+  requireValue(schemas.some(matches),'columns');
   return lines.map(line=>{
     const values=fields(line);
     requireValue(values.length===header.length,'field count');
@@ -44,6 +51,8 @@ function table(source,columns,extended=null){
     requireValue(/^[A-Z]{3}$/.test(row.currency),'currency');
     for(const k of ['game','placement'])requireValue(/^[a-z0-9][a-z0-9_-]{0,70}$/.test(row[k]),k);
     requireValue(/^(?:E\d{2,3}(?:[-_][AB])?|unknown|control)$/.test(row.experiment),'experiment');
+    if(Object.hasOwn(row,'device'))requireValue(['mobile','tablet','desktop','unknown'].includes(row.device),'device');
+    if(Object.hasOwn(row,'purchase_kind'))requireValue(['first','repeat','unknown'].includes(row.purchase_kind),'purchase kind');
     return row;
   });
 }
@@ -64,38 +73,71 @@ const labels=row=>Object.fromEntries(dimensions.map(k=>[k,row[k]]));
 
 // Count provider totals independently of the legacy, all-partner financial cells.
 // An order-only record contributes its observed commission but no traffic denominator.
-function summarizeProviders(rows,includeGame){
+function summarizeProviders(rows,group=''){
   const groups=new Map();
   for(const row of rows){
     // Keep historical or inconsistent assignments out of today's provider totals.
-    const id=[row.period,row.site,row.currency,row.provider,row.scope,includeGame?row.game:''].join('|');
+    const id=[row.period,row.site,row.currency,row.provider,row.scope,group?row[group]:''].join('|');
     if(!groups.has(id))groups.set(id,{period:row.period,site:row.site,currency:row.currency,
-      provider:row.provider,...(includeGame?{game:row.game}:{}),scope:row.scope,coverage:true,
-      segments:0,unmatched:0,affiliateImpressions:0,affiliateClicks:0,approved:0,approvedMicros:0});
+      provider:row.provider,...(group?{[group]:row[group]}:{}),scope:row.scope,coverage:true,
+      segments:0,unmatched:0,affiliateImpressions:0,affiliateClicks:0,approved:0,approvedMicros:0,
+      cardImpressions:0,searches:0,searchOutbounds:0,repeatOrders:0,repeatMicros:0,uniqueVisitors:null,largestSegment:0,
+      buttonClicks:0,firstBuyers:null,repeatBuyers:null,payoutMicros:0,payoutPeriods:new Set()});
     const m=groups.get(id);
     m.segments++;
     if(row.unmatched)m.unmatched++;
     m.coverage=m.coverage&&row.coverage;
-    for(const field of ['affiliateImpressions','affiliateClicks','approved','approvedMicros'])
-      m[field]=sum(m[field],row[field]);
+    // Supplier-level visitors are non-additive. A single monthly count may be repeated
+    // on multiple rows of the same scope but it must agree exactly throughout.
+    if(!group&&row.providerUniqueVisitors!=null){
+      requireValue(m.uniqueVisitors===null||m.uniqueVisitors===row.providerUniqueVisitors,'unique visitors');
+      m.uniqueVisitors=row.providerUniqueVisitors;
+    }
+    m.largestSegment=Math.max(m.largestSegment,row.visitors||0);
+    if(!group)for(const k of ['firstBuyers','repeatBuyers']){
+      if(row[k]==null)continue;
+      requireValue(m[k]===null||m[k]===row[k],'monthly buyers');
+      m[k]=row[k];
+    }
+    for(const month of row.payoutPeriods||[])m.payoutPeriods.add(month);
+    for(const field of ['affiliateImpressions','affiliateClicks','approved','approvedMicros',
+      'cardImpressions','searches','searchOutbounds','repeatOrders','repeatMicros','payoutMicros','buttonClicks'])
+      m[field]=sum(m[field],row[field]??null);
   }
-  return [...groups.values()].map(m=>{
-    const matched=m.coverage&&m.scope==='current';
+  return [...groups.values()].map(({largestSegment,...m})=>{
+    requireValue(m.uniqueVisitors===null||m.uniqueVisitors>=largestSegment,'unique visitors');
+    const matched=m.coverage&&m.scope==='current'&&(!group||!m[group].split(' / ').includes('unknown'));
     const observed=m.coverage||m.approved>0;
+    const firstOrders=matched&&m.repeatOrders!==null?m.approved-m.repeatOrders:null;
+    if(matched){
+      requireValue(m.firstBuyers===null||m.firstBuyers<=(firstOrders??m.approved),'new buyers');
+      requireValue(m.repeatBuyers===null||m.repeatBuyers<=(m.repeatOrders??m.approved),'repeat buyers');
+    }
     return {...m,approved:observed?m.approved:null,approvedMicros:observed?m.approvedMicros:null,
+      firstOrders,firstMicros:matched&&m.repeatMicros!==null&&m.approvedMicros!==null?m.approvedMicros-m.repeatMicros:null,
+      firstBuyers:matched?m.firstBuyers:null,repeatBuyers:matched?m.repeatBuyers:null,
+      payoutMicros:matched?m.payoutMicros:null,
+      payoutPeriods:matched&&m.payoutMicros!==null?[...m.payoutPeriods].sort():null,
       matchedApproved:matched?m.approved:null,matchedApprovedMicros:matched?m.approvedMicros:null,
       clicksPerImpression:ratio(m.affiliateClicks,m.affiliateImpressions),
-      approvedOrdersPerClick:matched?ratio(m.approved,m.affiliateClicks):null};
+      buttonClicksPerImpression:ratio(m.buttonClicks,m.affiliateImpressions),
+      searchOutboundRate:ratio(m.searchOutbounds,m.searches),
+      approvedOrdersPerClick:matched?ratio(m.approved,m.affiliateClicks):null,
+      epcMicros:matched?ratio(m.approvedMicros,m.affiliateClicks):null,
+      affiliatePer1000VisitorsMicros:matched?ratio(m.approvedMicros,m.uniqueVisitors,1000):null,
+      repeatOrders:matched?m.repeatOrders:null,repeatMicros:matched?m.repeatMicros:null,
+      repeatOrderShare:matched?ratio(m.repeatOrders,m.approved):null};
   });
 }
 
 // Local integrity checks do not authenticate the owner or the reporting system.
 // Never mix QA rows with a production export. Legacy CSV-only runs stay unverified.
 export function buildReport(audienceCSV,ordersCSV=null,manifest=null){
-  const audience=table(audienceCSV,audienceColumns,providerAudienceColumns);
+  const audience=table(audienceCSV,audienceColumns,providerAudienceColumns,performanceColumns,surfaceColumns);
   requireValue(audience.length>0,'empty aggregate');
   const providerTraffic=Object.hasOwn(audience[0],'provider');
-  const segmentKey=row=>key(row)+(providerTraffic?'|'+row.provider:'');
+  const hasDevice=Object.hasOwn(audience[0],'device');
+  const segmentKey=row=>key(row)+(providerTraffic?'|'+row.provider:'')+'|'+(row.device||'unknown');
   const supplied=ordersCSV!==null;
   const sha256=value=>createHash('sha256').update(value).digest('hex');
   if(manifest!==null){
@@ -109,7 +151,11 @@ export function buildReport(audienceCSV,ordersCSV=null,manifest=null){
     if(manifest.ads==='unavailable')requireValue(audience.every(r=>r.adsense_micros===''),'ad source');
     if(!supplied)requireValue(audience.every(r=>r.partner_complete==='no'),'ledger coverage');
   }
-  const orders=supplied?table(ordersCSV,orderColumns):[];
+  const orders=supplied?table(ordersCSV,orderColumns,settlementColumns,payoutColumns):[];
+  const classified=Boolean(orders.length&&Object.hasOwn(orders[0],'purchase_kind'));
+  const paidLedger=Boolean(orders.length&&Object.hasOwn(orders[0],'payout_micros'));
+  const repeats=()=>({repeatOrders:classified?0:null,repeatMicros:classified?0:null,
+    firstBuyers:null,repeatBuyers:null,payoutMicros:paidLedger?0:null,payoutPeriods:new Set()});
   const cells=new Map(),unique=new Map(),legacyLedger=new Map();
   let duplicates=0;
   for(const row of audience){
@@ -119,9 +165,16 @@ export function buildReport(audienceCSV,ordersCSV=null,manifest=null){
     const visitors=readInt(row.visitors),newUsers=readInt(row.new_users);
     requireValue(visitors===null||newUsers===null||newUsers<=visitors,'new_users');
     requireValue(['yes','no'].includes(row.partner_complete),'partner_complete');
-    cells.set(k,{...labels(row),provider:row.provider??'unknown',
+    const searches=hasDevice?readInt(row.searches):null,searchOutbounds=hasDevice?readInt(row.search_outbounds):null;
+    const buttonClicks=Object.hasOwn(row,'button_clicks')?readInt(row.button_clicks):null;
+    const affiliateClicks=readInt(row.affiliate_clicks);
+    requireValue(buttonClicks===null||affiliateClicks===null||buttonClicks<=affiliateClicks,'button clicks');
+    requireValue(searchOutbounds===null||searches===null||searchOutbounds<=searches,'search outbounds');
+    cells.set(k,{...labels(row),provider:row.provider??'unknown',device:row.device||'unknown',
+      ...repeats(),searches,searchOutbounds,cardImpressions:hasDevice?readInt(row.game_card_impressions):null,
+      providerUniqueVisitors:hasDevice?readInt(row.provider_unique_visitors):null,
       affiliateImpressions:providerTraffic?readInt(row.affiliate_impressions):null,
-      visitors,newUsers,affiliateClicks:readInt(row.affiliate_clicks),
+      visitors,newUsers,affiliateClicks,buttonClicks,
       adsenseMicros:readInt(row.adsense_micros),operationMicros:readInt(row.operating_cost_micros),
       acquisitionMicros:readInt(row.acquisition_cost_micros),coverage:supplied&&row.partner_complete==='yes',
       approved:0,approvedMicros:0,pending:0,declined:0,refunded:0,unmatched:false});
@@ -133,26 +186,52 @@ export function buildReport(audienceCSV,ordersCSV=null,manifest=null){
     requireValue(/^[a-f0-9]{32,64}$/.test(row.transaction_key),'transaction_key');
     requireValue(['approved','pending','declined','refunded'].includes(row.status),'status');
     const commission=readInt(row.commission_micros);
-    requireValue(row.status!=='approved'||commission!==null,'approved commission');
+    requireValue(paidLedger||row.status!=='approved'||commission!==null,'approved commission');
+    const payout=paidLedger?readInt(row.payout_micros):null;
+    if(paidLedger){
+      requireValue(row.status==='approved'||payout===null,'non-approved payment');
+      requireValue(payout===null||commission===null||payout<=commission,'payment exceeds commission');
+      requireValue(payout>0?/^20\d\d-(?:0[1-9]|1[0-2])$/.test(row.payout_period)&&row.payout_period>=row.period:
+        row.payout_period==='','payment period');
+    }
     const id=row.provider+'|'+row.transaction_key;
-    const signature=[k,row.status,commission].join('|');
+    const signature=[k,row.status,commission,row.purchase_kind,payout,row.payout_period,
+      row.provider_new_buyers,row.provider_repeat_buyers].join('|');
     if(unique.has(id)){
       requireValue(unique.get(id)===signature,'conflicting transaction');
       duplicates++;continue;
     }
     unique.set(id,signature);
     if(!cells.has(k)){
-      cells.set(k,{...labels(row),provider:providerTraffic?row.provider:'unknown',
-        affiliateImpressions:null,visitors:null,newUsers:null,affiliateClicks:null,adsenseMicros:null,
+      cells.set(k,{...labels(row),provider:providerTraffic?row.provider:'unknown',device:row.device||'unknown',
+        ...repeats(),searches:null,searchOutbounds:null,cardImpressions:null,providerUniqueVisitors:null,
+        affiliateImpressions:null,visitors:null,newUsers:null,affiliateClicks:null,buttonClicks:null,adsenseMicros:null,
         operationMicros:null,acquisitionMicros:null,coverage:false,approved:0,approvedMicros:0,
         pending:0,declined:0,refunded:0,unmatched:true});
     }
     const cell=cells.get(k);
     cell[row.status]++;
-    if(row.status==='approved')cell.approvedMicros=sum(cell.approvedMicros,commission);
+    if(paidLedger){
+      for(const [field,column]of [['firstBuyers','provider_new_buyers'],['repeatBuyers','provider_repeat_buyers']]){
+        const count=readInt(row[column]);
+        if(count===null)continue;
+        requireValue(cell[field]===null||cell[field]===count,'inconsistent monthly buyers');
+        cell[field]=count;
+      }
+    }
+    if(row.status==='approved'){
+      cell.approvedMicros=sum(cell.approvedMicros,commission);
+      cell.payoutMicros=sum(cell.payoutMicros,payout);
+      if(payout>0)cell.payoutPeriods.add(row.payout_period);
+      if(row.purchase_kind==='repeat'){
+        cell.repeatOrders=sum(cell.repeatOrders,1);cell.repeatMicros=sum(cell.repeatMicros,commission);
+      }else if(row.purchase_kind!=='first'){
+        cell.repeatOrders=null;cell.repeatMicros=null;
+      }
+    }
     if(!providerTraffic){
       const ledgerKey=k+'|'+row.provider;
-      if(!legacyLedger.has(ledgerKey))legacyLedger.set(ledgerKey,{...labels(row),provider:row.provider,
+      if(!legacyLedger.has(ledgerKey))legacyLedger.set(ledgerKey,{...labels(row),provider:row.provider,device:row.device||'unknown',
         scope:currentScope(row),affiliateClicks:null,affiliateImpressions:null,coverage:false,
         approved:0,approvedMicros:0,unmatched:true});
       if(row.status==='approved'){
@@ -162,11 +241,26 @@ export function buildReport(audienceCSV,ordersCSV=null,manifest=null){
       }
     }
   }
-  const segments=[...cells.values()].map(c=>{
+  // A seller row without a matching device/placement must not turn matching GA4
+  // rows in that same reporting scope into a spurious zero-conversion result.
+  const cohort=c=>[c.period,c.site,c.currency,c.provider,currentScope(c)].join('|');
+  const incomplete=new Set([...cells.values()].filter(c=>c.unmatched).map(cohort));
+  const sourceCells=[...cells.values()];
+  const segments=sourceCells.map(c=>{
+    if(providerTraffic&&incomplete.has(cohort(c)))c.coverage=false;
     const gross=c.coverage?sum(c.adsenseMicros,c.approvedMicros):null;
     const cost=sum(c.operationMicros,c.acquisitionMicros);
     const scope=currentScope(c);
+    const matched=c.coverage&&scope==='current';
     return {...c,scope,clicksPerImpression:ratio(c.affiliateClicks,c.affiliateImpressions),
+      buttonClicksPerImpression:ratio(c.buttonClicks,c.affiliateImpressions),
+      firstBuyers:null,repeatBuyers:null,payoutMicros:matched?c.payoutMicros:null,
+      payoutPeriods:matched&&c.payoutMicros!==null?[...c.payoutPeriods].sort():null,
+      searchOutboundRate:ratio(c.searchOutbounds,c.searches),
+      epcMicros:matched?ratio(c.approvedMicros,c.affiliateClicks):null,
+      affiliatePer1000VisitorsMicros:matched?ratio(c.approvedMicros,c.visitors,1000):null,
+      repeatOrders:matched?c.repeatOrders:null,repeatMicros:matched?c.repeatMicros:null,
+      repeatOrderShare:matched?ratio(c.repeatOrders,c.approved):null,
       approved:supplied?c.approved:null,approvedMicros:supplied?c.approvedMicros:null,
       declined:supplied?c.declined:null,refunded:supplied?c.refunded:null,pending:supplied?c.pending:null,
       revenueMicros:gross,costMicros:cost,netMicros:cost===null||gross===null?null:sum(gross,-cost),
@@ -174,12 +268,16 @@ export function buildReport(audienceCSV,ordersCSV=null,manifest=null){
       acquisitionPerNewUserMicros:ratio(c.acquisitionMicros,c.newUsers),
       approvedOrdersPerClick:c.coverage&&(!providerTraffic||scope==='current')?ratio(c.approved,c.affiliateClicks):null};
   });
-  const providerRows=providerTraffic?segments:[
+  const providerRows=providerTraffic?segments.map((s,i)=>({...s,
+    firstBuyers:sourceCells[i].firstBuyers,repeatBuyers:sourceCells[i].repeatBuyers})):[
     ...segments.filter(r=>!r.unmatched).map(r=>({...r,coverage:false,approved:null,approvedMicros:null})),
     ...legacyLedger.values()
   ];
-  const providerMonthly=summarizeProviders(providerRows,false);
-  const providerGames=summarizeProviders(providerRows,true);
+  const providerMonthly=summarizeProviders(providerRows);
+  const providerGames=summarizeProviders(providerRows,'game');
+  const providerDevices=summarizeProviders(providerRows,'device');
+  const providerCountries=summarizeProviders(providerRows,'country');
+  const providerCountryGames=summarizeProviders(providerRows.map(c=>({...c,countryGame:c.country+' / '+c.game})),'countryGame');
   const monthly=new Map();
   for(const row of segments){
     const id=row.period+'|'+row.currency;
@@ -191,11 +289,14 @@ export function buildReport(audienceCSV,ordersCSV=null,manifest=null){
       m[field]=sum(m[field],row[field]);
   }
   const environment=manifest?.environment??'unverified';
+  const affiliateReady=environment==='production'&&providerTraffic&&supplied&&
+    segments.every(row=>row.coverage&&!row.unmatched&&row.scope==='current'&&row.approvedMicros!==null);
   const reconciliation=environment==='production'&&manifest.ads==='adsense-final'&&
     segments.every(row=>row.coverage&&!row.unmatched&&row.netMicros!==null&&(!providerTraffic||row.scope==='current'));
   return {units:'millionths of segment currency',ordersSupplied:supplied,duplicates,
     environment,localDigestChecked:manifest!==null,sourceAuthenticated:false,
     eligibleForManualReconciliation:reconciliation,providerTraffic,providerMonthly,providerGames,
+    providerDevices,providerCountries,providerCountryGames,eligibleForAffiliateReconciliation:affiliateReady,
     eligibleForProviderReconciliation:reconciliation&&providerTraffic,
     unmatched:segments.filter(r=>r.unmatched).length,segments,monthly:[...monthly.values()]};
 }

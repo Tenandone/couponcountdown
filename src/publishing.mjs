@@ -15,7 +15,7 @@ export function validateSettings(p=plan,c=config){
 validateSettings();
 export const publishing=config;
 export function bucket(l,path){
- if(!path)return ['ko','pt-br'].includes(l)?'E01':['ja','ru','zh-tw'].includes(l)?'E03':'E38';
+ if(!path)return plan.live.length===1&&plan.live[0]==='E01'?'E01':['ko','pt-br'].includes(l)?'E01':['ja','ru','zh-tw'].includes(l)?'E03':'E38';
  if(path==='top-up/')return 'E39';
  if(!path.startsWith('games/'))return '';
  const slug=path.split('/')[1];

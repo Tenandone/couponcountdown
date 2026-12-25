@@ -32,13 +32,13 @@ test('restores the original Measurement ID, loads GA only after consent and init
     assert.equal(f.w.dataLayer.filter(x=>x[0]==='config').length,1);
   }finally{f.dom.window.close();}
 });
-test('outbound, card, sticky and language events preserve destination and dimensions',()=>{
+test('outbound, card and language events preserve destination and dimensions',()=>{
   const f=fixture();try{
     f.click('.hero-actions [data-outbound]');
     f.click('#all-grid [data-slug="tiles-survive"] [data-outbound]');
-    f.click('[data-position="sticky"]');
+    assert.equal(f.d.querySelector('.mobile-sticky'),null);
     f.click('[data-language="ja"]');
-    for(const name of ['tiktok_cta_click','lootbar_click','game_card_click','sticky_cta_click','language_change']){
+    for(const name of ['tiktok_cta_click','lootbar_click','game_card_click','language_change']){
       const event=f.forwarded().find(x=>x[1]===name);assert.ok(event,name);
       const p=event[2];for(const k of ['game','locale','page','cta_position','destination'])assert.ok(k in p,name+':'+k);
       assert.equal(p.locale,'en');assert.equal(p.page,'/en/');assert.equal(p.transport_type,'beacon');
@@ -48,7 +48,7 @@ test('outbound, card, sticky and language events preserve destination and dimens
     assert.equal(tiktok.destination,'https://www.tiktok.com/coin?rc=MNN8WQ8P');
     const lootbar=f.events.find(x=>x.event==='lootbar_click');
     assert.equal(lootbar.game,'tiles-survive');assert.ok(lootbar.destination.includes('/shop/ten/'));
-    assert.equal(f.events.filter(x=>x.event==='outbound_recharge_click').length,3);
+    assert.equal(f.events.filter(x=>x.event==='outbound_recharge_click').length,2);
     assert.equal(f.events.find(x=>x.event==='language_change').target_locale,'ja');
   }finally{f.dom.window.close();}
 });
@@ -57,7 +57,7 @@ test('middle-click counts once; right-click does not count; internal cards do no
     const a=f.d.querySelector('#all-grid [data-slug="tiles-survive"] [data-outbound]');
     a.dispatchEvent(new f.w.MouseEvent('auxclick',{button:1,bubbles:true}));
     a.dispatchEvent(new f.w.MouseEvent('auxclick',{button:2,bubbles:true}));
-    f.click('#all-grid [data-slug="tiles-survive"] h3 a');
+    f.click('#all-grid [data-slug="tiles-survive"] .store-terms');
     assert.equal(f.events.filter(x=>x.event==='outbound_recharge_click').length,1);
     assert.equal(f.events.filter(x=>x.event==='game_card_click').length,2);
     assert.equal(f.events.filter(x=>x.event==='game_card_click').at(-1).interaction,'details');
@@ -76,7 +76,8 @@ test('game search debounces, deduplicates, attributes the game and never sends r
     assert.equal(f.forwarded().filter(x=>x[1]==='game_search').length,1);
     set('clear pending');f.click('[data-reset]');await new Promise(r=>setTimeout(r,400));
     assert.equal(f.forwarded().filter(x=>x[1]==='game_search').length,1);
-    f.click('[data-query]');assert.equal(f.forwarded().filter(x=>x[1]==='game_search').at(-1)[2].cta_position,'quick_pick');
+    assert.equal(f.forwarded().filter(x=>x[1]==='game_search').length,1);
+    assert.equal(input.value,'');
   }finally{f.dom.window.close();}
 });
 test('catalog progressively reveals all 238 products and searches beyond the initial twelve',()=>{
@@ -90,14 +91,14 @@ test('catalog progressively reveals all 238 products and searches beyond the ini
     const input=f.d.querySelector('#game-search');input.value=last;
     input.dispatchEvent(new f.w.Event('input',{bubbles:true}));
     assert.ok([...visible()].some(x=>x.dataset.slug===last));
-    assert.ok(f.d.querySelector('.catalog .link-reason').hidden);
+    assert.ok(f.d.querySelector('.shop-home .home-news').hidden);
   }finally{f.dom.window.close();}
 });
 
 test('WOS remains blocked and Kingshot cannot use an old LootBar recommendation',()=>{
  const f=fixture('yes',['kingshot','whiteout-survival','genshin-impact']);try{
-  assert.equal(f.d.querySelectorAll('.recent-list a').length,1);
-  assert.equal(f.d.querySelector('.recent-list a').dataset.game,'genshin-impact');
+  assert.equal(f.d.querySelectorAll('.recent-list a').length,3);
+  for(const a of f.d.querySelectorAll('.recent-list a'))assert.equal(a.getAttribute('href'),'/en/games/'+a.dataset.game+'/');
   for(const query of ['KingShot','WOS']){const input=f.d.querySelector('#game-search');input.value=query;input.dispatchEvent(new f.w.Event('input',{bubbles:true}));assert.ok(f.d.querySelector('#all-grid .game-card:not([hidden]) '+(query==='WOS'?'[data-maintenance]':'[data-outbound=buffhub]')));}
   const count=f.events.filter(x=>x.event==='outbound_recharge_click').length;
   f.click('#all-grid [data-slug="whiteout-survival"] [data-maintenance]');

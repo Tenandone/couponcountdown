@@ -13,24 +13,42 @@ let experiment='',variant='';
 const keyedLinks=new WeakMap();
 const statusText=new WeakMap();
 function refreshEligibility(){
+  const market=document.querySelector('[data-market-label]');
+  if(market)market.querySelector('span').textContent=region||market.dataset.marketLabel;
   let wait=Infinity;
   for(const link of document.querySelectorAll('a[data-review-until]')){
-    if(!keyedLinks.has(link))keyedLinks.set(link,[link.getAttribute('href'),link.innerHTML]);
+    if(!keyedLinks.has(link))keyedLinks.set(link,[link.dataset.marketUrl||link.getAttribute('href'),link.innerHTML]);
     const [href,html]=keyedLinks.get(link);
     const remaining=Date.parse(link.dataset.reviewUntil)-Date.now();
     const excluded=region&&link.dataset.excluded?.split(',').includes(region);
-    const disabled=!(remaining>0)||excluded;
+    const requireRegion=link.hasAttribute('data-market-url')&&!region;
+    const disabled=!(remaining>0)||excluded||requireRegion;
+    const prompt=link.closest('.store-card, .product, .charge-strip')?.querySelector('.market-prompt');
+    if(prompt)prompt.hidden=!requireRegion;
     if(remaining>0)wait=Math.min(wait,remaining);
     if(disabled){
       link.removeAttribute('href');
       link.setAttribute('aria-disabled','true');
+      if(link.dataset.affinity)continue;
       if(!statusText.has(link))statusText.set(link,link.textContent);
-      link.textContent=excluded?body.dataset.excludedLabel:body.dataset.expiredLabel;
+      if(requireRegion&&remaining>0)link.innerHTML=html;
+      else link.textContent=excluded?body.dataset.excludedLabel:body.dataset.expiredLabel;
     }else if(!link.hasAttribute('href')){
       link.removeAttribute('aria-disabled');
       link.setAttribute('href',href);
       link.innerHTML=html;
     }
+  }
+  for(const block of document.querySelectorAll('.deal-line')){
+    const active=!!block.closest('.store-card')?.querySelector('.topup-action[href]');
+    block.hidden=!active;
+    let shown=false;
+    for(const benefit of block.querySelectorAll('[data-verified-market]')){
+      const left=Date.parse(benefit.dataset.end)-Date.now();
+      benefit.hidden=!active||!region||benefit.dataset.verifiedMarket!==region||!(left>0)||!(Date.parse(benefit.dataset.start)<=Date.now());
+      if(!benefit.hidden){shown=true;wait=Math.min(wait,left);}
+    }
+    block.querySelector('[data-check]').hidden=shown;
   }
   for(const box of document.querySelectorAll('[data-deal]')){
     const excluded=!!region&&box.dataset.excluded?.split(',').includes(region);
@@ -63,6 +81,7 @@ for(const picker of regionOptions){
     region=picker.value;safeStore.set('cc-region',region);
     for(const el of regionOptions)el.value=region;
     scheduleReview();
+    if(search)filter();
     changeCurrency();
     updateClocks();
     refreshImpressions();
@@ -217,7 +236,7 @@ function runExperiment(){
   const target=document.querySelector(selectors[test]);
   if(!target||['E02','E37','E40','E41'].includes(test)&&!document.querySelector('.product [data-outbound][href]'))return;
   if(test==='E02'&&!document.querySelector('.faq'))return;
-  if(test==='E39'&&!document.querySelector('[data-offer-list][href]'))return;
+  if(test==='E39'&&!document.querySelector('[data-offer-list] [data-outbound][href]'))return;
   experiment=test;
   const key='cc-'+test;
   variant=choice||safeStore.get(key);
@@ -225,7 +244,7 @@ function runExperiment(){
   if(variant==='B'){
     if(test==='E01'){
       const catalog=document.querySelector('.catalog'),primary=document.querySelector('.search-zone');
-      if(catalog&&primary){primary.classList.add('shell');target.before(primary);}
+      if(catalog&&primary)target.before(primary);
     }
     if(test==='E02'){
       const faq=document.querySelector('.faq');
@@ -251,45 +270,47 @@ function runExperiment(){
 
 const search=document.querySelector('#game-search');
 const cards=[...document.querySelectorAll('#all-grid .game-card')];
-const indexed=cards.map(el=>({el,text:normalize(el.dataset.search),category:el.dataset.category}));
+const typePicker=/** @type {HTMLSelectElement} */(document.querySelector('[data-kind]'));
+const indexed=cards.map(el=>({el,text:normalize(el.dataset.search),category:el.dataset.category,hasCode:!!el.querySelector('[data-intent=coupon]'),link:el.querySelector('a[data-outbound]')}));
 let category='all';
 let visibleLimit=12;
 function filter(){
   const query=normalize(search.value),parts=query.split(/\s+/).filter(Boolean);let count=0;
-  for(const item of indexed){const match=(category==='all'||item.category===category)&&parts.every(p=>item.text.includes(p));if(match)count++;item.el.hidden=!match||(!query&&count>visibleLimit);}
+  for(const item of indexed){const match=(category==='all'||item.category===category||(category==='coupon'&&item.hasCode)||(category==='available'&&!!item.link?.hasAttribute('href')))&&parts.every(p=>item.text.includes(p));if(match)count++;item.el.hidden=!match||(!query&&count>visibleLimit);}
   const more=document.querySelector('[data-show-more]');if(more)more.hidden=!!query||count<=visibleLimit;
   document.querySelector('#result-count').textContent=body.dataset.results.replace('{count}',String(count));
   document.querySelector('#all-heading').textContent=query?body.dataset.filteredTitle:body.dataset.allTitle;
-  document.querySelector('#popular').hidden=!!query||category!=='all';
-  document.querySelector('.catalog .link-reason').hidden=!!query;
-  document.querySelector('.catalog .tiktok').hidden=!!query||category!=='all';
+  if(typePicker)typePicker.value=['top-up','game-key','gift-card'].includes(category)?category:'';
+  for(const row of document.querySelectorAll('.shop-home .home-news,.shop-home .tiktok'))row.hidden=!!query||category!=='all';
   const recent=document.querySelector('.recent-section');if(recent)recent.hidden=!!query||!recent.querySelector('.recent-list').children.length;
   document.querySelector('.empty').hidden=count!==0;
   document.querySelector('.clear-search').hidden=!search.value;
   document.querySelector('.search-key').hidden=!!search.value;
   for(const b of document.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter===category));
-  for(const a of document.querySelectorAll('#all-grid [data-outbound]'))a.dataset.position=query?'search':'catalog';
+  for(const a of document.querySelectorAll('#all-grid [data-outbound], #all-grid [data-discovery]'))a.dataset.position=query?'search':'catalog';
   if(document.querySelector('.mobile-sticky') && (query||category!=='all'))document.querySelector('.mobile-sticky').hidden=true;
   if(window.IntersectionObserver)queueMicrotask(refreshImpressions);
 }
-let searchTimer,lastSearch='';
+let searchTimer,lastSearch='',pendingSearch=false;
 function recordSearch(position='search'){
   clearTimeout(searchTimer);
   const query=normalize(search.value);
-  if(!query){lastSearch='';return;}
+  if(!query){lastSearch='';pendingSearch=false;return;}
   const key=category+':'+query;
   if(key===lastSearch)return;
   lastSearch=key;
+  pendingSearch=granted();
   const matches=cards.filter(x=>!x.hidden);
   // Do not send arbitrary typed text to Analytics.
-  track('game_search',{...dimensions(),game:matches.length===1?matches[0].dataset.slug:'',cta_position:position,destination:location.origin+location.pathname+'#all-games',result_count:matches.length,query_length:query.length,category});
+  const match=matches.length===1?matches[0]:null;
+  track('game_search',{...dimensions(),game:match?.dataset.slug||'',game_slug:match?.dataset.slug||'unknown',provider:match?.querySelector('[data-outbound][href]')?.dataset.outbound||'unknown',cta_position:position,destination:location.origin+location.pathname+'#all-games',result_count:matches.length,query_length:query.length,category});
 }
 search?.addEventListener('input',()=>{filter();clearTimeout(searchTimer);searchTimer=setTimeout(()=>recordSearch(),350);});
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;visibleLimit=12;filter();}));
+typePicker?.addEventListener('change',()=>{category=typePicker.value||'all';visibleLimit=12;filter();});
 document.querySelector('[data-show-more]')?.addEventListener('click',()=>{visibleLimit+=24;filter();});
 if(search)filter();
-document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{search.value=b.dataset.query;category='all';filter();recordSearch('quick_pick');search.focus();}));
-function clear(){if(!search)return;clearTimeout(searchTimer);lastSearch='';visibleLimit=12;search.value='';category='all';filter();search.focus();}
+function clear(){if(!search)return;clearTimeout(searchTimer);lastSearch='';pendingSearch=false;visibleLimit=12;search.value='';category='all';filter();search.focus();}
 document.querySelector('.clear-search')?.addEventListener('click',clear);document.querySelector('[data-reset]')?.addEventListener('click',clear);
 document.addEventListener('keydown',e=>{if(e.key==='/'&&search&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!(document.activeElement instanceof HTMLElement&&document.activeElement.isContentEditable)){e.preventDefault();search.focus();}if(e.key==='Escape'){document.querySelectorAll('.language[open]').forEach(x=>x.open=false);}});
 document.querySelectorAll('[data-language]').forEach(a=>a.addEventListener('click',()=>{safeStore.set('cc-locale',a.dataset.language);track('language_change',{...dimensions(),game:location.pathname.match(/\/games\/([^/]+)/)?.[1]||'',target_locale:a.dataset.language,cta_position:'language_menu',destination:a.origin+a.pathname});}));
@@ -409,13 +430,38 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener
   }
 }));
 
-function showRecent(){const section=document.querySelector('.recent-section'),list=document.querySelector('.recent-list');if(!section)return;list.replaceChildren();for(const slug of recentSlugs().slice(0,5)){const card=cards.find(x=>x.dataset.slug===slug);if(!card||card.dataset.availability!=='available'||!card.querySelector('a[data-outbound][href]'))continue;const original=card.querySelector('[data-outbound]'),a=/** @type {HTMLAnchorElement} */(original.cloneNode(false)),image=/** @type {HTMLImageElement} */(card.querySelector('img').cloneNode());a.className='';a.dataset.position='recent';image.width=40;image.height=40;a.append(image,document.createTextNode(original.dataset.name+' ↗'));list.append(a);}section.hidden=!list.children.length;}
+function showRecent(){
+ const section=document.querySelector('.recent-section'),list=document.querySelector('.recent-list');
+ if(!section||!list)return;
+ list.replaceChildren();
+ for(const slug of recentSlugs().slice(0,5)){
+   const card=cards.find(x=>x.dataset.slug===slug);
+   const original=card?.querySelector('.code-action');
+   if(!original)continue;
+   const a=/** @type {HTMLAnchorElement} */(original.cloneNode(true));
+   a.textContent=card.querySelector('h3').textContent;a.className='';a.setAttribute('href',a.pathname);a.removeAttribute('data-intent');a.dataset.game=slug;
+   list.append(a);
+ }
+ section.hidden=!!search?.value||category!=='all'||!list.children.length;
+}
+const visited=document.querySelector('[data-game-page]')?.dataset.gamePage;
+if(visited)safeStore.set('cc-recent',[visited,...recentSlugs().filter(x=>x!==visited)].slice(0,5));
 showRecent();
-const primaryCTA=document.querySelector('.hero-actions [data-outbound], .product [data-outbound]');
+window.addEventListener('pageshow',showRecent);
+const primaryCTA=document.querySelector('[data-game-page] .quick-charge [data-outbound]');
 const stickyCTA=document.querySelector('.mobile-sticky');
 if(primaryCTA&&stickyCTA&&'IntersectionObserver' in window){
-  const visibility=new IntersectionObserver(([entry])=>{stickyCTA.hidden=entry.isIntersecting||!entry.boundingClientRect||entry.boundingClientRect.bottom>=0||!!primaryCTA.closest('[hidden]');},{threshold:0});
+  let passed=false,productVisible=false;
+  const visibility=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.target===primaryCTA)passed=!entry.isIntersecting&&entry.boundingClientRect?.bottom<0;
+      else productVisible=entry.isIntersecting;
+    }
+    stickyCTA.hidden=!passed||productVisible;
+  },{threshold:0});
   visibility.observe(primaryCTA);
+  const product=document.querySelector('.product .button[data-outbound]');
+  if(product)visibility.observe(product);
 }
 // The adapter works without a GA account: all events are observable through
 // `cc:analytics`. GA4 forwarding is enabled only with a real ID and consent.
@@ -424,6 +470,47 @@ window.dataLayer=window.dataLayer||[];
 function gtag(...args){if(args.length)window.dataLayer.push(arguments);}
 let analyticsReady=false,view=null,viewSent=false;
 const granted=()=>safeStore.get('cc-consent')==='yes';
+// Count navigation activations, not keystrokes, scrolling, analytics choices or sales.
+// A same-tab handoff contains public routes only, never search terms or identifiers.
+const handoff='cc-home-route';
+let journey;
+function beginJourney(){
+  let pending;
+  try{pending=sessionStorage.getItem(handoff);sessionStorage.removeItem(handoff);}catch{/* storage is optional */}
+  if(!granted())return;
+  if(search)return {steps:0,via:false,arm:'none'};
+  if(!pending||!document.referrer)return;
+  try{
+    const row=JSON.parse(pending),ref=new URL(document.referrer),age=Date.now()-row.at;
+    if(ref.origin!==location.origin||ref.pathname!==row.from||location.pathname!==row.to||
+       !(age>=0&&age<60000)||!Number.isInteger(row.steps)||row.steps<1||row.steps>25||
+       !/^(?:none|E(?:01|03|38)_[AB])$/.test(row.arm))return;
+    return {steps:row.steps,via:true,arm:row.arm};
+  }catch{return;}
+}
+function homeArm(){
+  return search&&experiment?experiment+'_'+variant:journey.arm;
+}
+function countNavigation(event,a){
+  if(!journey||!granted()||event.type!=='click'||event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
+  if(!a){
+    if(event.target.closest('#game-search,[data-kind],[data-region],[data-filter],[data-show-more],[data-reset],.clear-search'))journey.steps++;
+    return;
+  }
+  if(!a.hasAttribute('href')||a.origin!==location.origin||a.dataset.outbound||a.hasAttribute('download')||a.target&&a.target!=='_self')return;
+  if(a.pathname===location.pathname){
+    if(['#games','#all-games','#codes','#offers','#compare','#events'].includes(a.hash))journey.steps++;
+    return;
+  }
+  if(!a.pathname.startsWith('/'+locale+'/')||!/^\/[a-z0-9-]+\/(?:games\/[a-z0-9-]+|guides|events|top-up)\/$/.test(a.pathname))return;
+  const row={from:location.pathname,to:a.pathname,at:Date.now(),steps:Math.min(journey.steps+1,25),arm:homeArm()};
+  try{sessionStorage.setItem(handoff,JSON.stringify(row));}catch{/* no inferred route without the handoff */}
+}
+function homeRoute(){
+  if(!journey||!granted())return {};
+  const path=journey.via?'via_page':search?.value.trim()?'search':journey.steps?'browse':'direct';
+  return {home_path:path,home_steps:journey.steps>=24?'25+':String(journey.steps+1)};
+}
 function forward(name,params){
   gtag('event',name,{...params,transport_type:'beacon'});
 }
@@ -466,6 +553,21 @@ function observeImpressions(){
   if(!granted()||document.hidden||!('IntersectionObserver' in window))return;
   impressionObserver??=new IntersectionObserver(entries=>{
     for(const {target:a,isIntersecting,intersectionRatio} of entries){
+      if(a instanceof HTMLElement&&a.classList.contains('store-card')){
+        clearTimeout(timers.get(a));timers.delete(a);
+        if(!isIntersecting||intersectionRatio<0.5||!granted()||document.hidden)continue;
+        const game=a.dataset.slug,pos=a.querySelector('.store-actions [data-position]')?.dataset.position||'catalog';
+        const key=['card',pos,game].join('|');
+        if(impressed.has(key))continue;
+        timers.set(a,setTimeout(()=>{
+          timers.delete(a);
+          if(impressed.has(key)||!a.isConnected||a.closest('[hidden]')||document.hidden||!granted())return;
+          impressed.add(key);
+          const provider=a.querySelector('.topup-action[href]')?.dataset.outbound||'unknown';
+          track('game_card_impression',{...dimensions(),game,game_slug:game,provider,cta_position:pos});
+        },1000));
+        continue;
+      }
       if(!(a instanceof HTMLAnchorElement))continue;
       clearTimeout(timers.get(a));
       timers.delete(a);
@@ -481,7 +583,7 @@ function observeImpressions(){
       },1000));
     }
   },{threshold:0.5});
-  for(const a of document.querySelectorAll('[data-outbound]'))impressionObserver.observe(a);
+  for(const a of document.querySelectorAll('.store-card,[data-outbound]:not([data-affinity])'))if(!a.hasAttribute('data-discovery'))impressionObserver.observe(a);
 }
 function refreshImpressions(){
   stopImpressions();
@@ -513,6 +615,7 @@ function contentViews(){
 }
 document.addEventListener('visibilitychange',()=>{if(granted()&&!document.hidden)contentViews();});
 function syncConsent(){
+  if(!granted()||!journey)journey=beginJourney();
   if(granted()){
     window['ga-disable-'+body.dataset.ga]=false;
     if(analyticsReady)gtag('consent','update',{analytics_storage:'granted'});
@@ -523,6 +626,7 @@ function syncConsent(){
     observeImpressions();
   }else{
     stopImpressions();
+    pendingSearch=false;lastSearch='';clearTimeout(searchTimer);
     contentObserver?.disconnect();
     if(analyticsReady){
       window['ga-disable-'+body.dataset.ga]=true;
@@ -539,7 +643,7 @@ function syncConsent(){
 }
 const consent=document.querySelector('.consent');
 if(consent&&body.dataset.ga&&!safeStore.get('cc-consent'))consent.hidden=false;
-document.querySelectorAll('[data-analytics-settings]').forEach(b=>b.addEventListener('click',()=>{if(consent)consent.hidden=false;}));
+document.querySelectorAll('[data-analytics-settings]').forEach(b=>b.addEventListener('click',()=>{if(consent){consent.hidden=false;if(getComputedStyle(consent).position==='static')consent.scrollIntoView?.({block:'nearest'});}}));
 document.querySelectorAll('[data-consent]').forEach(b=>b.addEventListener('click',()=>{
   safeStore.set('cc-consent',b.dataset.consent);
   if(consent)consent.hidden=true;
@@ -550,17 +654,27 @@ document.addEventListener('visibilitychange',refreshImpressions);
 window.addEventListener('pagehide',stopImpressions);
 window.addEventListener('pageshow',refreshImpressions);
 syncConsent();
-function dimensions(){return{locale,game:document.querySelector('[data-game-page]')?.dataset.gamePage||'',account_market:region||'unspecified',experiment_id:experiment||'none',variant:variant||'none',device:matchMedia('(max-width: 650px)').matches?'mobile':matchMedia('(max-width: 1100px)').matches?'tablet':'desktop',page:location.pathname};}
+function dimensions(){return{locale,game:document.querySelector('[data-game-page]')?.dataset.gamePage||'',account_market:region||'unspecified',experiment_id:experiment||'none',variant:variant||'none',...(journey&&granted()?{home_experiment:homeArm()}:{}),device:typeof matchMedia!=='function'?'unknown':matchMedia('(max-width: 650px)').matches?'mobile':matchMedia('(max-width: 1100px)').matches?'tablet':'desktop',page:location.pathname};}
 function click(event){
   if(event.type==='auxclick'&&event.button!==1)return;
-  const a=event.target.closest('a');if(!a)return;
+  const a=event.target.closest('a');
+  if(!a){countNavigation(event,a);return;}
   if(a.hasAttribute('data-review-until')){
     refreshEligibility();
     if(!a.hasAttribute('href')){event.preventDefault();return;}
   }
+  // The card names the starting point only. The destination is a generic catalogue.
+  if(a.hasAttribute('data-discovery')){
+    if(granted()&&a.dataset.discovery==='lootbar'&&a.hasAttribute('href')&&a.protocol==='https:'&&a.dataset.game){
+      track('lootbar_catalog_click',{...dimensions(),...homeRoute(),provider:'lootbar',game:a.dataset.game,
+        game_slug:a.dataset.game,cta_position:a.dataset.position||'catalog',interaction:'catalog_search'});
+    }
+    return;
+  }
+  countNavigation(event,a);
   if(a.dataset.pick)track('recommendation_click',{...dimensions(),game:a.dataset.pick});
-  if(a.hasAttribute('data-offer-list'))track('product_select',{...dimensions(),provider:'lootbar',game:a.pathname.split('/')[3]});
-  if(a.hash==='#offers')track('product_intent',{...dimensions(),game:a.pathname.split('/')[3],provider:a.dataset.partner||'lootbar',cta_position:a.dataset.position||'internal'});
+  if(a.closest('[data-offer-list]')&&a.dataset.outbound&&a.hasAttribute('href'))track('product_select',{...dimensions(),provider:a.dataset.outbound,game:a.dataset.game});
+  if(a.hash==='#offers')track('product_intent',{...dimensions(),game:a.pathname.split('/')[3],provider:a.dataset.partner||a.closest('.store-card')?.querySelector('[data-outbound]')?.dataset.outbound||'lootbar',cta_position:a.dataset.position||'internal'});
   if(a.hasAttribute('data-event-link')||a.pathname?.endsWith('/events/'))track('event_open',{...dimensions(),cta_position:a.hasAttribute('data-event-link')?'calendar':'navigation'});
   if(a.dataset.resource==='partner'||['kingshotdata.kr','tilessurvive.net'].includes(a.hostname)){
     track('guide_site_click',{...dimensions(),target_host:a.hostname,cta_position:a.dataset.resource||'contact'});
@@ -581,20 +695,32 @@ function click(event){
   }
   const card=a.closest('.game-card'),game=a.dataset.game||card?.dataset.slug||'';
   const params={...dimensions(),game:game||'tiktok-coins',cta_position:a.dataset.position||card?.querySelector('[data-outbound]')?.dataset.position||'card',destination:a.href};
-  if(card)track('game_card_click',{...params,provider:a.dataset.outbound||'internal',interaction:a.dataset.outbound?'recharge':'details'});
+  if(card){
+    const intent=['coupon','guide'].includes(a.dataset.intent)?a.dataset.intent:'details';
+    if(!a.dataset.outbound&&intent==='coupon')track('coupon_intent',{...dimensions(),game,game_slug:game,cta_position:params.cta_position});
+    track('game_card_click',{...params,game_slug:game,provider:a.dataset.outbound||'internal',interaction:a.dataset.outbound?'recharge':intent});
+  }
   if(!a.dataset.outbound||!a.hasAttribute('href'))return;
   if(game){safeStore.set('cc-recent',[game,...recentSlugs().filter(x=>x!==game)].slice(0,5));showRecent();observeImpressions();}
-  const outbound={...params,provider:a.dataset.outbound,game_name:a.dataset.name||'TikTok Coins',game_slug:game||'tiktok-coins',link_url:a.href};
+  const outbound={...params,...homeRoute(),provider:a.dataset.outbound,entry_surface:a.dataset.affinity||'button',game_name:a.dataset.name||'TikTok Coins',game_slug:game||'tiktok-coins',link_url:a.href};
   const clickNames={tiktok:'tiktok_cta_click',lootbar:'lootbar_click',buffhub:'buffhub_click'};
   if(!Object.hasOwn(clickNames,a.dataset.outbound))return;
   track(clickNames[a.dataset.outbound],outbound);
+  if(a.dataset.outbound!=='tiktok'&&outbound.entry_surface==='button')track('recharge_button_click',outbound);
   if(a.dataset.position?.includes('sticky'))track('sticky_cta_click',outbound);
   // Common outbound intent only. Provider clicks are a breakdown, never a completed order.
   track('outbound_recharge_click',outbound);
+  if(search?.value.trim()&&card?.closest('#all-grid')&&granted()){
+    recordSearch();
+    if(pendingSearch){
+      pendingSearch=false;
+      track('search_recharge_outbound',outbound);
+    }
+  }
 }
 document.addEventListener('click',click);document.addEventListener('auxclick',click);
 if(body.dataset.marketPage)track('market_page_view',{...dimensions(),asset:body.dataset.marketPage,source_section:'markets'});
-else if(!body.dataset.root)track('hub_view',dimensions());
+else track('hub_view',dimensions());
 if(search&&document.modelContext?.registerTool){
   const lifecycle=new AbortController();
   try{Promise.resolve(document.modelContext.registerTool({
@@ -602,7 +728,7 @@ if(search&&document.modelContext?.registerTool){
     description:'Filter the visible catalog by name or alias and return up to 20 direct product links. Does not navigate or purchase.',
     inputSchema:{type:'object',properties:{query:{type:'string',maxLength:256}},required:['query'],additionalProperties:false},
     annotations:{readOnlyHint:false,untrustedContentHint:false},
-    execute(input){if(!input||typeof input.query!=='string'||input.query.length>256||Object.keys(input).some(k=>k!=='query'))throw new Error('Expected query string, at most 256 characters.');search.value=input.query;category='all';filter();recordSearch('assistant_search');const matches=cards.filter(x=>!x.hidden);return{count:matches.length,locale,results:matches.slice(0,20).map(x=>{const a=x.querySelector('[data-outbound], [data-maintenance], [data-restricted]');return{slug:x.dataset.slug,name:a.dataset.name,status:x.dataset.availability,provider:a.dataset.outbound||null,conditions:x.querySelector('.partner-card small')?.textContent||null,rechargeUrl:a.dataset.outbound&&a.hasAttribute('href')?a.getAttribute('href'):null};})};}
+    execute(input){if(!input||typeof input.query!=='string'||input.query.length>256||Object.keys(input).some(k=>k!=='query'))throw new Error('Expected query string, at most 256 characters.');search.value=input.query;category='all';filter();recordSearch('assistant_search');const matches=cards.filter(x=>!x.hidden);return{count:matches.length,locale,results:matches.slice(0,20).map(x=>{const a=x.querySelector('.store-actions [data-outbound], [data-maintenance], [data-discovery]');return{slug:x.dataset.slug,name:a.dataset.name,status:x.dataset.availability,provider:a.dataset.outbound||null,conditions:x.querySelector('.card-risk')?.textContent||null,rechargeUrl:a.dataset.outbound&&a.hasAttribute('href')?a.getAttribute('href'):null};})};}
   },{signal:lifecycle.signal})).catch(()=>{});}catch{}
   addEventListener('pagehide',()=>lifecycle.abort(),{once:true});
 }

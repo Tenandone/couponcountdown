@@ -12,8 +12,5 @@ const notes={
 export function reviewDetails(l,g){
  const row=policy.products[g.slug],t=notes[l];
  if(row?.state!=='review')return '';
- const tags=(row.indexLanguages||'').split('|').filter(k=>policy.publicDiscovery.languages.includes(k));
- const lang=new Intl.DisplayNames([l],{type:'language'});
- const list=tags.length?t[0]+' · '+tags.map(k=>lang.of(k)).join(' / '):t[1];
- return `<p>${t[g.category==='top-up'?2:g.category==='game-key'?4:3]}</p><p class="byline">LootBar · ${policy.publicDiscovery.checkedAt} · ${list}</p>`;
+ return `<p>${t[g.category==='top-up'?2:g.category==='game-key'?4:3]}</p>`;
 }

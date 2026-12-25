@@ -56,9 +56,9 @@ function date(l,s,withTime=false){
  return esc(new Intl.DateTimeFormat(locales[l].tag,format).format(new Date(s)))+(withTime?' UTC':'');
 }
 function validQuote(q,now,promo){
- if(!q||!q.pair||q.approvedForDisplay!==true||!iso(q.reviewedAt)||Object.keys(q).length!==4)return false;
+ if(!Number.isFinite(now)||!q||!q.pair||q.approvedForDisplay!==true||!iso(q.reviewedAt)||Object.keys(q).length!==4)return false;
  const b=q.pair.lootbar;
- if(!b||typeof b.country!=='string'||book.countryReferences[b.country]!==b.currency||
+ if(!b||typeof b.country!=='string'||book.countryReferences[b.country]!==b.currency||/[0-9]{9,}/.test(b.sku)||
    !['pack','credits'].includes(b.unit)||['pubg','wuthering-waves'].includes(b.slug))return false;
  const current=offerFor(b.slug,b.country,now);
  if(!current.enabled||q.source!==current.source||Date.parse(q.reviewedAt)>now||
@@ -66,9 +66,14 @@ function validQuote(q,now,promo){
    Date.parse(b.validUntil)>Date.parse(current.expiresAt))return false;
  if(b.code&&!(promo?.show===true&&promo.status==='verified'&&promo.name==='luckup'))return false;
  try{
-   compareQuotes(q.pair,now);
+   const comparison=compareQuotes(q.pair,now);
+   const a=q.pair.official;
+   // A coupon's nominal value is not a saving when taxes and fees erase it.
+   if(b.code&&comparison.differenceMicros<=0)return false;
+   if(Date.parse(a.validUntil)<Date.parse(b.validUntil))return false;
    const digits=new Intl.NumberFormat('en',{style:'currency',currency:b.currency}).resolvedOptions().maximumFractionDigits;
-   return [b.payableMicros,b.discountMicros].every(n=>n<=1000000000000000&&n%(10**(6-digits))===0);
+   return [a,b].every(row=>['priceMicros','taxMicros','feeMicros','discountMicros','payableMicros']
+     .every(k=>row[k]<=1000000000000000&&row[k]%(10**(6-digits))===0));
  }catch{return false}
 }
 export function checkedQuotes(records=book.verifiedQuotes,now=Date.now(),promo=policy.promoCode){
@@ -77,11 +82,34 @@ export function checkedQuotes(records=book.verifiedQuotes,now=Date.now(),promo=p
  if(new Set(keys).size!==keys.length)throw Error('conflicting-deal-evidence');
  return records.map(q=>q.pair.lootbar);
 }
-function quote(l,b){
+const savingsLabels=['총액 기준 절감','Net savings','総額の節約','總額節省','Ahorro neto','Ahorro neto','Economia líquida','Экономия с учётом сборов'];
+function parts(l,b){
  const t=labels[l],amount=n=>esc(new Intl.NumberFormat(locales[l].tag,{style:'currency',currency:b.currency,currencyDisplay:'code'}).format(n/1000000));
  const method=t[10+['card','wallet','bank','carrier','voucher'].indexOf(b.payment)];
  const group=t[15+['standard','new','returning'].indexOf(b.audience)];
  const units=local(b.unit==='pack'?'팩|packs|パック|包|paquetes|lotes|pacotes|наб.':'크레딧|credits|クレジット|點|créditos|créditos|créditos|кред.',l);
+ return {t,amount,method,group,units};
+}
+// The home page must match the active account market and enabled CTA before revealing a row.
+export function cardBenefits(l,slug,now=Date.now(),records=book.verifiedQuotes,promo=policy.promoCode){
+ if(!localeOrder.includes(l)||!records?.length)return '';
+ try{
+  const quotes=checkedQuotes(records,now,promo);
+  return records.map((q,i)=>{
+   const b=quotes[i];
+   if(b.slug!==slug)return '';
+   const saving=q.pair.official.payableMicros-b.payableMicros;
+   if(saving<=0)return '';
+   const {t,amount,method,group,units}=parts(l,b);
+   const label=savingsLabels[languages.indexOf(l)];
+   const terms=[b.sku,b.quantity+' '+units,b.server,method,group,b.code].filter(Boolean).map(esc).join(' · ');
+   return '<span hidden data-verified-market="'+b.country+'" data-end="'+b.validUntil+'" data-start="'+q.reviewedAt+'">'+
+     '<strong>'+b.country+' · '+label+' '+amount(saving)+'</strong> '+terms+' · '+t[8]+' '+date(l,b.validUntil,true)+'</span>';
+  }).join('');
+ }catch{return '';}
+}
+function quote(l,b){
+ const {t,amount,method,group,units}=parts(l,b);
  const code=b.code?'<p>'+t[18]+' '+amount(b.discountMicros)+' · <code>'+esc(b.code)+'</code> <button type="button" data-deal-copy="'+esc(b.code)+'" data-copied="'+t[6]+'">'+t[5]+'</button></p>':'';
  return '<div hidden data-deal-offer data-country="'+b.country+'" data-until="'+b.validUntil+'"><p>'+esc(b.sku)+' · '+esc(b.server)+' · '+t[9]+' '+b.quantity+' '+units+'</p><p>'+method+' · '+group+'</p><strong>'+t[7]+' '+amount(b.payableMicros)+'</strong> <small>'+t[19]+'</small>'+code+'<p>LootBar · '+date(l,b.capturedAt,true)+' · '+t[8]+' '+date(l,b.validUntil,true)+'</p></div>';
 }

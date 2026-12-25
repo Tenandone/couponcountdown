@@ -1,4 +1,5 @@
 // Routing exceptions are a separate policy. They must never enable a LootBar listing.
+import ui from '../data/home-ux.json' with {type:'json'};
 import registry from '../data/partners.json' with {type:'json'};
 import messages from '../data/buffhub-copy.json' with {type:'json'};
 import {locales,localeOrder} from './locales.mjs';
@@ -28,14 +29,14 @@ for(const [slug,entry] of Object.entries(registry.games)){
 }
 export function partnerJump(l,slug,position){
   const p=partnerFor(slug);if(!p)return '';
-  return `<a class="partner-jump" data-partner="${p.provider}" data-position="${position}" href="/${l}/games/${p.slug}/#offers">${escape(p.labels[l].short)} →</a>`;
+  return `<a class="partner-jump" data-partner="${p.provider}" data-position="${position}" href="/${l}/games/${p.slug}/#offers">${escape(p.name+' · '+ui[l].conditions)} →</a>`;
 }
 export function partnerPanel(l,g,position){
   const p=partnerFor(g?.slug);if(!p)return '';
   const c=p.labels[l],t=locales[l],card=position==='catalog',detail=position==='detail_hero';
   if(!['catalog','detail_hero','topup'].includes(position))throw Error('Unapproved partner placement');
   const name=g.names?.[l]||g.names?.en||g.name;
-  const link=`<a class="button partner-cta" href="${escape(p.url)}" target="_blank" rel="sponsored noopener noreferrer" data-outbound="${p.provider}" data-position="${position}" data-game="${p.slug}" data-name="${escape(name)}">${escape(card?c.short:c.button)} <span aria-hidden="true">↗</span></a>`;
+  const link=`<a class="button partner-cta" href="${escape(p.url)}" target="_blank" rel="sponsored noopener noreferrer" data-outbound="${p.provider}" data-position="${position}" data-game="${p.slug}" data-name="${escape(name)}">${escape(card?c.short:ui[l].buy+' · '+p.name)} <span aria-hidden="true">↗</span></a>`;
   const label=`<span class="ad-label">${escape(t.adLabel)}</span>`;
   if(card)return `<div class="partner-card"><span>${label} · ${escape(p.name)}</span><small>${escape(c.caution)}</small><small>${escape(c.fee)}</small>${link}</div>`;
   const aliases=escape([g.slug,g.name,...Object.values(g.names||{}),...(g.aliases||[])].join(' '));
