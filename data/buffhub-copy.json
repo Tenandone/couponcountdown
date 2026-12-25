@@ -1,0 +1,82 @@
+{
+  "ko": {
+    "title": "킹샷 패키지 · BuffHub",
+    "button": "BuffHub에서 상품·조건 확인",
+    "short": "BuffHub 상품 확인",
+    "summary": "BuffHub는 킹샷 모바일 글로벌 서버용 게임 내 패키지를 금액대별로 안내합니다. Google 또는 Facebook 연동 계정이 대상이며 Apple ID는 지원하지 않는다고 명시합니다.",
+    "terms": "수동 처리 시 비밀번호나 인증 코드를 요구할 수 있습니다. 제3자에게 공유하지 마세요. 계정 국가와 서버, 패키지 구성, 현지 결제수단과 최종 금액을 확인하세요. 취소·환불에는 제한이 있으며 잘못 고른 상품은 일반적으로 환불되지 않습니다.",
+    "disclosure": "BuffHub는 독립된 외부 서비스입니다. 이 링크를 통해 결제하면 사이트 운영자가 제휴 수수료를 받을 수 있습니다.",
+    "caution": "Google 또는 Facebook 연동 필요 · Apple ID 불가. 비밀번호·인증 코드를 공유하지 마세요.",
+    "fee": "외부 결제 시 제휴 수수료를 받을 수 있습니다."
+  },
+  "en": {
+    "title": "Kingshot packs on BuffHub",
+    "button": "View packs and terms on BuffHub",
+    "short": "BuffHub packs",
+    "summary": "BuffHub lists in-game packs by price tier for Kingshot on the mobile Global server. It lists Google and Facebook as supported sign-in options and excludes Apple ID.",
+    "terms": "Manual processing may involve a request for your password or verification code. Never share either with a third party. Check your account country, server, pack contents, local payment options and final price. Cancellations and refunds are restricted. Packs selected by mistake are generally non-refundable.",
+    "disclosure": "BuffHub is an independent external service. The operator of this site may earn an affiliate commission if you pay through this link.",
+    "caution": "Google or Facebook required. No Apple ID. Never share passwords or verification codes.",
+    "fee": "We may earn a commission on purchases made on BuffHub."
+  },
+  "ja": {
+    "title": "キングショットのパック · BuffHub",
+    "button": "BuffHubで商品と条件を確認",
+    "short": "BuffHubで確認",
+    "summary": "BuffHubでは、キングショットのモバイル版グローバルサーバー向けに、ゲーム内パックを価格帯別に掲載しています。GoogleまたはFacebookとの連携が必要で、Apple IDには対応していないとの案内です。",
+    "terms": "手動処理でパスワードや認証コードを求められても、第三者には教えないでください。アカウントの国、サーバー、パックの中身、現地の決済方法と支払総額をご確認ください。キャンセルや返金には制限があり、選択を誤った場合は原則として返金されません。",
+    "disclosure": "BuffHubは独立した外部サービスです。このリンク経由で決済すると、当サイトの運営者が紹介手数料を受け取る場合があります。",
+    "caution": "GoogleかFacebookとの連携が必要です。Apple IDは非対応。パスワードや認証コードは共有しないでください。",
+    "fee": "外部サイトでの購入により紹介料を受け取る場合があります。"
+  },
+  "zh-tw": {
+    "title": "Kingshot 遊戲禮包 · BuffHub",
+    "button": "前往 BuffHub 查看商品與條件",
+    "short": "查看 BuffHub 禮包",
+    "summary": "BuffHub 按價格列出 Kingshot 手機版全球伺服器的遊戲禮包。頁面說明帳號須綁定 Google 或 Facebook，目前不支援 Apple ID。",
+    "terms": "人工處理時可能會要求提供密碼或驗證碼，請勿向第三方透露。請核對帳號所屬國家、伺服器、禮包內容、當地付款方式和應付總額。取消訂單與退款均有限制，選錯禮包通常無法退款。",
+    "disclosure": "BuffHub 是獨立的外部服務。若您透過此連結付款，本站營運者可能會收到聯盟行銷佣金。",
+    "caution": "須綁定 Google 或 Facebook，不支援 Apple ID。請勿分享密碼或驗證碼。",
+    "fee": "在外部網站購買時，本站可能獲得佣金。"
+  },
+  "es-419": {
+    "title": "Paquetes de Kingshot en BuffHub",
+    "button": "Ver paquetes y condiciones en BuffHub",
+    "short": "Ver BuffHub",
+    "summary": "BuffHub muestra paquetes de Kingshot por rango de precio para el servidor global de la versión móvil. Según la página, la cuenta debe estar vinculada a Google o Facebook. No admite Apple ID.",
+    "terms": "Durante la gestión manual podrían pedirte la contraseña o el código de verificación. No los compartas con terceros. Revisa el país de tu cuenta, el servidor, el contenido del paquete, los métodos de pago locales y el total a pagar. Hay restricciones para cancelar o pedir un reembolso. Por lo general, si eliges el paquete equivocado, no hay reembolso.",
+    "disclosure": "BuffHub es un servicio externo independiente. Si pagas a través de este enlace, el operador del sitio puede recibir una comisión de afiliado.",
+    "caution": "Se requiere Google o Facebook. No se admite Apple ID. No compartas contraseñas ni códigos de verificación.",
+    "fee": "Podemos recibir una comisión por tus compras en BuffHub."
+  },
+  "es-es": {
+    "title": "Packs de Kingshot en BuffHub",
+    "button": "Consultar packs y condiciones en BuffHub",
+    "short": "Ver BuffHub",
+    "summary": "BuffHub agrupa por precio los packs de Kingshot para el servidor global de la versión para móviles. Indica que la cuenta debe estar vinculada a Google o Facebook y que no admite Apple ID.",
+    "terms": "En la tramitación manual podrían pedirte la contraseña o el código de verificación. No los facilites a terceros. Comprueba el país de la cuenta, el servidor, el contenido del pack, las formas de pago disponibles en tu zona y el importe final. Las cancelaciones y los reembolsos están sujetos a restricciones. Por lo general, no se reembolsan los packs elegidos por error.",
+    "disclosure": "BuffHub es un servicio externo independiente. Si realizas el pago desde este enlace, el responsable de esta web puede recibir una comisión por afiliación.",
+    "caution": "Necesitas Google o Facebook. Apple ID no es compatible. No compartas contraseñas ni códigos de verificación.",
+    "fee": "Podemos recibir una comisión por tus compras en BuffHub."
+  },
+  "pt-br": {
+    "title": "Pacotes de Kingshot na BuffHub",
+    "button": "Ver pacotes e condições na BuffHub",
+    "short": "Ver BuffHub",
+    "summary": "A BuffHub lista pacotes de Kingshot por faixa de preço para o servidor global da versão para celular. Segundo a página, a conta precisa estar vinculada ao Google ou ao Facebook. O Apple ID não é aceito.",
+    "terms": "No atendimento manual, podem pedir sua senha ou seu código de verificação. Não compartilhe esses dados com terceiros. Confira o país da conta, o servidor, o conteúdo do pacote, as formas de pagamento locais e o valor final. Há restrições para cancelamentos e reembolsos. Em geral, a escolha do pacote errado não dá direito a reembolso.",
+    "disclosure": "A BuffHub é um serviço externo independente. Se você pagar por este link, o responsável pelo site poderá receber uma comissão de afiliado.",
+    "caution": "É preciso ter Google ou Facebook. Apple ID não é aceito. Não compartilhe senhas nem códigos de verificação.",
+    "fee": "Podemos receber uma comissão por compras na BuffHub."
+  },
+  "ru": {
+    "title": "Наборы Kingshot на BuffHub",
+    "button": "Посмотреть наборы и условия на BuffHub",
+    "short": "На BuffHub",
+    "summary": "На BuffHub игровые наборы Kingshot для глобального сервера мобильной версии сгруппированы по цене. По данным сервиса, нужна привязка к Google или Facebook. Вход через Apple ID не поддерживается.",
+    "terms": "При ручной обработке могут запросить пароль или код подтверждения. Не передавайте их третьим лицам. Проверьте страну учётной записи, сервер, состав набора, доступные в стране способы оплаты и итоговую сумму. Возможности отмены заказа и возврата средств ограничены. За ошибочно выбранный набор деньги обычно не возвращают.",
+    "disclosure": "BuffHub — независимый сторонний сервис. При оплате по этой ссылке владелец сайта может получить партнёрскую комиссию.",
+    "caution": "Нужен Google или Facebook. Apple ID не подходит. Не сообщайте пароли и коды подтверждения.",
+    "fee": "Мы можем получить комиссию за покупки на BuffHub."
+  }
+}

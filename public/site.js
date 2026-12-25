@@ -114,7 +114,7 @@ const offerSearch=document.querySelector('[data-offer-search]');
 offerSearch?.addEventListener('input',()=>{
   const parts=normalize(offerSearch.value).split(/\s+/);
   let count=0;
-  for(const link of document.querySelectorAll('[data-offer-list]')){
+  for(const link of document.querySelectorAll('[data-offer-list], [data-partner-list]')){
     link.hidden=!parts.every(x=>normalize(link.dataset.alias||link.textContent).includes(x));
     if(!link.hidden)count++;
   }
@@ -503,10 +503,13 @@ function contentViews(){
     for(const {target,isIntersecting} of entries){
       if(!isIntersecting||!granted()||document.hidden)continue;
       if(target.matches('[data-events]'))once('event_view');
-      if(target.matches('[data-deal]')&&document.querySelector('.product [data-outbound][href]'))once('topup_product_view');
+      if(target.matches('[data-deal], [data-partner-panel]')){
+        const link=target.closest('.product')?.querySelector('a[data-outbound][href]');
+        if(link instanceof HTMLAnchorElement)once('topup_product_view',{provider:link.dataset.outbound,game:link.dataset.game,game_slug:link.dataset.game,cta_position:link.dataset.position});
+      }
     }
   });
-  for(const elem of document.querySelectorAll('[data-events], [data-deal]'))contentObserver.observe(elem);
+  for(const elem of document.querySelectorAll('[data-events], [data-deal], [data-partner-panel]'))contentObserver.observe(elem);
 }
 document.addEventListener('visibilitychange',()=>{if(granted()&&!document.hidden)contentViews();});
 function syncConsent(){
@@ -556,8 +559,8 @@ function click(event){
     if(!a.hasAttribute('href')){event.preventDefault();return;}
   }
   if(a.dataset.pick)track('recommendation_click',{...dimensions(),game:a.dataset.pick});
-  if(a.hasAttribute('data-offer-list'))track('product_select',{...dimensions(),game:a.pathname.split('/')[3]});
-  if(a.hash==='#offers')track('product_intent',{...dimensions(),game:a.pathname.split('/')[3]});
+  if(a.hasAttribute('data-offer-list'))track('product_select',{...dimensions(),provider:'lootbar',game:a.pathname.split('/')[3]});
+  if(a.hash==='#offers')track('product_intent',{...dimensions(),game:a.pathname.split('/')[3],provider:a.dataset.partner||'lootbar',cta_position:a.dataset.position||'internal'});
   if(a.hasAttribute('data-event-link')||a.pathname?.endsWith('/events/'))track('event_open',{...dimensions(),cta_position:a.hasAttribute('data-event-link')?'calendar':'navigation'});
   if(a.dataset.resource==='partner'||['kingshotdata.kr','tilessurvive.net'].includes(a.hostname)){
     track('guide_site_click',{...dimensions(),target_host:a.hostname,cta_position:a.dataset.resource||'contact'});
@@ -578,13 +581,15 @@ function click(event){
   }
   const card=a.closest('.game-card'),game=a.dataset.game||card?.dataset.slug||'';
   const params={...dimensions(),game:game||'tiktok-coins',cta_position:a.dataset.position||card?.querySelector('[data-outbound]')?.dataset.position||'card',destination:a.href};
-  if(card)track('game_card_click',{...params,interaction:a.dataset.outbound?'recharge':'details'});
+  if(card)track('game_card_click',{...params,provider:a.dataset.outbound||'internal',interaction:a.dataset.outbound?'recharge':'details'});
   if(!a.dataset.outbound||!a.hasAttribute('href'))return;
   if(game){safeStore.set('cc-recent',[game,...recentSlugs().filter(x=>x!==game)].slice(0,5));showRecent();observeImpressions();}
   const outbound={...params,provider:a.dataset.outbound,game_name:a.dataset.name||'TikTok Coins',game_slug:game||'tiktok-coins',link_url:a.href};
-  track(a.dataset.outbound==='tiktok'?'tiktok_cta_click':'lootbar_click',outbound);
+  const clickNames={tiktok:'tiktok_cta_click',lootbar:'lootbar_click',buffhub:'buffhub_click'};
+  if(!Object.hasOwn(clickNames,a.dataset.outbound))return;
+  track(clickNames[a.dataset.outbound],outbound);
   if(a.dataset.position?.includes('sticky'))track('sticky_cta_click',outbound);
-  // One canonical conversion per outbound activation. Other events are diagnostics.
+  // Common outbound intent only. Provider clicks are a breakdown, never a completed order.
   track('outbound_recharge_click',outbound);
 }
 document.addEventListener('click',click);document.addEventListener('auxclick',click);
@@ -597,7 +602,7 @@ if(search&&document.modelContext?.registerTool){
     description:'Filter the visible catalog by name or alias and return up to 20 direct product links. Does not navigate or purchase.',
     inputSchema:{type:'object',properties:{query:{type:'string',maxLength:256}},required:['query'],additionalProperties:false},
     annotations:{readOnlyHint:false,untrustedContentHint:false},
-    execute(input){if(!input||typeof input.query!=='string'||input.query.length>256||Object.keys(input).some(k=>k!=='query'))throw new Error('Expected query string, at most 256 characters.');search.value=input.query;category='all';filter();recordSearch('assistant_search');const matches=cards.filter(x=>!x.hidden);return{count:matches.length,locale,results:matches.slice(0,20).map(x=>{const a=x.querySelector('[data-outbound], [data-maintenance], [data-restricted]');return{slug:x.dataset.slug,name:a.dataset.name,status:x.dataset.availability,rechargeUrl:a.dataset.outbound&&a.hasAttribute('href')?a.getAttribute('href'):null};})};}
+    execute(input){if(!input||typeof input.query!=='string'||input.query.length>256||Object.keys(input).some(k=>k!=='query'))throw new Error('Expected query string, at most 256 characters.');search.value=input.query;category='all';filter();recordSearch('assistant_search');const matches=cards.filter(x=>!x.hidden);return{count:matches.length,locale,results:matches.slice(0,20).map(x=>{const a=x.querySelector('[data-outbound], [data-maintenance], [data-restricted]');return{slug:x.dataset.slug,name:a.dataset.name,status:x.dataset.availability,provider:a.dataset.outbound||null,conditions:x.querySelector('.partner-card small')?.textContent||null,rechargeUrl:a.dataset.outbound&&a.hasAttribute('href')?a.getAttribute('href'):null};})};}
   },{signal:lifecycle.signal})).catch(()=>{});}catch{}
   addEventListener('pagehide',()=>lifecycle.abort(),{once:true});
 }

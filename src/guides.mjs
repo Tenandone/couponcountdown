@@ -1,3 +1,4 @@
+import {partnerJump} from './partners.mjs';
 import {reminder} from './reminders.mjs';
 import {form,winter,tilesSchedule} from './support.mjs';
 import approvedRecords from '../data/approvals.json' with {type:'json'};
@@ -86,7 +87,7 @@ export function guide(l,slug,now=Date.now()) {
       <code>${c.code}</code><span>${[...c.countries,...c.servers].join(' / ')}</span><small>${network[l].checked} · ${c.checkedAt}</small><button data-copy="${c.code}">${t.copy}</button><span role="status"></span>
       <time datetime="${c.end}">${stamp(c.end,l)}</time><span class="timer"></span>${link(c.source,t.source)}</article>`).join('')}
     ${expired.length?`<details><summary>${t.history} (${expired.length})</summary><p>${t.archiveNote}</p>${expired.map(code=>`<code>${code}</code>`).join(' ')}</details>`:''}
-    ${helpLink(l,'report_code',slug,['arc-raiders','crimson-desert'].includes(slug)?t.help:t.report)}</section>${schedule(l,slug,now)}`;
+    ${helpLink(l,'report_code',slug,['arc-raiders','crimson-desert'].includes(slug)?t.help:t.report)}${partnerJump(l,slug,'codes')}</section>${schedule(l,slug,now)}`;
 }
 
 export function interactionLabels(l){

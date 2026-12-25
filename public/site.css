@@ -364,3 +364,25 @@ html[data-theme=dark] .language-landing .language-options .preferred{color:#1034
 .cost-memory button:disabled{cursor:default;color:var(--muted)}
 .worksheet{margin-block:18px;overflow-wrap:anywhere}
 .worksheet a{text-decoration:underline;text-underline-offset:3px;color:var(--green)}
+
+/* Partner notices use the existing site palette and stay next to the outbound link. */
+.partner-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--green);font-size:14px;padding:6px 0;line-height:1.4}
+.spotlight>a.partner-jump{color:#d6ffb9;font-size:15px;letter-spacing:0;gap:6px;line-height:1.45}
+.partner-jump:hover{text-decoration:underline;text-underline-offset:3px}
+.guide .partner-jump{margin-inline-start:14px}
+.directory-item:has(.partner-jump)>div{flex-wrap:wrap;gap:8px}
+.partner-panel{border:1px solid var(--line);padding:clamp(16px,3vw,28px);margin-block:18px;line-height:1.65;overflow-wrap:anywhere}
+.partner-panel h2{margin:0 0 10px;letter-spacing:-.025em}
+.partner-panel p{margin:8px 0}
+.partner-panel .partner-terms{border-inline-start:3px solid var(--green);padding-inline-start:12px;color:var(--ink);font-size:15px}
+.partner-panel small,.partner-card small{color:var(--muted);font-size:13px;line-height:1.55}
+.partner-panel .disclosure{display:block;font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 14px}
+.partner-panel .ad-label{margin-inline-end:5px}
+.partner-card{display:grid;gap:8px;overflow-wrap:anywhere;min-width:0;max-width:100%;font-size:13px}
+.partner-cta.button{white-space:normal;text-align:center;min-height:46px;line-height:1.4;overflow-wrap:anywhere;height:auto;padding:10px 9px;max-width:100%}
+.partner-card .partner-cta.button{font-size:13px;justify-content:center}
+.partner-panel .partner-cta.button{background:#075d49;color:#fff;border:1px solid #075d49}
+.partner-panel .partner-cta.button:hover{background:#064536}
+.partner-panel[hidden]{display:none}
+@media(max-width:850px){.product.partner-panel{grid-template-columns:minmax(0,1fr);gap:16px}.partner-panel .partner-cta.button{width:100%}}
+@media(max-width:480px){.guide .partner-jump{margin-inline-start:0;width:100%}.partner-card small{font-size:12px}}

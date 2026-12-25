@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "providers": {
+    "buffhub": {
+      "name": "BuffHub",
+      "origin": "https://buffhub.com",
+      "attribution": "aff_short"
+    }
+  },
+  "games": {
+    "kingshot": {
+      "provider": "buffhub",
+      "state": "conditions",
+      "url": "https://buffhub.com/top-up/kingshot.html?aff_short=kingshot",
+      "checkedAt": "2026-12-25",
+      "terms": "https://buffhub.com/doc/terms-of-service.html",
+      "refund": "https://buffhub.com/doc/return-policy.html"
+    },
+    "whiteout-survival": {
+      "state": "blocked",
+      "reason": "awaiting-dedicated-referral"
+    }
+  }
+}

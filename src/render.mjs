@@ -1,3 +1,4 @@
+import {partnerFor,partnerPanel,partnerJump} from './partners.mjs';
 import {worksheet} from './worksheet.mjs';
 import {latest,cookies,deviceTime,compare,desk} from './growth.mjs';
 import {publishing,campaign} from './publishing.mjs';
@@ -47,17 +48,18 @@ function gameMenu(l,games){
       const g=games.find(x=>x.slug===slug);
       return g?`<a href="${route(l,g)}" data-guide="${slug}"><img src="${g.smallImage}" width="58" height="58" alt=""><strong>${escape(gameName(g,l))}</strong><span aria-hidden="true">→</span></a>`:'';
     }).join('')}</div>
-    <div class="spotlight" ${events?'':'hidden'}><a href="/${l}/games/kingshot/"><img src="${games.find(g=>g.slug==='kingshot')?.localImage||'/icons/icon-192.png'}" width="156" height="156" alt="">${escape(gameName(games.find(g=>g.slug==='kingshot')||{name:'Kingshot'},l))} →</a>${events}</div>
+    <div class="spotlight" ${events?'':'hidden'}><a href="/${l}/games/kingshot/"><img src="${games.find(g=>g.slug==='kingshot')?.localImage||'/icons/icon-192.png'}" width="156" height="156" alt="">${escape(gameName(games.find(g=>g.slug==='kingshot')||{name:'Kingshot'},l))} →</a>${events}${partnerJump(l,'kingshot','home_event')}</div>
   </section>`;
 }
 export function header(l,g){const t=locales[l];return `<a class="skip" href="#main">${t.skip}</a><header class="header shell"><a class="brand" href="/${l}/" aria-label="Coupon Countdown ${t.home}"><span class="brand-mark">${bolt}</span><span>coupon<span class="brand-light">countdown</span></span></a><nav aria-label="${t.games}">${helpLink(l,'header','','Discord')}<a class="nav-games" href="/${l}/#games" aria-label="${t.search}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>${t.games}</span></a><details class="language"><summary><span aria-hidden="true">◎</span> ${t.label} <span aria-hidden="true">⌄</span></summary><div class="language-menu">${localeOrder.filter(k=>locales[k]).map(k=>`<a href="${route(k,g)}" lang="${locales[k].tag}" hreflang="${hreflang(k)}" data-language="${k}" ${k===l?'aria-current="true"':''}>${locales[k].label}</a>`).join('')}</div></details><button type="button" class="theme-button" data-theme-toggle aria-label="${network[l].mode}">◐</button></nav></header>`;}
 function card(g,l,pos){
   const t=locales[l],name=gameName(g,l),hasGuide=guideSlugs.includes(g.slug);
   const info=hasGuide?`<a class="guide-shortcut" href="${route(l,g)}#codes">${copy[l].codes} →</a>`:'';
+  const partner=partnerFor(g.slug);
   const meta=!eligible(g)?'':status(g,l).state==='restricted'?t.detail:adLabel(l)+' LootBar';
   const action=pos==='related'?(info||`<a class="guide-shortcut" href="${route(l,g)}">${t.detail} →</a>`):
-    info+`<p>${meta}</p>`+productCTA(g,l,g.category==='top-up'?network[l].check:t.buy,pos);
-  return `<article class="game-card" data-slug="${g.slug}" data-category="${g.category}" data-availability="${!eligible(g)?'maintenance':status(g,l).state==='restricted'?'restricted':'available'}" data-search="${escape([name,g.name,g.slug,...Object.values(g.names||{}),...(g.aliases||[])].join(' '))}"><a class="game-art" href="${route(l,g)}" tabindex="-1" aria-hidden="true"><img src="${g.localImage}" srcset="${g.smallImage} 160w, ${g.localImage} 320w" sizes="(max-width: 650px) 45vw, (max-width: 1100px) 23vw, 190px" alt="" width="320" height="320" loading="lazy" decoding="async"></a><div class="game-body"><h3><a href="${route(l,g)}">${escape(name)}</a></h3>${action}</div></article>`;}
+    partner?info+partnerPanel(l,g,'catalog'):info+`<p>${meta}</p>`+productCTA(g,l,g.category==='top-up'?network[l].check:t.buy,pos);
+  return `<article class="game-card" data-slug="${g.slug}" data-category="${g.category}" data-availability="${partner?'conditions':!eligible(g)?'maintenance':status(g,l).state==='restricted'?'restricted':'available'}" data-search="${escape([name,g.name,g.slug,...Object.values(g.names||{}),...(g.aliases||[])].join(' '))}"><a class="game-art" href="${route(l,g)}" tabindex="-1" aria-hidden="true"><img src="${g.localImage}" srcset="${g.smallImage} 160w, ${g.localImage} 320w" sizes="(max-width: 650px) 45vw, (max-width: 1100px) 23vw, 190px" alt="" width="320" height="320" loading="lazy" decoding="async"></a><div class="game-body"><h3><a href="${route(l,g)}">${escape(name)}</a></h3>${action}</div></article>`;}
 function linkReason(t){return `<aside class="link-reason"><h2>${t.whyTitle}</h2><p>${t.whyText}<br>${t.whyReturn}</p></aside>`;}
 function faq(t,items){return `<section class="faq shell"><div><span class="section-kicker">FAQ</span><h2>${t.faq}</h2></div><div>${items.map(([q,a])=>`<details><summary>${escape(q)}<span aria-hidden="true">+</span></summary><p>${escape(a)}</p></details>`).join('')}</div></section>`;}
 export function footer(l){const t=locales[l];return `<footer class="shell">${viewCounter(l)}${links(l,['guides','events','top-up','about','terms'],'footer-nav')}<div class="footer-top"><a class="brand" href="/${l}/">${bolt}<span>couponcountdown</span></a><span>${t.footer}</span></div><p>${t.affiliate}</p><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} Coupon Countdown</span>${helpLink(l,'footer','',copy[l].help+' · SLG NEXUS')}<a href="/${l}/markets/">${marketCopy[l].title}</a><a href="/${l}/privacy/">${t.privacy}</a><button class="text-button" data-analytics-settings>${t.settings}</button></div></footer><aside class="consent" hidden><p>${t.consent}</p><button data-consent="yes">${t.allow}</button><button data-consent="no">${t.decline}</button></aside>`;}
@@ -73,6 +75,7 @@ function ld(data){return `<script type="application/ld+json">${JSON.stringify(da
 export function home(l,games,origin,assets,ga){const t=locales[l];const popular=['kingshot','genshin-impact','whiteout-survival','last-war-survival','tiles-survive','honkai-star-rail'].map(slug=>games.find(g=>g.slug===slug)).filter(g=>g&&eligible(g));return head(l,t.title,t.description,'',origin,assets,{ga})+header(l)+`<main id="main">${gameMenu(l,games)}${latest(l,games,(g,x)=>escape(gameName(g,x)))}<section class="catalog shell" id="games"><div class="search-zone"><div class="search-top"><div><h2>${t.search}</h2></div><span class="catalog-total">${games.length} ${t.countLabel}</span></div><div class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.7"/></svg><input type="search" id="game-search" autocomplete="off" placeholder="${t.placeholder}" aria-label="${t.search}" aria-controls="all-grid"><button class="clear-search" hidden aria-label="${t.clear}">×</button><span class="search-key" aria-hidden="true">/</span></div><div class="inline-choices">${regionPicker(l)}<a href="/${l}/guides/#saved">${network[l].saved} →</a></div><div class="quick-picks"><span>${t.suggested}</span>${popular.slice(0,4).map(g=>`<button data-query="${escape(gameName(g,l))}">${escape(gameName(g,l))}</button>`).join('')}</div></div><section id="popular"><p class="disclosure">${adLabel(l)} ${t.affiliate}</p><div class="section-heading"><div><h2>${t.popular}</h2></div><a href="#all-games">${t.all} <span aria-hidden="true">↓</span></a></div><div class="game-grid popular-grid">${popular.map(g=>card(g,l,'popular')).join('')}</div></section><section class="recent-section" hidden><h2>${t.recent}</h2><p class="disclosure">${adLabel(l)} ${t.affiliate}</p><div class="recent-list"></div></section><section class="tiktok" aria-labelledby="tiktok-heading"><div class="tiktok-content">${adLabel(l)}<h2 id="tiktok-heading">${t.tiktok}</h2><p class="saving">${t.save}</p><div class="hero-actions">${outbound(TIKTOK,t.rechargeTikTok,'tiktok','hero')}</div><p class="offer-note">${t.offerNote}</p></div><div class="hero-service" aria-hidden="true"><span class="coin-symbol">♪</span><span>TikTok</span></div></section>${linkReason(t)}<section id="all-games"><p class="disclosure">${adLabel(l)} ${t.affiliate}</p><div class="section-heading"><h2 id="all-heading">${t.all}</h2><span id="result-count" role="status" aria-live="polite">${games.length} ${t.countLabel}</span></div><div class="filters" role="group" aria-label="${t.games}">${[['all',t.allTab],['top-up',t.topups],['game-key',t.keys],['gift-card',t.gifts]].map(([v,n])=>`<button data-filter="${v}" aria-pressed="${v==='all'}">${n}</button>`).join('')}</div><div class="game-grid" id="all-grid">${catalogOrder(games).map(g=>card(g,l,'catalog')).join('')}</div><button class="show-more" data-show-more hidden>${t.showMore}</button><div class="empty" hidden><h3>${t.noResults}</h3><button data-reset>${t.clear}</button>${helpLink(l,'request_game','',copy[l].help)}</div></section></section>${faq(t,t.faqItems)}</main>${footer(l)}${publishing.placement==='inline'?'':sticky(l)}${ld({'@context':'https://schema.org','@type':'WebSite',name:'Coupon Countdown',url:origin+'/'+l+'/',inLanguage:t.tag})}</body></html>`;}
 export function detail(l,g,games,origin,assets,ga){
   const t=locales[l],c=copy[l],name=gameName(g,l),over=g.content?.[l]||{},offer=status(g,l);
+  const partner=partnerFor(g.slug);
   const blocked=!eligible(g), restricted=offer.state==='restricted', hasGuide=guideSlugs.includes(g.slug);
   const top=g.category==='top-up', key=g.category==='game-key';
   const offerTitle=fill(top?t.gameTitle:key?t.keyTitle:t.giftTitle,name);
@@ -94,16 +97,16 @@ export function detail(l,g,games,origin,assets,ga){
         <div><span class="kicker">${hasGuide?'COUPON COUNTDOWN':t[top?'topups':key?'keys':'gifts']}</span>
         <h1>${escape(heading)}</h1>${hasGuide?saveButton(g.slug,l):''}${helpLink(l,'game',g.slug,c.community+' · SLG NEXUS')}</div>
       </section>
-      ${(!blocked||hasGuide)?`<div class="fast-path">${hasGuide?`<a href="#codes">${c.codes}</a>`:''}${!blocked?`<a href="#offers">${network[l].check} ↓</a>`:''}<a href="#compare">${network[l].compare} ↓</a></div>`:''}
+      ${(!blocked||hasGuide)?`<div class="fast-path">${hasGuide?`<a href="#codes">${c.codes}</a>`:''}${partner?partnerJump(l,g.slug,'detail_nav'):!blocked?`<a href="#offers">${network[l].check} ↓</a>`:''}<a href="#compare">${network[l].compare} ↓</a></div>`:''}
       ${hasGuide?reviewGame(l,g.slug):''}
       ${guide(l,g.slug)}
       ${hasGuide?sourcesPanel(l,g.slug):''}
-      <section id="offers" class="product">
+      ${partner?partnerPanel(l,g,'detail_hero'):`<section id="offers" class="product">
         <div><h2>${blocked?offer.label:escape(offerTitle)}</h2><p class="product-intro">${escape(intro)}</p>
         ${reviewDetails(l,g)}${detailsFor(l,g)}${deal(l,g)}${blocked?'':`<p class="disclosure">${adLabel(l)} ${t.affiliate}</p>`}</div>
         <div>${productCTA(g,l,over.cta||(top?network[l].check:t.buy),'detail_hero')}
           ${blocked?'':`<p class="product-note">${t.onLootbar} ${arrow}</p>`}</div>
-      </section>
+      </section>`}
       ${blocked&&!hasGuide?worksheet(l,g):''}
       <details class="cost-tools"><summary>${network[l].compare} · ${escape(name)}</summary>${desk(l,g.slug)}</details>
       ${blocked?'':linkReason(t)}
@@ -137,6 +140,7 @@ export function extraPage(l,key,games,origin,assets,ga) {
  if(key==='events'){
    html=Object.entries(guideSources).filter(([,game])=>'events' in game&&game.events?.length).map(([slug])=>
      `<div class="event-group"><a href="/${l}/games/${slug}/#events" data-event-link>${escape(gameName(games.find(g=>g.slug===slug)||editorial[slug],l))} →</a>
+     ${partnerJump(l,slug,'calendar')}
      ${schedule(l,slug).replace('id="events"','id="events-'+slug+'"')}<a download href="/events/${slug}.ics">${t.remind} ↓</a> · ${remindLink(l,slug)}</div>`).join('');
    html+=links(l,['guides','top-up']);
  }
@@ -146,6 +150,7 @@ export function extraPage(l,key,games,origin,assets,ga) {
    ${compare(l)}<section id="choose-game"><h2>${t.check}</h2><p>${locales[l].affiliate}</p>
    <label class="offer-filter">${locales[l].search}<input type="search" data-offer-search autocomplete="off"></label>
    <p data-offer-empty role="status" hidden>${locales[l].noResults}</p>
+   ${games.filter(g=>partnerFor(g.slug)).map(g=>partnerPanel(l,g,'topup')).join('')}
    <div class="offer-list">${available.map(g=>`<a data-offer-list data-alias="${escape([g.slug,g.name,...Object.values(g.names||{}),...(g.aliases||[])].join(' '))}" data-excluded="${offerFor(g).excluded.join(',')}" data-review-until="${offerFor(g).expiresAt}" href="${route(l,g)}#offers"><img src="${g.smallImage}" loading="lazy" alt="" width="36" height="36">${escape(gameName(g,l))} →</a>`).join('')}</div></section>`;
  }
  if(key==='terms'||key==='about')html=`<p>${key==='about'?t.editorial:t.termsBody}</p><h2>${c.help}</h2><p>${c.request}</p>

@@ -33,7 +33,7 @@ for(const [id,path] of Object.entries(cases))test('Consent, stable selection, di
   assert.deepEqual(f.seen('experiment_view').map(x=>x.experiment_id+'_'+x.variant).join(','),id+'_B');
   if(path.includes('/games/'))assert.equal(f.seen('game_detail_view').length,1);
   if(id==='E40')assert.equal(f.seen('topup_product_view').length,1);
-  if(id==='E22')assert.equal(f.seen('topup_product_view').length,0);
+  if(id==='E22')assert.equal(f.seen('topup_product_view')[0].provider,'buffhub');
   if(id==='E38')assert.equal(f.s('[data-pick]').dataset.pick,'sword-of-justice');
   if(id==='E39')assert.equal(f.s('#choose-game').nextElementSibling.id,'compare');
  }finally{f.close();}

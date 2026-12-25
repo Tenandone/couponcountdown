@@ -94,13 +94,13 @@ test('catalog progressively reveals all 238 products and searches beyond the ini
   }finally{f.dom.window.close();}
 });
 
-test('maintenance games stay searchable but never appear in recent recommendations or emit recharge events',()=>{
+test('WOS remains blocked and Kingshot cannot use an old LootBar recommendation',()=>{
  const f=fixture('yes',['kingshot','whiteout-survival','genshin-impact']);try{
   assert.equal(f.d.querySelectorAll('.recent-list a').length,1);
   assert.equal(f.d.querySelector('.recent-list a').dataset.game,'genshin-impact');
-  for(const query of ['KingShot','WOS']){const input=f.d.querySelector('#game-search');input.value=query;input.dispatchEvent(new f.w.Event('input',{bubbles:true}));assert.ok(f.d.querySelector('#all-grid .game-card:not([hidden]) [data-maintenance]'));}
+  for(const query of ['KingShot','WOS']){const input=f.d.querySelector('#game-search');input.value=query;input.dispatchEvent(new f.w.Event('input',{bubbles:true}));assert.ok(f.d.querySelector('#all-grid .game-card:not([hidden]) '+(query==='WOS'?'[data-maintenance]':'[data-outbound=buffhub]')));}
   const count=f.events.filter(x=>x.event==='outbound_recharge_click').length;
-  f.click('#all-grid [data-slug="kingshot"] [data-maintenance]');
+  f.click('#all-grid [data-slug="whiteout-survival"] [data-maintenance]');
   assert.equal(f.events.filter(x=>x.event==='outbound_recharge_click').length,count);
  }finally{f.dom.window.close();}
 });

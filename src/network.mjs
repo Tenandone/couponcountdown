@@ -1,3 +1,4 @@
+import {partnerJump} from './partners.mjs';
 import {costCheck} from './reminders.mjs';
 import {network} from './network-copy.mjs';
 import {locales,localeOrder} from './locales.mjs';
@@ -58,7 +59,7 @@ export function listing(l,games,slugs=articles,controls=true){
  const name=nameFor(slug,l,games),g=games.find(x=>x.slug===slug),text=editorial[slug]?.text[l];
  return `<article class="directory-item" data-entry="${e(slug)}" data-lookup="${e([name,slug,...Object.values(g?.names||{}),...(g?.aliases||[])].join(' '))}">
  <a href="/${l}/games/${e(slug)}/" class="entry-heading">${g?`<img width="54" height="54" loading="lazy" src="${e(g.smallImage)}" alt="">`:`<span class="monogram" aria-hidden="true">${e(name.split(' ').map(x=>x[0]).slice(0,2).join(''))}</span>`}<strong>${e(name)}</strong></a>
- ${text?`<p>${e(text.about)}</p>`:''}<div><a class="guide-shortcut" href="/${l}/games/${e(slug)}/#${text?'codes':'offers'}">${text?(['arc-raiders','crimson-desert'].includes(slug)?t.details:copy[l].codes):t.check} →</a>${controls?saveButton(slug,l):''}</div></article>`;
+ ${text?`<p>${e(text.about)}</p>`:''}<div><a class="guide-shortcut" href="/${l}/games/${e(slug)}/#${text?'codes':'offers'}">${text?(['arc-raiders','crimson-desert'].includes(slug)?t.details:copy[l].codes):t.check} →</a>${partnerJump(l,slug,'guides')}${controls?saveButton(slug,l):''}</div></article>`;
  }).join('')}</div><p data-empty-guides hidden>${locales[l].noResults}</p></section>`;
 }
 export function calculator(l){

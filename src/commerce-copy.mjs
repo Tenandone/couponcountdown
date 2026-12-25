@@ -33,7 +33,7 @@ export const commerceCopy = {
     faqItems: [
       [
         "상품 링크는 어디로 연결되나요?",
-        "코인 링크는 TikTok, 상품 링크는 LootBar로 연결됩니다. 계정에 따라 구매할 수 없는 상품도 있습니다."
+        "코인은 TikTok, 킹샷 패키지는 BuffHub, 그 외 연결 가능한 상품은 LootBar에서 조건을 확인하세요. 계정에 따라 구매할 수 없는 상품도 있습니다."
       ],
       [
         "할인이 보장되나요?",
@@ -92,7 +92,7 @@ export const commerceCopy = {
     faqItems: [
       [
         "Where do the links go?",
-        "Coin links open TikTok. Product links open LootBar. Some products may be unavailable for your account."
+        "Coin links open TikTok. Kingshot packs link to BuffHub. Other linked products open LootBar. Some products may be unavailable for your account."
       ],
       [
         "Is there a guaranteed discount?",
@@ -151,7 +151,7 @@ export const commerceCopy = {
     faqItems: [
       [
         "リンク先はどこですか？",
-        "コインはTikTok、商品はLootBarへのリンクです。アカウントによっては購入できない場合があります。"
+        "コインはTikTok、キングショットのパックはBuffHub、その他の対象商品はLootBarに移動します。アカウントによっては購入できない場合があります。"
       ],
       [
         "必ず割引されますか？",
@@ -210,7 +210,7 @@ export const commerceCopy = {
     faqItems: [
       [
         "商品連結會前往哪裡？",
-        "金幣連結會前往 TikTok，商品連結則前往 LootBar。部分商品可能不適用於您的帳號。"
+        "金幣連結會前往 TikTok，Kingshot 禮包連結會前往 BuffHub，其餘有提供連結的商品則前往 LootBar。部分商品可能不適用於您的帳號。"
       ],
       [
         "一定有折扣嗎？",
@@ -269,7 +269,7 @@ export const commerceCopy = {
     faqItems: [
       [
         "¿A dónde llevan los enlaces?",
-        "Los enlaces de monedas van a TikTok y los de productos a LootBar. Es posible que algunos productos no estén disponibles para tu cuenta."
+        "Los enlaces de monedas llevan a TikTok, los de paquetes de Kingshot a BuffHub y los demás enlaces de productos a LootBar. Es posible que algunos productos no estén disponibles para tu cuenta."
       ],
       [
         "¿Hay un descuento garantizado?",
@@ -328,7 +328,7 @@ export const commerceCopy = {
     faqItems: [
       [
         "¿A dónde llevan los enlaces?",
-        "Los enlaces de monedas van a TikTok y los de productos a LootBar. Es posible que algunos productos no estén disponibles para tu cuenta."
+        "Los enlaces de monedas llevan a TikTok, los de paquetes de Kingshot a BuffHub y los demás enlaces de productos a LootBar. Es posible que algunos productos no estén disponibles para tu cuenta."
       ],
       [
         "¿Está garantizado el descuento?",
@@ -387,7 +387,7 @@ export const commerceCopy = {
     faqItems: [
       [
         "Aonde os links levam?",
-        "Os links de moedas abrem o TikTok e os de produtos abrem a LootBar. Alguns produtos podem estar indisponíveis para sua conta."
+        "Os links de moedas abrem o TikTok, os de pacotes de Kingshot abrem a BuffHub e os dos demais produtos disponíveis para consulta abrem a LootBar. Alguns produtos podem estar indisponíveis para sua conta."
       ],
       [
         "O desconto é garantido?",
@@ -446,7 +446,7 @@ export const commerceCopy = {
     faqItems: [
       [
         "Куда ведут ссылки?",
-        "Ссылки на монеты открывают TikTok, а ссылки на товары ведут на LootBar. Некоторые товары могут быть недоступны для вашего аккаунта."
+        "Ссылки на монеты ведут в TikTok, на наборы Kingshot — в BuffHub, а на остальные товары с активной ссылкой — в LootBar. Некоторые товары могут быть недоступны для вашего аккаунта."
       ],
       [
         "Скидка гарантирована?",

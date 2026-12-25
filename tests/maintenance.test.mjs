@@ -84,7 +84,7 @@ test('blocked products remain searchable without purchase links or contradictory
     wrap(listing, doc => {
       const slugs = [...doc.querySelectorAll('#all-grid .game-card')].map(x => x.dataset.slug);
       assert.deepEqual(slugs, catalogOrder(games).map(g => g.slug), locale);
-      for (const slug of blocked) {
+      for (const slug of blocked.filter(x=>x!=='kingshot')) {
         const card = doc.querySelector(`#all-grid [data-slug="${slug}"]`);
         assert.equal(doc.querySelector(`#popular [data-slug="${slug}"]`), null);
         assert.equal(card.querySelector('[data-maintenance]').textContent.trim(), availability(slug, locale).label);
@@ -96,7 +96,7 @@ test('blocked products remain searchable without purchase links or contradictory
       assert.equal(pubg.querySelector('a[data-restricted]').getAttribute('href'), `/${locale}/games/pubg/`);
       assert.ok(!listing.includes(game('pubg').url));
     });
-    for (const slug of blocked) {
+    for (const slug of blocked.filter(x=>x!=='kingshot')) {
       const product = game(slug);
       const offer = availability(product, locale);
       const html = detail(locale, product, games, origin, assets, '');
@@ -156,7 +156,8 @@ test('saved recent items and assistant search cannot bypass product eligibility'
       const {results} = await tool.execute({query:slug});
       const result = results.find(x => x.slug === slug);
       assert.ok(result, slug);
-      assert.equal(result.rechargeUrl, null, slug);
+      assert.equal(result.rechargeUrl,slug==='kingshot'?'https://buffhub.com/top-up/kingshot.html?aff_short=kingshot':null,slug);
+      if(slug==='kingshot'){assert.equal(result.provider,'buffhub');assert.match(result.conditions,/Apple ID/);}
     }
     const {results} = await tool.execute({query:'genshin-impact'});
     assert.equal(results.find(x => x.slug === 'genshin-impact').rechargeUrl, game('genshin-impact').url);
