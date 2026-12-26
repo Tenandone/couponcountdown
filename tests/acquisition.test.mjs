@@ -42,6 +42,54 @@ test('new clickers are distinct across partners within non-overlapping first-ses
    assert.equal(dates.at(-1),body.dateRanges[0].endDate.replaceAll('-',''));
  }
 });
+test('marketing snapshots use complete KST windows and keep event families separate',()=>{
+ const q=requests(Date.parse('2026-12-31T15:00:01Z'));
+ for(const [n,date] of [[1,'2026-12-31'],[7,'2026-12-25'],[30,'2026-12-02']]){
+   for(const key of ['total','newPartners','partners','googleOrganic','social','campaignTraffic','campaigns','campaignDevices','campaignCountries','campaignCta','events','countries','channels']){
+     const req=q[key+n];
+     assert.deepEqual(req.dateRanges,[{startDate:date,endDate:'2026-12-31'}]);
+     assert.ok(req.dimensions.length<=9);
+   }
+   assert.deepEqual(q['partners'+n].dimensionFilter.andGroup.expressions[1].filter.inListFilter.values,['lootbar_click','buffhub_click']);
+   const events=q['campaigns'+n].dimensionFilter.andGroup.expressions[1].filter.inListFilter.values;
+   for(const event of ['affiliate_purchase_intent','affiliate_product_info','catalog_click','outbound_recharge_click','game_detail_view'])assert.ok(events.includes(event));
+   assert.deepEqual(q['googleOrganic'+n].dimensionFilter.andGroup.expressions.slice(1).map(e=>e.filter.inListFilter.values),[['google'],['organic']]);
+ }
+ const workflow=readFileSync('.github/workflows/acquisition.yml','utf8');
+ assert.equal(workflow.match(/- cron:/g).length,1);
+ assert.ok(workflow.includes("cron: '41 21 * * *'")&&workflow.includes('weekly-cc-encrypted'));
+});
+test('metadata gates optional CTA data and only known campaign tuples leave the collector',async()=>{
+ const now=Date.parse('2026-12-26T00:10:00Z'),q=requests(now);
+ const fallback=await report('test',now,async (url,{body})=>{
+   if(url.endsWith('/metadata'))return {dimensions:[]};
+   assert.ok(!body.includes('customEvent:'));
+   if(body===JSON.stringify(q.total1))return {rows:[{metricValues:[{value:''}]}]};
+   if(body===JSON.stringify(q.channels7))return {metadata:{timeZone:'UTC'},rows:[]};
+   if(body===JSON.stringify(q.events30))return {metadata:{subjectToThresholding:true},rows:[]};
+   return {rows:[]};
+ });
+ assert.deepEqual(fallback.unavailable,['campaignCta1','campaignCta7','campaignCta30']);
+ assert.deepEqual(fallback.missing,['total1','channels7']);
+ assert.deepEqual(fallback.limited,['events30']);
+ assert.equal(fallback.rows.total1,undefined);
+ const dims=['customEvent:cta_position','customEvent:game_slug'];
+ const result=await report('test',now,async (url,{body})=>{
+   if(url.endsWith('/metadata'))return {dimensions:dims.map(apiName=>({apiName}))};
+   if(body!==JSON.stringify(q.campaignCta1))return {rows:[]};
+   const entry=(slot,position)=>({
+     dimensionValues:['x','organic_social','cc_us_kingshot',slot,'BR','mobile','affiliate_purchase_intent',position,'kingshot'].map(value=>({value})),
+     metricValues:[{value:'2'},{value:'1'}]
+   });
+   return {rows:[entry('x_01','detail_top'),entry('x_19','detail_top'),entry('x_01','not@allowed'),entry('x_99','arbitrary')]};
+ });
+ assert.deepEqual(result.customDimensions,dims);
+ assert.equal(result.rows.campaignCta1.length,1);
+ assert.equal(result.rows.campaignCta1[0]['customEvent:cta_position'],'detail_top');
+ assert.equal(result.rows.campaignCta1[0].countryId,'BR');
+ assert.equal(result.rows.campaignCta1[0].totalUsers,1);
+ assert.equal(result.rows.campaignCta1[0].eventCount,2);
+});
 test('country breakdown is independent of campaign totals and optional reports can fail safely',async()=>{
  const now=Date.parse('2026-12-26T00:10:00Z'),q=requests(now);
  const result=await report('test',now,async(url,{body})=>{
@@ -86,6 +134,27 @@ test('consent and a language change preserve acquisition, not extra tracking on 
  assert.ok(Object.keys(e).length<=25);
  g.click('[data-consent=no]');g.click(selector);
  assert.equal(g.store(),null);assert.equal(g.events('outbound_recharge_click').length,1);
+});
+test('purchase, product information and store browsing do not overlap, with no collection before consent',t=>{
+ for(const [slug,link,event,partner] of [
+   ['genshin-impact','[data-link-type="purchase"][href]','affiliate_purchase_intent','lootbar_click'],
+   ['kingshot','[data-link-type="buffhub"][href]','affiliate_purchase_intent','buffhub_click'],
+   ['pokemon-go','[data-link-type="info"][href]','affiliate_product_info','lootbar_click'],
+   ['land-of-jail','[data-discovery][href]','catalog_click',null],
+ ]){
+   const p='en/games/'+slug+'/';
+   const f=view(t,p,'');
+   f.click(link);
+   for(const kind of ['affiliate_purchase_intent','affiliate_product_info','catalog_click'])assert.equal(f.events(kind).length,kind===event?1:0,slug+' '+kind);
+   assert.equal(f.events('outbound_recharge_click').length,partner?1:0);
+   if(partner)assert.equal(f.events(partner).length,1);
+   assert.equal(f.events(event)[0].game_slug,slug);
+   assert.ok(f.events(event)[0].cta_position);
+   assert.equal(f.events('purchase').length,0);
+   const g=view(t,p,'',undefined,null,'no');
+   g.click(link);
+   assert.equal(g.w.dataLayer.length,0);
+ }
 });
 test('reject duplicate tags, unregistered landings, untrusted origins and tampered storage',t=>{
  for(const [p,q] of [[path,tags+'&utm_content=evil'],[path,tags.replace('instagram','reddit')],['ja/games/genshin-impact/',tags],[path,tags.replace('brief_01','x%40email.example')]]){
