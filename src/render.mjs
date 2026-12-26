@@ -41,10 +41,10 @@ export function gameName(g,lang){return g.names?.[lang]||g.names?.en||g.name;}
 const route=(l,g)=>g?.marketPath?`/${l}/${g.marketPath}`:`/${l}/${g?`games/${g.slug}/`:''}`;
 function outbound(url,label,kind,pos,game='',name='') {return `<a class="button ${kind==='tiktok'?'button-tiktok':''}" href="${escape(url)}" target="_blank" rel="sponsored noopener" data-outbound="${kind}" data-position="${pos}" data-game="${escape(game)}" data-name="${escape(name)}">${label} ${arrow}</a>`;}
 function productCTA(g,l,label,pos){
-  const state=status(g,l),offer=offerFor(g);
+  const state=status(g,l),offer=destinationFor(g,'',Date.now(),l);
   const attrs=`data-game="${g.slug}" data-name="${escape(gameName(g,l))}"`;
-  if(!eligible(g))return `<button class="button maintenance" disabled data-maintenance="true" ${attrs}>${state.label}</button>`;
-  const link=outbound(offer.url,escape(offer.conservative?ui[l].product:label),'lootbar',pos,g.slug,gameName(g,l)).replace('data-outbound=',`data-alternative="${escape(wording(l))}" ${routingAttributes(destinationFor(g,'',Date.now(),l),l)} data-outbound=`);
+  if(!offer.enabled)return `<button class="button maintenance" disabled data-maintenance="true" ${attrs}>${state.label}</button>`;
+  const link=outbound(offer.url,escape(offer.conservative?ui[l].product:label),'lootbar',pos,g.slug,gameName(g,l)).replace('data-outbound=',`data-alternative="${escape(wording(l))}" ${routingAttributes(offer,l)} data-outbound=`);
   return state.state==='restricted'?link.replace(' href=', ' role="button" aria-disabled="true" data-market-url='):link;
 }
 function adLabel(l){return `<span class="ad-label">${locales[l].adLabel}</span>`;}

@@ -32,6 +32,10 @@
         [
           "Will my PlayStation Crystals show up on mobile?",
           "Since version 5.8, Genesis Crystals are shared across PlayStation, PC and mobile with cross-save. Match the Traveler UID on both devices and check which platforms the seller supports before ordering."
+        ],
+        [
+          "I paid, but my Crystal balance looks wrong. Where can I check?",
+          "Open the Paimon menu, then Feedback → Self-Service → Currency Record. Compare the last six months of activity with the seller’s receipt. If you already converted Crystals to Primogems, check both balances before ordering again."
         ]
       ],
       "sources": [
@@ -50,6 +54,10 @@
         [
           "HoYoverse · UID",
           "https://support.hoyoverse.com/hc/en-us/articles/48105381119513-Are-my-game-UID-and-HoYoverse-Account-ID-related-Are-they-the-same"
+        ],
+        [
+          "HoYoverse · Currency Record",
+          "https://support.hoyoverse.com/hc/en-us/articles/49686177025945-How-do-I-view-my-purchase-history"
         ]
       ]
     },
@@ -70,6 +78,28 @@
         [
           "PS版の創世結晶はスマホでも使える？",
           "Ver.5.8以降はクロスセーブ連携済みの同じアカウントでPS版とPC・スマホ版の残高を共有できます。両方のUIDと販売先の対応機種を照合しましょう。"
+        ],
+        [
+          "課金後に創世結晶が増えていないときは？",
+          "パイモンメニューのフィードバックからセルフサービスを開き、通貨の記録を確認します。過去6か月分を照会できます。再購入する前に、決済明細の日時と結晶の入手・消費履歴を照らし合わせましょう。"
+        ]
+      ],
+      "sources": [
+        [
+          "HoYoverse · Welkin Moon",
+          "https://support.hoyoverse.com/hc/en-us/articles/52089442214809-What-happens-to-my-Blessing-of-the-Welkin-Moon-Primogems-if-I-don-t-log-in"
+        ],
+        [
+          "HoYoverse · Genesis Crystals",
+          "https://support.hoyoverse.com/hc/en-us/articles/50333903392153-How-does-the-First-Purchase-Bonus-work"
+        ],
+        [
+          "HoYoverse · PSN",
+          "https://support.hoyoverse.com/hc/en-us/articles/50333832983577-How-can-I-make-purchases-for-my-PlayStation-account-on-other-platforms"
+        ],
+        [
+          "HoYoverse · Currency Record",
+          "https://support.hoyoverse.com/hc/en-us/articles/49686177025945-How-do-I-view-my-purchase-history"
         ]
       ]
     },
@@ -110,6 +140,10 @@
         [
           "플레이스테이션에서 산 결정을 모바일에서도 쓸 수 있나요?",
           "5.8 버전부터 크로스 세이브로 연동한 같은 계정은 플레이스테이션과 PC·모바일에서 결정을 공유합니다. 두 기기의 UID가 같은지, 판매처가 해당 기기를 지원하는지 확인하세요."
+        ],
+        [
+          "공월 축복을 30일 중 26일만 받으면 원석은 몇 개인가요?",
+          "26일간 받은 원석은 2,340개입니다. 접속하지 않은 나흘치 360개는 소멸하고 종료일은 그대로입니다. 구매 즉시 받는 창세의 결정 300개는 이 원석 합계와 별개입니다."
         ]
       ]
     },
@@ -219,6 +253,10 @@
         [
           "Do Kingdom Stars count as a pack purchase right away?",
           "Century Games says buying Stars in its store does not trigger Top-up Benefits or Gem pack events. Spending them on an eligible in-game pack can count under that event’s rules. Check whether your BuffHub order delivers Stars or a specific pack."
+        ],
+        [
+          "Can I count an order placed just before an event ends?",
+          "If the order delivers Kingdom Stars, budget time to receive them and spend them on the qualifying pack. Check the event counter in your city before paying for another tier. A store receipt alone does not show event credit."
         ]
       ]
     },
@@ -259,6 +297,10 @@
         [
           "Comprar Kingdom Stars já conta para o evento de recarga?",
           "Segundo a Century Games, comprar estrelas na loja oficial não ativa os benefícios de recarga nem os eventos de pacotes de Gemas. Usá-las no jogo em um pacote elegível pode contar. Veja se a BuffHub entrega estrelas ou um pacote específico."
+        ],
+        [
+          "Como comparar duas ofertas de cartão mensal em reais?",
+          "Separe o que cai na conta na hora das recompensas diárias. Se faltam dois dias para a meta, confira quantos resgates ainda cabem nesse prazo. Depois compare o valor final no cartão, incluindo a conversão, para o mesmo pacote e a mesma duração."
         ]
       ]
     },
@@ -409,6 +451,10 @@
         [
           "プレイヤーIDの場所と初回ボーナスの判定方法は？",
           "ゲーム画面左上のプロフィールを開き、プレイヤーIDをコピーします。Midasbuyの案内ではゲーム内と同じ金額枠で初回特典を共有します。以前買った枠なら、追加分が表示されるか販売先で確認してください。"
+        ],
+        [
+          "決済済みなのにジュエルが増えていないときは？",
+          "Midasbuyの案内では、購入後にゲームへ再ログインして画面上部の残高を確認します。別の販売先を使った場合も、二重購入を防ぐため、注文状況と受取先のサーバー・IDを照合してから問い合わせましょう。"
         ]
       ]
     },
@@ -429,6 +475,10 @@
         [
           "Onde fica o ID e como confiro a primeira recarga?",
           "Abra o perfil no canto superior esquerdo e copie o ID do jogador. O guia da Midasbuy indica que cada faixa de Gemas compartilha o bônus inicial com a loja do jogo. Se já comprou essa faixa, confira os extras que o vendedor mostra agora."
+        ],
+        [
+          "O pagamento foi aprovado, mas o saldo de Gemas não mudou. Compro outra vez?",
+          "Primeiro entre de novo no jogo e confira o saldo no topo da tela, como orienta a Midasbuy. Se o crédito não aparecer, compare o ID e o servidor com o pedido e consulte a loja onde pagou antes de repetir a recarga."
         ]
       ]
     },
@@ -449,6 +499,10 @@
         [
           "플레이어 ID는 어디에 있고 첫 충전은 어떻게 확인하나요?",
           "게임 왼쪽 위 프로필에서 플레이어 ID를 복사하세요. 미다스바이 안내에서는 같은 쥬얼 상품의 첫 구매 혜택을 게임 내 상점과 공유합니다. 전에 산 상품이라면 현재 판매처가 표시한 추가 지급분을 확인하세요."
+        ],
+        [
+          "쥬얼 결제 직후 잔액이 그대로라면 어떻게 하나요?",
+          "미다스바이는 게임에 다시 접속한 뒤 상단 잔액을 확인하라고 안내합니다. 주문이 완료됐는데도 부족하다면 같은 상품을 다시 사기 전에 주문 내역의 플레이어 ID와 접속 서버를 대조하고 결제한 곳에 문의하세요."
         ]
       ],
       "sources": [
@@ -573,8 +627,8 @@
           "Confirm the server that holds your Rover’s progress. America, SEA and Asia are separate choices. Compare the UID on that save with the order before you pay."
         ],
         [
-          "Why does the 3,280 pack show two different bonuses?",
-          "The US PlayStation Store lists 3,280 extra Lunites on the first purchase of this pack and 600 extra on later purchases. Count only the bonus you qualify for. Check the seller’s own offer for your account and region."
+          "How many Lunites does the 3,280 tier actually give me?",
+          "On the US PlayStation listing, an eligible first purchase totals 6,560 Lunites. A repeat purchase totals 3,880. Both totals already include the bonus. For a different seller, check whether the quoted amount is the base or the total for your account."
         ]
       ]
     },
@@ -818,6 +872,10 @@
         [
           "Where can I check a missing Shard top-up?",
           "On the right Trailblazer, open the Smartphone menu and follow Bug Report → Account History → Oneiric Shards Record. It covers the last six months. Compare the entry with your receipt before placing another order."
+        ],
+        [
+          "I exchanged for the wrong Rail Pass. Should I buy more Jade?",
+          "Leave the passes unused. Within 72 hours of an exchange using Stellar Jade or Undying Starlight, check Bug Report → Help Center for the pass exchange form. HoYoverse reviews requests and allows one successful reversal per 30 days. This process covers pass swaps, not cash refunds."
         ]
       ],
       "sources": [
@@ -832,6 +890,10 @@
         [
           "HoYoverse · UID",
           "https://support.hoyoverse.com/hc/en-us/articles/48105381119513-Are-my-game-UID-and-HoYoverse-Account-ID-related-Are-they-the-same"
+        ],
+        [
+          "HoYoverse · Star Rail Pass",
+          "https://support.hoyoverse.com/hc/en-us/articles/50913727533209-What-can-I-do-if-I-accidentally-exchanged-for-the-wrong-Star-Rail-Pass"
         ]
       ]
     },
@@ -882,6 +944,10 @@
         [
           "Como verifico se recebi os Fragmentos Oníricos?",
           "No celular do jogo, abra a área de relato de erros e consulte o histórico da conta. Confira os registros de Fragmentos dos últimos seis meses. Compare a data e a quantidade com o recibo antes de repetir o pedido."
+        ],
+        [
+          "Troquei Jade por passes comuns em vez de especiais. E agora?",
+          "Não use os passes. Se a troca foi feita com Jade Estelar ou Luz Estelar Inextinguível há menos de 72 horas, procure a opção de troca incorreta na central de ajuda do jogo. A HoYoverse avalia o pedido e só permite uma correção aprovada a cada 30 dias."
         ]
       ],
       "sources": [
@@ -892,6 +958,10 @@
         [
           "HoYoverse · HSR",
           "https://support.hoyoverse.com/hc/en-us/articles/49686177025945-How-do-I-view-my-purchase-history"
+        ],
+        [
+          "HoYoverse · Star Rail Pass",
+          "https://support.hoyoverse.com/hc/en-us/articles/50913727533209-What-can-I-do-if-I-accidentally-exchanged-for-the-wrong-Star-Rail-Pass"
         ]
       ]
     },
@@ -1135,6 +1205,24 @@
         [
           "보석을 충전하면 아레나 도전권을 살 수 있나요?",
           "FunPlus 공지에 따르면 일반 아레나와 3대3 아레나가 모두 닫혀 있으면 VIP 상점의 도전권 구매가 제한됩니다. 충전 전에 모드가 열렸는지, 상품에 보석이 포함됐는지 각각 확인하세요."
+        ],
+        [
+          "체력 보충용 보석은 몇 개가 필요할까요?",
+          "2.4.500 업데이트에서 지휘관 체력 판매처가 보석 상점에서 VIP 상점으로 바뀌었습니다. 지금 상점의 남은 주간 구매 횟수부터 확인하세요. 필요한 횟수가 한도를 넘으면 보석을 더 사도 이번 주에 전부 쓸 수 없습니다."
+        ]
+      ],
+      "sources": [
+        [
+          "FunPlus · Tiles Survive",
+          "https://tilessurvive.com/en/blog/1213"
+        ],
+        [
+          "FunPlus · v2.5.600",
+          "https://tilessurvive.com/en/blog/1055"
+        ],
+        [
+          "FunPlus · v2.4.500",
+          "https://tilessurvive.com/en/blog/849"
         ]
       ]
     },
@@ -1475,6 +1563,10 @@
         [
           "会員権の毎日分も衣装用のモノクロームに含められる？",
           "日本のPS Storeの会員権で購入時にもらえるモノクロームは300枚です。30日間のログイン報酬は1日90個のポリクローム。モノクローム指定の衣装には最初の300枚だけを数えます。"
+        ],
+        [
+          "衣装用に購入したモノクロームの入手履歴はどこ？",
+          "ポーズメニューの「その他」からフィードバックを開き、記録の照会で通貨の履歴を選びます。確認できるのは直近6か月分です。決済日時と購入数を照合してから、不足分を判断しましょう。"
         ]
       ],
       "sources": [
@@ -1485,6 +1577,10 @@
         [
           "HoYoverse · PS (JP)",
           "https://store.playstation.com/ja-jp/product/EP7711-PPSA20599_00-NAPPS5VIPUSD0499/"
+        ],
+        [
+          "HoYoverse · Currency Record",
+          "https://support.hoyoverse.com/hc/en-us/articles/49686177025945-How-do-I-view-my-purchase-history"
         ]
       ]
     },

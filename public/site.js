@@ -339,14 +339,20 @@ const makeSearch=rows=>globalThis.ccLookup?.create(rows,locale)||((v)=>{
 });
 const lookup=search?makeSearch(cards):null,bySlug=new Map(cards.map(el=>[el.dataset.slug,el]));
 const compact=/** @type {HTMLTemplateElement} */(document.querySelector('#catalog-row'));
+const tenAliases=(()=>{
+ try{return JSON.parse(compact?.dataset.tenAliases||'{}')||{}}catch{return {}}
+})();
 function expandRow(el){
  if(!compact||!['catalog','information'].includes(el.dataset.availability)||el.querySelector('.store-actions'))return;
  const detail=el.querySelector('h3 a'),slug=el.dataset.slug;
  if(!detail||!/^[a-z0-9-]+$/.test(slug))return;
  const frag=/** @type {DocumentFragment} */(compact.content.cloneNode(true)),main=frag.querySelector('[data-product-template]');
  const {destination,type,category:kind,risk,review,affiliate,next,stop}=el.dataset;
- const product=type==='info',suffix='/shop/ten/'+kind+'/'+slug;
- const verified=product?['https://www.lootbar.com/ko'+suffix,...(locale==='en'?['https://www.lootbar.com'+suffix]:[])].includes(destination):
+ const product=type==='info',productSlug=Object.hasOwn(tenAliases,slug)?tenAliases[slug]:slug;
+ if(!/^[a-z0-9-]+$/.test(productSlug))return;
+ // Validate the existing destination only. Never assign a URL derived from card fields.
+ const verified=product?(destination==='https://www.lootbar.com/ko/shop/ten/'+kind+'/'+slug||
+   locale!=='ko'&&destination==='https://www.lootbar.com/shop/ten/'+kind+'/'+productSlug):
    type==='catalog'&&destination==='https://www.lootbar.com/ko/shop/ten';
  if(!verified||!['top-up','game-key','gift-card'].includes(kind)||product!==(el.dataset.availability==='information'))return;
  Object.assign(main.dataset,{linkType:type,category:kind,reviewStatus:review,affiliateStatus:affiliate,nextReview:next});

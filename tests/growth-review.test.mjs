@@ -56,12 +56,15 @@ test('buyer sitemap is a genuine dated subset, each regional URL has a static pa
 });
 test('static HTML retains verified targets past internal review, and campaign events respect first consent',async()=>{
  const path='/en/games/genshin-impact/';
+ const globalTen='https://www.lootbar.com/shop/ten/top-up/genshin-impact-top-up';
+ const originals=JSON.parse(readFileSync('data/lootbar-english.raw.json','utf8'));
+ assert.ok(originals.some(r=>r.url===globalTen&&r.image===product.image));
  const dom=new JSDOM(readFileSync('dist'+path+'index.html','utf8'),{runScripts:'outside-only',url:'https://couponcountdown.com'+path+'?utm_source=x&utm_medium=organic_social&utm_campaign=cc_us_genshin'});
  const w=dom.window,d=w.document;
  try{
    w.matchMedia=()=>({matches:false});
    const anchors=[...d.querySelectorAll('a[data-outbound="lootbar"][data-game="genshin-impact"]')];
-   assert.ok(anchors.length&&anchors.every(a=>a.href===product.url));
+   assert.ok(anchors.length&&anchors.every(a=>a.href===globalTen));
    let time=now;w.Date.now=()=>time;
    const copied=[];
    Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async url=>copied.push(url)}});
@@ -75,10 +78,10 @@ test('static HTML retains verified targets past internal review, and campaign ev
    assert.equal(events().length,1);
    assert.equal(events()[0][2].campaign,'cc_us_genshin');
    assert.ok(copied[0].startsWith('https://couponcountdown.com'+path+'?utm_source=share&'));
-   assert.ok(anchors.every(a=>a.href===product.url&&!a.hasAttribute('inert')));
+   assert.ok(anchors.every(a=>a.href===globalTen&&!a.hasAttribute('inert')));
    time+=1800001;share();assert.equal(events()[1][2].campaign,'none');
    time=Date.parse('2027-01-07T00:00:00+09:00');w.dispatchEvent(new w.Event('pageshow'));
-   assert.ok(anchors.every(a=>a.href===product.url&&!a.hasAttribute('inert')));
+   assert.ok(anchors.every(a=>a.href===globalTen&&!a.hasAttribute('inert')));
    d.querySelector('[data-consent=no]').click();share();assert.equal(events().length,2);
  }finally{dom.window.close();}
 });

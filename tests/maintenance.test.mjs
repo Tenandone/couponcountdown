@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
+import {destinationFor} from '../src/offers.mjs';
 import {availability, catalogOrder, underMaintenance} from '../src/availability.mjs';
 import {storefrontOrder,browseUrl} from '../src/storefront.mjs';
 import {locales, localeOrder} from '../src/locales.mjs';
@@ -102,7 +103,7 @@ test('blocked products remain searchable without purchase links or contradictory
       }
       const pubg = doc.querySelector('#all-grid [data-slug="pubg"]');
       assert.equal(pubg.querySelector('[data-outbound][href]'), null);
-      assert.equal(pubg.querySelector('[data-market-url]').dataset.marketUrl,game('pubg').url);
+      assert.equal(pubg.querySelector('[data-market-url]').dataset.marketUrl,destinationFor('pubg','',Date.now(),locale).url);
       assert.equal(pubg.querySelector('[data-discovery]'),null);
     });
     for (const slug of blocked.filter(x=>x!=='kingshot')) {
@@ -133,18 +134,19 @@ test('blocked products remain searchable without purchase links or contradictory
   }
 });
 
-test('PUBG displays the regional warning before its original affiliate link, without a sticky bypass', () => {
+test('PUBG displays the regional warning before its locale-specific affiliate link, without a sticky bypass', () => {
   const pubg = game('pubg');
   for (const locale of localeOrder) {
     const html = detail(locale, pubg, games, origin, assets, '');
     const note = availability(pubg, locale).note;
-    assert.ok(note && html.includes(note) && html.indexOf(ui[locale].risks.pubg)>=0 && html.indexOf(ui[locale].risks.pubg) < html.indexOf(pubg.url), locale);
+    const marketUrl=destinationFor(pubg,'',Date.now(),locale).url;
+    assert.ok(note && html.includes(note) && html.indexOf(ui[locale].risks.pubg)>=0 && html.indexOf(ui[locale].risks.pubg) < html.indexOf(marketUrl), locale);
     wrap(html, doc => {
       assert.ok(doc.querySelector('.mobile-sticky [data-market-url]'));
       assert.equal(doc.querySelectorAll('[data-market-url]').length,3);
       assert.equal(doc.querySelector('[data-outbound][href]'),null);
       const cta = doc.querySelector('.product [data-outbound="lootbar"]');
-      assert.equal(cta.dataset.marketUrl,pubg.url);
+      assert.equal(cta.dataset.marketUrl,marketUrl);
       assert.ok(!cta.hasAttribute('href'));
       assert.ok(cta.relList.contains('sponsored'));
       assert.ok(cta.relList.contains('noopener'));
@@ -179,8 +181,38 @@ test('saved recent items and assistant search cannot bypass product eligibility'
       if(slug==='kingshot'){assert.equal(result.provider,'buffhub');assert.match(result.conditions,/Apple ID/);}
     }
     const {results} = await tool.execute({query:'genshin-impact'});
-    assert.equal(results.find(x => x.slug === 'genshin-impact').rechargeUrl, game('genshin-impact').url);
+    const globalUrl='https://www.lootbar.com/shop/ten/top-up/genshin-impact-top-up';
+    assert.equal(results.find(x => x.slug === 'genshin-impact').rechargeUrl,globalUrl);
+    assert.equal(doc.querySelector('.recent-list a[data-game="genshin-impact"]').pathname,'/en/games/genshin-impact/');
   } finally {
     dom.window.close();
   }
+});
+
+test('a foreign search expands only the merchant alias for that game and keeps its original analytics key',async()=>{
+  const source=await fs.readFile('public/site.js','utf8');
+  const dom=new JSDOM(home('ja',games,origin,assets,''),{url:origin+'/ja/',runScripts:'outside-only'});
+  const w=dom.window,doc=w.document;
+  try{
+    w.matchMedia=()=>({matches:false});
+    w.localStorage.setItem('cc-consent',JSON.stringify('no'));
+    const card=slug=>doc.querySelector('#all-grid [data-slug="'+slug+'"]');
+    const query=slug=>{
+      const field=doc.querySelector('#game-search');
+      field.value=slug;
+      field.dispatchEvent(new w.Event('input'));
+      return card(slug).querySelector('[data-outbound]');
+    };
+    assert.ok(card('epic-seven').dataset.destination);
+    assert.ok(card('apex-legends').dataset.destination);
+    card('apex-legends').dataset.destination=card('epic-seven').dataset.destination;
+    w.eval(source);
+    const valid=query('epic-seven');
+    assert.equal(valid.href,'https://www.lootbar.com/shop/ten/top-up/epic-7-skystones');
+    assert.equal(valid.dataset.linkType,'info');
+    assert.equal(valid.dataset.game,'epic-seven');
+    assert.equal(query('apex-legends'),null);
+    assert.equal(query('nikke').href,'https://www.lootbar.com/shop/ten/top-up/nikke');
+    assert.equal(query('whiteout-survival'),null);
+  }finally{dom.window.close()}
 });

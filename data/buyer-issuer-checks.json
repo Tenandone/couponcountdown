@@ -372,5 +372,244 @@
       "zh-tw": "《重返未來：1999》條款指出，部分國家可能限制虛擬商品的使用期限。若為未來的召喚預先購買，請確認所在地的到期規定。",
       "ru": "По условиям Bluepoch в некоторых странах для виртуальных предметов возможен срок действия. При покупке к будущему баннеру Reverse: 1999 проверьте местные условия."
     }
+  },
+  "standoff2": {
+    "checked": "2026-12-26",
+    "publisher": "Standoff 2 · Axlebolt",
+    "topic": "account",
+    "url": "https://help.standoff2.com/en/articles/5324175-can-i-purchase-gold-or-skins-outside-of-the-game",
+    "storefront": false,
+    "words": {
+      "en": "Standoff 2 prohibits buying Gold and skins through third-party sites. You could lose your account or money. Use the in-game top-up option for Gold and the Marketplace for skins.",
+      "ko": "Standoff 2는 외부 사이트에서 골드와 스킨을 구매하는 행위를 금지합니다. 계정 이용 권한이나 결제 금액을 잃을 수 있습니다. 골드는 게임 안에서 충전하고 스킨은 게임 내 마켓에서 확인하세요.",
+      "ja": "Standoff 2では外部サイトでのゴールドやスキンの購入は禁止です。アカウントや代金を失うおそれがあります。ゴールドはゲーム内でチャージし、スキンはゲーム内マーケットで確認してください。",
+      "zh-tw": "Standoff 2 禁止在第三方網站購買 Gold 或造型，違規可能失去帳號使用權或蒙受金錢損失。請在遊戲內儲值，造型則至遊戲內市場選購。",
+      "pt-br": "O Standoff 2 proíbe comprar Gold ou skins em sites de terceiros. Há risco de perder o acesso à conta e o dinheiro. Recarregue no jogo e procure skins no mercado interno.",
+      "es-419": "Standoff 2 prohíbe comprar Gold o skins en sitios externos. Podrías perder tu cuenta y el dinero. Recarga dentro del juego y busca las skins en su mercado.",
+      "es-es": "Standoff 2 no permite comprar Gold ni aspectos en webs de terceros. Te arriesgas a perder el acceso a tu cuenta y el importe pagado. Usa la recarga y el mercado del juego.",
+      "ru": "В Standoff 2 запрещено покупать золото и скины на сторонних сайтах. Можно потерять деньги и доступ к аккаунту. Пополняйте баланс в игре, а скины выбирайте на внутриигровом рынке."
+    }
+  },
+  "top-lords": {
+    "checked": "2026-12-26",
+    "publisher": "Top Lords · Official Store",
+    "topic": "account",
+    "url": "https://store.toplords.com/",
+    "storefront": true,
+    "words": {
+      "en": "The Top Lords store asks for the Lord ID before showing Gold Ingot options. Copy the UID from the Lord you play. If you want a Monthly Pass, check that the order names it explicitly before paying for Ingots.",
+      "ko": "톱 로드 상점에서 금괴를 고르려면 영주 ID가 필요합니다. 플레이 중인 영주의 UID를 확인하세요. 월간 패스가 목적이라면 금괴를 사기 전에 주문서에 패스가 포함됐는지 확인하세요.",
+      "ja": "Top Lordsのストアで金塊を選ぶ前に、プレイ中の領主のUIDを「Lord ID」欄と照合します。月間パスが目的なら、注文内容にパスの記載があるか確認しましょう。",
+      "zh-tw": "Top Lords 官方商店會先要求輸入 Lord ID，再選購金錠。請核對目前領主的 UID。若要買月票，請先確認訂單有列出月票權益。",
+      "pt-br": "A loja de Top Lords pede o Lord ID antes de exibir as opções de lingotes. Confira o UID do seu lorde. Para comprar o passe mensal, procure o nome do passe no pedido antes de pagar por lingotes.",
+      "es-419": "En la tienda de Top Lords se ingresa el Lord ID antes de elegir los lingotes. Copia el UID de tu personaje y, si buscas el pase mensual, revisa que esté incluido en el pedido.",
+      "es-es": "En Top Lords comprueba el UID del señor con el que juegas antes de escoger los lingotes. Si buscas un pase mensual, confirma que el resumen del pedido lo menciona expresamente.",
+      "ru": "В магазине Top Lords перед выбором слитков нужен Lord ID. Сверьте UID своего лорда. Если хотите купить месячный пропуск, проверьте его наличие в заказе до оплаты слитков."
+    }
+  },
+  "last-z-survival-shooter": {
+    "checked": "2026-12-26",
+    "publisher": "Last Z · Gold Bars",
+    "topic": "currency",
+    "url": "https://store.last-z.com/",
+    "storefront": true,
+    "words": {
+      "en": "Last Z uses Gold Bars to redeem packs. Its store says it leaves your Bars untouched if you lack the full amount. Compare the pack cost with your entire balance before expecting a partial payment.",
+      "ko": "라스트 Z는 패키지에 필요한 금괴가 부족하면 보유한 금괴를 차감하지 않는다고 안내합니다. 일부만 금괴로 결제할 수 있다고 가정하지 말고 교환에 필요한 전체 수량을 잔액과 비교하세요.",
+      "ja": "Last Zのストアによると、金塊がパックの交換額に足りない場合は消費されません。一部だけ金塊で支払うつもりなら、必要な総数と残高を先に照合してください。",
+      "zh-tw": "Last Z 商店說明指出，金條不足以兌換整個禮包時不會扣除現有金條。請先對照兌換總額與餘額，別預設可以用金條折抵部分費用。",
+      "pt-br": "A loja de Last Z informa que, se faltarem barras de ouro para resgatar o pacote inteiro, nenhuma barra será usada. Confira o total necessário antes de contar com um pagamento parcial.",
+      "es-419": "La tienda de Last Z indica que si te faltan lingotes para canjear el paquete completo, no se descuenta ninguno. Compara el costo total con tu saldo antes de contar con un pago mixto.",
+      "es-es": "En Last Z, si no tienes suficientes lingotes para canjear el lote completo, la tienda indica que no se gastará ninguno. Comprueba el saldo antes de dar por hecho que puedes pagar solo una parte con lingotes.",
+      "ru": "В Last Z при нехватке золотых слитков для обмена на весь набор магазин не спишет ни одного. Сверьте полную стоимость с балансом, прежде чем рассчитывать на частичную оплату."
+    }
+  },
+  "last-asylum-plague": {
+    "checked": "2026-12-26",
+    "publisher": "Last Asylum · App Store US",
+    "topic": "receipt",
+    "url": "https://apps.apple.com/us/app/last-asylum-plague/id6756989323",
+    "storefront": false,
+    "words": {
+      "en": "The US App Store lists Last Asylum purchases as product_2 and product_10. The numbers are identifiers. To replace a previous order, match the items in the shelter’s offer with your receipt instead of treating the number as a quantity.",
+      "ko": "미국 앱스토어의 Last Asylum 상품명에 쓰인 product_2와 product_10은 식별 표기입니다. 뒤의 숫자를 지급량으로 해석하지 말고 재구매할 때는 이전 영수증과 대피소 상점의 구성품을 대조하세요.",
+      "ja": "米国App StoreではLast Asylumの購入項目にproduct_2やproduct_10と表示されます。末尾の数字から数量は判断できません。再購入時は前回の明細とシェルター内の内容を照合しましょう。",
+      "zh-tw": "Last Asylum 在美國 App Store 列出 product_2 和 product_10。尾碼是商品識別資訊，無法用來判斷數量。再次購買前，請對照先前的收據與避難所商店內的品項。",
+      "pt-br": "Na App Store dos EUA, Last Asylum lista product_2 e product_10. Os números identificam produtos. Para repetir a compra, compare o recibo com os itens da oferta no abrigo, sem usar o número como quantidade.",
+      "es-419": "En la App Store de EE. UU., Last Asylum muestra product_2 y product_10. El número identifica la compra. Antes de repetirla, revisa el recibo y el contenido que aparece en el refugio.",
+      "es-es": "Last Asylum figura en la App Store estadounidense con referencias como product_2 y product_10. La cifra no indica cuántas unidades recibirás. Para repetir un pedido, coteja el recibo con la oferta del refugio.",
+      "ru": "В американском App Store для Last Asylum есть обозначения product_2 и product_10. По номеру нельзя судить о количестве. Перед повторной оплатой сопоставьте чек с содержимым предложения в убежище."
+    }
+  },
+  "wild-water-world": {
+    "checked": "2026-12-26",
+    "publisher": "Wild Water World · App Store US",
+    "topic": "receipt",
+    "url": "https://apps.apple.com/us/app/wild-water-world/id6780387121",
+    "storefront": false,
+    "words": {
+      "en": "Wild Water World lists both Gift Package Ⅰ and Big Gift Package Ⅰ in the US App Store. The Roman numeral matches, but these are separate items. Check for “Big” on the receipt when ordering again.",
+      "ko": "와일드 워터 월드의 미국 앱스토어에는 Gift Package Ⅰ과 Big Gift Package Ⅰ이 각각 등록돼 있습니다. 둘 다 Ⅰ로 끝나므로 같은 상품을 다시 살 때는 영수증에 Big이 들어가는지 확인하세요.",
+      "ja": "Wild Water Worldの米国App StoreにはGift Package ⅠとBig Gift Package Ⅰが別々に掲載されています。どちらも末尾がⅠなので、再購入時は明細の「Big」の有無も確認してください。",
+      "zh-tw": "Wild Water World 在美國 App Store 將 Gift Package Ⅰ 和 Big Gift Package Ⅰ 分開列出。兩者尾碼都是Ⅰ，再次購買時請確認收據上的品名有沒有 Big。",
+      "pt-br": "Na App Store dos EUA, Gift Package Ⅰ e Big Gift Package Ⅰ são itens distintos de Wild Water World. Os dois terminam em Ⅰ. Confira se o nome no recibo inclui “Big” antes de repetir a compra.",
+      "es-419": "Wild Water World ofrece dos artículos distintos en la App Store de EE. UU., Gift Package Ⅰ y Big Gift Package Ⅰ. Ambos terminan en Ⅰ. Busca “Big” en tu recibo antes de volver a comprar.",
+      "es-es": "En la App Store de EE. UU. aparecen Gift Package Ⅰ y Big Gift Package Ⅰ para Wild Water World. Como ambos llevan el mismo número romano, comprueba si el justificante incluye «Big».",
+      "ru": "В американском App Store для Wild Water World указаны разные товары Gift Package Ⅰ и Big Gift Package Ⅰ. У обоих номер Ⅰ. Перед повторной покупкой проверьте, есть ли в чеке слово Big."
+    },
+    "catalogReference": true
+  },
+  "age-of-origin": {
+    "checked": "2026-12-26",
+    "publisher": "Age of Origins · Payment Center",
+    "topic": "account",
+    "url": "https://pay-service.ageoforiginsgame.com/",
+    "storefront": true,
+    "words": {
+      "en": "Age of Origins asks for a Commander ID at its payment center. Verify the Commander before selecting AOZ Coins. The game lets you spend these on other items, but you cannot use them to buy more AOZ Coins.",
+      "ko": "Age of Origins 결제 센터에서는 사령관 ID를 입력합니다. AOZ 코인을 받을 사령관을 먼저 확인하세요. 코인으로 게임 내 상품을 살 수 있지만 AOZ 코인 자체를 추가 구매할 수는 없습니다.",
+      "ja": "Age of Originsの決済センターで指揮官IDを照合してからAOZコインを選びます。ゲーム内のアイテム購入に使えますが、コインでさらにAOZコインを買うことはできません。",
+      "zh-tw": "Age of Origins 付款中心要求輸入指揮官 ID。選購 AOZ 金幣前先確認收款角色。可以在遊戲中使用金幣買道具，但不能再用它買 AOZ 金幣。",
+      "pt-br": "O centro de pagamentos de Age of Origins pede o ID do comandante. Confira quem vai receber as moedas AOZ. Elas compram itens no jogo, mas não servem para comprar mais moedas AOZ.",
+      "es-419": "El centro de pagos de Age of Origins solicita tu ID de comandante. Verifica a quién llegarán las monedas AOZ. Sirven para comprar artículos en el juego, pero no para adquirir más monedas AOZ.",
+      "es-es": "Comprueba el ID del comandante en el centro de pagos de Age of Origins. Puedes gastar las monedas AOZ en artículos del juego, aunque no podrás comprar más monedas AOZ con ellas.",
+      "ru": "В платёжном центре Age of Origins сверьте ID командира, которому нужны монеты AOZ. За них можно купить игровые предметы, но купить ещё монеты AOZ за имеющиеся нельзя."
+    }
+  },
+  "foundation-galactic-frontier": {
+    "checked": "2026-12-26",
+    "publisher": "Foundation · App Store US",
+    "topic": "receipt",
+    "url": "https://apps.apple.com/us/app/foundation-galactic-frontier/id6737595599",
+    "storefront": false,
+    "words": {
+      "en": "Several Foundation orders appear as “Purchase Packs” at different prices in the US App Store. If you want to repeat a ship upgrade purchase, compare the tier, materials and quantities in the game. The receipt label alone cannot identify the pack.",
+      "ko": "미국 앱스토어는 파운데이션에서 가격이 다른 여러 항목을 Purchase Packs라는 이름으로 표시합니다. 함선 업그레이드용 상품을 다시 살 때는 영수증 이름만 보지 말고 게임 화면의 등급과 재료별 수량을 대조하세요.",
+      "ja": "米国App StoreではFoundationの異なる価格の商品が「Purchase Packs」と表示されます。艦船強化用に同じ商品を買う場合は、明細名だけで判断せずゲーム内のランクと素材の個数を照合してください。",
+      "zh-tw": "美國 App Store 上多種不同價格的 Foundation 商品都叫 Purchase Packs。想再次購買艦船升級材料時，請核對遊戲中的等級與材料數量，光看收據名稱無法確認是哪一包。",
+      "pt-br": "A App Store dos EUA usa “Purchase Packs” para compras de valores diferentes em Foundation. Para repetir uma compra de melhoria da nave, confira o nível e a quantidade dos materiais no jogo. Só o nome no recibo não basta.",
+      "es-419": "En la App Store de EE. UU. hay varios precios bajo el nombre “Purchase Packs” en Foundation. Para repetir una compra de mejoras de la nave, comprueba el nivel y las cantidades de materiales dentro del juego.",
+      "es-es": "La App Store estadounidense muestra varios precios con la etiqueta «Purchase Packs» para Foundation. Si buscas materiales para tu nave, revisa el nivel y las unidades de cada material en el juego antes de repetir la compra.",
+      "ru": "В американском App Store несколько наборов Foundation с разной ценой называются Purchase Packs. Перед повторной покупкой улучшений для корабля проверьте уровень и количество материалов в игре. Одного названия из чека мало."
+    }
+  },
+  "duck-survival": {
+    "checked": "2026-12-26",
+    "publisher": "Duck Survival · App Store Indonesia",
+    "topic": "receipt",
+    "url": "https://apps.apple.com/id/app/duck-survival-zombie-battle/id6810984029",
+    "storefront": false,
+    "words": {
+      "en": "In Indonesia’s App Store, Duck Survival lists “0.99 Pack” with a separate rupiah price. The number in the pack name does not tell you the local charge. Compare the checkout currency and the items for your base.",
+      "ko": "인도네시아 앱스토어는 덕 서바이벌의 0.99 Pack에 루피아 가격을 따로 표시합니다. 상품명에 붙은 숫자를 현지 결제액으로 해석하지 말고 기지에 받을 구성품과 최종 결제 통화를 확인하세요.",
+      "ja": "インドネシアのApp StoreではDuck Survivalの「0.99 Pack」に別途ルピア建ての価格が付きます。名前の数字で請求額を判断せず、拠点向けの内容と決済通貨を確認しましょう。",
+      "zh-tw": "印尼 App Store 會為 Duck Survival 的「0.99 Pack」另外標示印尼盾價格。名稱中的數字無法代表本地扣款金額，請核對基地可獲得的物資與結帳幣別。",
+      "pt-br": "Na App Store da Indonésia, o “0.99 Pack” de Duck Survival tem preço em rupias. O número do nome não indica a cobrança em reais. Confira a moeda no pagamento e os itens que sua base receberá.",
+      "es-419": "En la App Store de Indonesia, Duck Survival muestra el precio en rupias junto a “0.99 Pack”. La cifra del nombre no indica lo que pagarás en tu moneda. Revisa la divisa del cobro y el contenido para tu base.",
+      "es-es": "En la App Store de Indonesia el «0.99 Pack» de Duck Survival se factura en rupias. No deduzcas el importe en euros a partir de su nombre. Comprueba la divisa de pago y los recursos para la base.",
+      "ru": "В индонезийском App Store у 0.99 Pack для Duck Survival отдельно указана цена в рупиях. Цифры в названии не определяют сумму списания. Проверьте валюту платежа и ресурсы для базы."
+    }
+  },
+  "shadowverse-worlds-beyond": {
+    "checked": "2026-12-26",
+    "publisher": "Cygames · Card Collection",
+    "topic": "currency",
+    "url": "https://shadowverse-wb.com/en/system/cardbattle/card/",
+    "storefront": false,
+    "words": {
+      "en": "Shadowverse: Worlds Beyond packs contain eight cards. Before buying crystals, open the pack you want and check which tickets you can use and how many rupies you have. Cygames lists both as ways to get packs.",
+      "ko": "섀도우버스 월즈 비욘드의 카드 팩은 한 팩에 8장입니다. 크리스탈을 충전하기 전에 원하는 팩에서 쓸 수 있는 티켓과 보유 루피를 확인하세요. 두 재화로도 팩을 구입할 수 있습니다.",
+      "ja": "シャドバWBのカードパックは1パック8枚です。クリスタル購入前に対象パックに使えるチケットと所持ルピを確認しましょう。どちらもカードパックの購入に利用できます。",
+      "zh-tw": "闇影詩章 WB 每包有 8 張卡片。買水晶前，先查看手上的卡包兌換券是否適用於目標卡包，以及還有多少金幣可用，兩者都能換取卡包。",
+      "pt-br": "Cada pacote de Shadowverse: Worlds Beyond contém oito cartas. Antes de comprar cristais, veja quais bilhetes valem para o pacote que você quer e confira o saldo de rupias. Ambos permitem obter pacotes.",
+      "es-419": "Cada sobre de Shadowverse: Worlds Beyond trae ocho cartas. Antes de recargar cristales, revisa los boletos válidos para ese sobre y tu saldo de rupias. Ambas opciones sirven para conseguir sobres.",
+      "es-es": "En Shadowverse: Worlds Beyond hay ocho cartas por sobre. Comprueba los billetes compatibles con la colección que buscas y las rupias disponibles antes de pagar por cristales.",
+      "ru": "В наборе Shadowverse: Worlds Beyond восемь карт. Перед покупкой кристаллов проверьте, какие билеты подходят для нужного набора и сколько у вас рупий. Оба варианта позволяют получить наборы."
+    }
+  },
+  "racing-master": {
+    "checked": "2026-12-26",
+    "publisher": "Racing Master · App Store Myanmar",
+    "topic": "platform",
+    "url": "https://apps.apple.com/mm/app/racing-master/id6736940411",
+    "storefront": false,
+    "words": {
+      "en": "In Myanmar’s App Store, Racing Master lists Weekly Card separately from Monthly Card (Subscribe). If you want a single week, check the renewal terms on your local payment screen before confirming.",
+      "ko": "미얀마 앱스토어에서 레이싱 마스터의 Weekly Card와 구독형 Monthly Card는 별도 상품입니다. 일주일만 이용할 계획이라면 내 결제 화면에서 기간과 갱신 여부를 확인하세요.",
+      "ja": "ミャンマーのApp StoreにはRacing MasterのWeekly Cardと定期購読のMonthly Cardが別々に掲載されています。1週間だけ利用するなら、購入先の期間と自動更新の有無を確認しましょう。",
+      "zh-tw": "緬甸 App Store 的 Racing Master 將 Weekly Card 和訂閱型 Monthly Card 分開列出。如果只想使用一週，付款前請核對本地商店的有效期及續訂設定。",
+      "pt-br": "Na App Store de Mianmar, Racing Master separa o Weekly Card do Monthly Card por assinatura. Se quiser jogar só por uma semana, confira a duração e a renovação na tela do seu pagamento.",
+      "es-419": "La App Store de Myanmar muestra por separado el Weekly Card y la suscripción Monthly Card de Racing Master. Si solo quieres una semana, revisa el plazo y la renovación en la pantalla de pago de tu región.",
+      "es-es": "En Racing Master, la App Store de Myanmar distingue Weekly Card de Monthly Card por suscripción. Si solo buscas una semana, revisa la duración y las condiciones de renovación de tu tienda.",
+      "ru": "В App Store Мьянмы для Racing Master указаны Weekly Card и отдельная подписка Monthly Card. Если нужна только неделя, до оплаты проверьте срок и условия продления в своём магазине."
+    }
+  },
+  "x-clash-survival-challenge": {
+    "checked": "2026-12-26",
+    "publisher": "X-Clash · App Store US",
+    "topic": "platform",
+    "url": "https://apps.apple.com/us/app/x-clash-survival-challenge/id6744812012",
+    "storefront": false,
+    "words": {
+      "en": "X-Clash lists Deluxe Monthly Card as an auto-renewing Apple subscription. If you only want one month, review your Apple subscriptions and cancel at least 24 hours before the term ends.",
+      "ko": "미국 앱스토어에서 X-Clash의 Deluxe Monthly Card는 자동 갱신되는 구독입니다. 한 달만 이용할 경우 애플 구독 목록에서 만료 최소 24시간 전까지 취소하세요.",
+      "ja": "米国App StoreのX-ClashのDeluxe Monthly Cardは自動更新です。1か月だけ利用する場合はAppleのサブスクリプション一覧から期間終了の24時間前までに解約してください。",
+      "zh-tw": "美國 App Store 的 X-Clash Deluxe Monthly Card 會自動續訂。若只打算使用一個月，請在本期結束至少 24 小時前至 Apple 訂閱項目取消。",
+      "pt-br": "Na App Store dos EUA, o Deluxe Monthly Card de X-Clash tem renovação automática. Para usar só um mês, cancele nas assinaturas da Apple pelo menos 24 horas antes do fim do período.",
+      "es-419": "El Deluxe Monthly Card de X-Clash en la App Store de EE. UU. se renueva automáticamente. Para usarlo solo un mes, cancela en las suscripciones de Apple al menos 24 horas antes de que termine el período.",
+      "es-es": "En la App Store estadounidense, el Deluxe Monthly Card de X-Clash es una suscripción con renovación automática. Si quieres un solo mes, cancélala en Apple con al menos 24 horas de antelación.",
+      "ru": "В американском App Store карта Deluxe Monthly Card для X-Clash продлевается автоматически. Если нужен один месяц, отмените подписку в Apple не позднее чем за 24 часа до окончания срока."
+    }
+  },
+  "sword-x-staff": {
+    "checked": "2026-12-26",
+    "publisher": "Sword x Staff · App Store US",
+    "topic": "receipt",
+    "url": "https://apps.apple.com/us/app/sword-x-staff/id6751270546",
+    "storefront": false,
+    "words": {
+      "en": "In the US App Store, Sword x Staff lists Monthly Benefits and a generic Product at the same price. For monthly rewards, check the item name and claim schedule before paying.",
+      "ko": "미국 앱스토어의 Sword x Staff에는 Monthly Benefits와 가격이 같은 일반 상품도 있습니다. 월간 보상이 목적이라면 결제 전 상품명과 보상 수령 일정을 확인하세요.",
+      "ja": "米国App StoreではSword x StaffのMonthly Benefitsと同額の通常商品があります。月間特典が目的なら価格だけで選ばず、商品名と受取日程を確認しましょう。",
+      "zh-tw": "美國 App Store 的 Sword x Staff 有一項一般商品與 Monthly Benefits 同價。想領取月度獎勵時，請先確認商品名稱及領取日程。",
+      "pt-br": "Na App Store dos EUA, um produto genérico de Sword x Staff tem o mesmo preço de Monthly Benefits. Se quiser os benefícios mensais, confira o nome e as datas para resgatar as recompensas.",
+      "es-419": "La App Store de EE. UU. muestra un artículo de Sword x Staff al mismo precio que Monthly Benefits. Si buscas beneficios mensuales, revisa el nombre y las fechas de entrega.",
+      "es-es": "En la App Store estadounidense, Monthly Benefits de Sword x Staff comparte precio con otro producto. Si buscas las ventajas mensuales, comprueba el nombre y el calendario de recompensas.",
+      "ru": "В американском App Store для Sword x Staff есть обычный товар по той же цене, что и Monthly Benefits. Если нужны награды на месяц, проверьте название и график выдачи."
+    }
+  },
+  "palmon-survival": {
+    "checked": "2026-12-26",
+    "publisher": "Lilith Store · Palmon",
+    "topic": "receipt",
+    "url": "https://store.lilith.com/palmon/global",
+    "storefront": true,
+    "words": {
+      "en": "Lilith sends Palmon Premium Vouchers purchased in its own store by in-game mail. Delivery can be delayed while you’re offline. Log back in and check your mailbox before placing another order.",
+      "ko": "릴리스 자체 상점에서 산 팔몬 프리미엄 바우처는 게임 우편으로 발송됩니다. 로그아웃한 동안 배송이 지연될 수 있으니 다시 결제하기 전에 게임에 접속해 우편함을 확인하세요.",
+      "ja": "Lilithの公式ストアで購入したPalmonのプレミアム券はゲーム内メールで届きます。オフライン中は遅れる場合があるため、再注文前にログインしてメールを確認しましょう。",
+      "zh-tw": "透過 Lilith 官方商店購買的 Palmon Premium Vouchers 會寄到遊戲信箱。離線時可能延遲送達，再次下單前請登入並查看郵件。",
+      "pt-br": "A Lilith envia os Premium Vouchers de Palmon comprados na loja própria pelo correio do jogo. A entrega pode demorar se você estiver offline. Entre no jogo e confira a caixa de entrada antes de repetir o pedido.",
+      "es-419": "Los Premium Vouchers de Palmon comprados en la tienda de Lilith llegan por correo del juego. Si no estás conectado, la entrega puede tardar. Revisa el buzón al entrar antes de volver a pagar.",
+      "es-es": "Lilith entrega por correo del juego los Premium Vouchers de Palmon comprados en su tienda. Si estabas sin conexión, puede haber retrasos. Consulta el buzón al iniciar sesión antes de repetir la compra.",
+      "ru": "Купленные в магазине Lilith ваучеры Premium Vouchers для Palmon приходят на игровую почту. Пока вы вне игры, возможна задержка. Войдите и проверьте письма перед повторной оплатой."
+    }
+  },
+  "call-of-dragons": {
+    "checked": "2026-12-26",
+    "publisher": "Farlight Games · PC FAQ",
+    "topic": "platform",
+    "url": "https://callofdragons.farlightgames.com/faq/",
+    "storefront": false,
+    "words": {
+      "en": "Call of Dragons lets you use the same character on PC and mobile, one device at a time. For a missing PC purchase, select your avatar and open Settings → Other → Support.",
+      "ko": "드래곤의 부름은 PC와 모바일에서 같은 캐릭터로 플레이할 수 있지만 동시 접속은 불가능합니다. PC 결제 후 상품이 오지 않으면 프로필에서 설정 → 기타 → 고객 지원으로 이동하세요.",
+      "ja": "Call of DragonsではPCとスマホで同じキャラクターを使えますが、同時には遊べません。PC購入分が届かない場合はアバターから設定 → その他 → サポートへ進みます。",
+      "zh-tw": "Call of Dragons 可在電腦和手機使用同一角色，但無法同時遊玩。若電腦版購買的商品未到帳，請點頭像，選擇設定 → 其他 → 客服。",
+      "pt-br": "No Call of Dragons você pode usar o mesmo personagem no PC e no celular, um de cada vez. Se a compra no PC não chegar, toque no avatar e abra Configurações → Outros → Suporte.",
+      "es-419": "Call of Dragons permite usar el mismo personaje en PC y celular, en un dispositivo a la vez. Si falta una compra de PC, abre tu avatar y ve a Ajustes → Otros → Soporte.",
+      "es-es": "Puedes jugar con el mismo personaje de Call of Dragons en PC y móvil sin conectarte a la vez. Si no recibes un pedido de PC, pulsa el avatar y abre Ajustes → Otros → Asistencia.",
+      "ru": "В Call of Dragons один персонаж доступен на ПК и телефоне, но не одновременно. Если покупка с ПК не пришла, нажмите на аватар и откройте настройки → другое → поддержка."
+    }
   }
 }

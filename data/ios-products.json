@@ -438,5 +438,49 @@
     "kind": 3,
     "source": "https://apps.apple.com/us/app/reverse-1999/id1672933190",
     "checked": "2026-12-26"
+  },
+  "total-battle-war-strategy": {
+    "store": "Total Battle",
+    "developer": "Scorewarrior",
+    "examples": [
+      "Great package",
+      "Greater package"
+    ],
+    "kind": 3,
+    "source": "https://apps.apple.com/us/app/total-battle-war-strategy/id1274132545",
+    "checked": "2026-12-26"
+  },
+  "umamusume-pretty-derby": {
+    "store": "Umamusume: Pretty Derby",
+    "developer": "Cygames, Inc.",
+    "examples": [
+      "1,500 Carats (2 times only)",
+      "1,500 Carats (4 times only)"
+    ],
+    "kind": 3,
+    "source": "https://apps.apple.com/us/app/umamusume-pretty-derby/id6480433538",
+    "checked": "2026-12-26"
+  },
+  "archero2": {
+    "store": "Archero 2",
+    "developer": "HABBY",
+    "examples": [
+      "Gift Pack 04",
+      "Gift Pack 05"
+    ],
+    "kind": 3,
+    "source": "https://apps.apple.com/us/app/archero-2/id6502820653",
+    "checked": "2026-12-26"
+  },
+  "top-heroes-kingdom-saga": {
+    "store": "Top Heroes: Kingdom Saga",
+    "developer": "River Game HK Limited",
+    "examples": [
+      "Hot Sale Pack 30",
+      "Hot Sale Pack 68"
+    ],
+    "kind": 3,
+    "source": "https://apps.apple.com/us/app/top-heroes-kingdom-saga/id6450953550",
+    "checked": "2026-12-26"
   }
 }

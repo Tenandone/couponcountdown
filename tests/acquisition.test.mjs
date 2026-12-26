@@ -23,6 +23,43 @@ function view(t,p=path,q=tags,referrer,carry,consent='yes'){
  return {w,d,click:s=>d.querySelector(s).click(),store:()=>w.sessionStorage.getItem('cc-acquisition'),
   events:n=>w.dataLayer.filter(x=>x[0]==='event'&&x[1]===n).map(x=>x[2])};
 }
+test('new clickers are distinct across partners within non-overlapping first-session windows',()=>{
+ const q=requests(Date.parse('2026-12-26T00:10:00Z'));
+ const prefix=['total','foreign','partners','newPartners'];
+ for(const key of prefix){
+   assert.deepEqual(q[key+'Previous7'].dateRanges,[{startDate:'2026-12-12',endDate:'2026-12-18'}]);
+   assert.deepEqual(q[key+'7'].dateRanges,[{startDate:'2026-12-19',endDate:'2026-12-25'}]);
+ }
+ for(const [suffix,len] of [['Previous7',7],['7',7],['28',28],['90',90]]){
+   const body=q['newPartners'+suffix],filters=body.dimensionFilter.andGroup.expressions;
+   assert.deepEqual(body.dimensions,[]);
+   assert.deepEqual(body.metrics,[{name:'totalUsers'}]);
+   assert.deepEqual(filters[1].filter.inListFilter.values,['lootbar_click','buffhub_click']);
+   assert.equal(filters[2].filter.fieldName,'firstSessionDate');
+   const dates=filters[2].filter.inListFilter.values;
+   assert.equal(new Set(dates).size,len);
+   assert.equal(dates.at(0),body.dateRanges[0].startDate.replaceAll('-',''));
+   assert.equal(dates.at(-1),body.dateRanges[0].endDate.replaceAll('-',''));
+ }
+});
+test('country breakdown is independent of campaign totals and optional reports can fail safely',async()=>{
+ const now=Date.parse('2026-12-26T00:10:00Z'),q=requests(now);
+ const result=await report('test',now,async(url,{body})=>{
+   if(body===JSON.stringify(q.newPartnersPrevious7))throw Error('optional');
+   if(body===JSON.stringify(q.campaignCountries)){
+     const row=(country,content)=>({
+       dimensionValues:['x','organic_social','cc_us_kingshot',content,country,'buffhub_click'].map(value=>({value})),
+       metricValues:[{value:'2'},{value:'1'}]
+     });
+     return {rows:[row('JP','x_01'),row('JP','bad@content'),row('not-a-country','x_01')]};
+   }
+   return {rows:[]};
+ });
+ assert.deepEqual(result.missing,['newPartnersPrevious7']);
+ assert.deepEqual(result.rows.campaigns,[]);
+ assert.deepEqual(result.rows.campaignCountries,[{sessionManualSource:'x',sessionManualMedium:'organic_social',
+   sessionManualCampaignName:'cc_us_kingshot',sessionManualAdContent:'x_01',countryId:'JP',eventName:'buffhub_click',eventCount:2,totalUsers:1}]);
+});
 test('approved slots are exact and all destinations exist',()=>{
  const slotsMap=acquisitionMap(slots,catalog.items,locales);
  assert.ok(Object.keys(slotsMap).length>=175);

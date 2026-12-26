@@ -98,7 +98,15 @@ export function storefrontCard(l,g,position='catalog',index=0){
 
 export function catalogTemplate(l){
  const c=ui[l];
- return `<template id="catalog-row"><div class="store-actions">
+ // Preserve the local slug as the analytics key when a verified global product has a different slug.
+ const aliases={};
+ if(l!=='ko')for(const g of catalog.items){
+   const d=destinationFor(g,'',Date.now(),l);
+   if(d.linkType!=='info')continue;
+   const productSlug=d.url.split('/').at(-1);
+   if(productSlug!==g.slug)aliases[g.slug]=productSlug;
+ }
+ return `<template id="catalog-row" data-ten-aliases="${esc(JSON.stringify(aliases))}"><div class="store-actions">
  <a class="button find-product" data-product-template="${esc(c.product)}" data-position="catalog" target="_blank" rel="sponsored noopener noreferrer">
  <img width="96" height="96" class="game-art" data-affinity="art" loading="lazy" decoding="async" alt=""><h3 data-affinity="name"></h3>
  <span class="store-sub">LootBar · ${esc(c.ad)}</span><span class="cta-face">${esc(c.browse)}</span></a></div>
