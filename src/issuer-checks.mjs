@@ -22,7 +22,13 @@ function entry(g,l) {
   if (!Object.hasOwn(facts,slug) || Object.hasOwn(holds,slug) ||
       Object.hasOwn(notes,slug) || Object.hasOwn(intent,slug)) return;
   const d = destinationFor(slug,'',Date.now(),l);
-  if (d.category === 'top-up' && (d.grade === 'A' || d.grade === 'B')) return facts[slug];
+  if (d.category !== 'top-up') return;
+  if (d.grade === 'A' || d.grade === 'B') return facts[slug];
+  // A catalog link does not establish stock. A reviewed, non-commercial receipt
+  // reference can still help someone identify an item they bought in the app.
+  const item = facts[slug];
+  if (d.grade === 'C' && d.linkType === 'catalog' && item.catalogReference === true &&
+      item.topic === 'receipt' && !item.storefront && item.url.startsWith('https://apps.apple.com/')) return item;
 }
 
 export const issuerDate = (g,l='en') => entry(g,l)?.checked ?? '';

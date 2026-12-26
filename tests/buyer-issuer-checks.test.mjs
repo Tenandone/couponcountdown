@@ -24,7 +24,13 @@ test('Every additional publisher claim has a source, a date and separate transla
       seen.add(copy);
       const d = destinationFor(slug,'',Date.now(),l);
       const html = issuerChecks(l,{slug});
-      if (!['A','B'].includes(d.grade)) {
+      const receiptOnly = d.grade === 'C' && d.linkType === 'catalog' && slug === 'wild-water-world';
+      if (receiptOnly) {
+        assert.equal(item.topic,'receipt');
+        assert.equal(source.host,'apps.apple.com');
+        assert.doesNotMatch(html,/lootbar|buffhub|data-discovery/i);
+      }
+      if (!['A','B'].includes(d.grade) && !receiptOnly) {
         assert.equal(html,'');
         continue;
       }

@@ -52,5 +52,5 @@ test('Editorial overrides and escaping work without changing the direct URL',()=
  const g={...catalog.items.find(x=>x.slug==='genshin-impact'),names:{en:'A <Test>'},content:{en:{title:'Custom title',description:'Custom description',h1:'Custom H1',cta:'Custom CTA',faq:[['Question?','Answer.']]}}};
  const html=detail('en',g,catalog.items,'https://couponcountdown.com',{css:'/a.css',js:'/a.js'},'');
  for(const value of ['Custom title','Custom description','Custom H1','Custom CTA','Question?'])assert.ok(html.includes(value));
- assert.ok(html.includes(g.url));assert.equal(escape('<script>"&'), '&lt;script&gt;&quot;&amp;');
+ assert.ok(html.includes('https://www.lootbar.com/shop/ten/top-up/genshin-impact-top-up'));assert.equal(escape('<script>"&'), '&lt;script&gt;&quot;&amp;');
 });

@@ -5,6 +5,8 @@ import policy from '../data/offers.json' with {type:'json'};
 import deals from '../data/deals.json' with {type:'json'};
 import raw from '../data/lootbar-catalog.raw.json' with {type:'json'};
 import english from '../data/lootbar-english.raw.json' with {type:'json'};
+import globalPairs from '../data/lootbar-global.json' with {type:'json'};
+import {localeOrder} from './locales.mjs';
 import names from '../data/game-content.json' with {type:'json'};
 import {partnerFor} from './partners.mjs';
 
@@ -131,8 +133,20 @@ function adapter(products){
 export const offerFor=adapter(policy.products);
 
 function localizedUrl(g,p,locale){
+  if(locale==='ko'||!localeOrder.includes(locale))return g.url;
+  // The unprefixed TEN store is the merchant's x-default. No localized TEN URL is synthesized.
+  // A product may have a different slug in that store. Require its exact ko/global sitemap pair.
+  const pair=Object.hasOwn(globalPairs.products,g.slug)?globalPairs.products[g.slug]:null;
+  if(pair){
+    const item=localized.get(pair.ten);
+    if(item&&/^[a-z0-9-]+$/.test(item.slug)&&pair.ko==='https://www.lootbar.com/ko/'+g.category+'/'+g.slug&&
+       pair.global==='https://www.lootbar.com/'+g.category+'/'+item.slug&&
+       item.url==='https://www.lootbar.com/shop/ten/'+g.category+'/'+item.slug&&
+       (g.slug===item.slug||g.image&&item.image===g.image))return item.url;
+    return g.url;
+  }
   const row=localized.get(p.englishUrl);
-  if(locale==='en'&&row&&row.slug===g.slug&&row.url==='https://www.lootbar.com/shop/ten/'+g.category+'/'+g.slug&&
+  if(row&&row.slug===g.slug&&row.url==='https://www.lootbar.com/shop/ten/'+g.category+'/'+g.slug&&
      (row.name===names[g.slug]?.names?.en||row.image===g.image)&&indexMatch(p,'en'))return row.url;
   return g.url;
 }
@@ -156,7 +170,7 @@ export function resolveDestination(g,p,country='',now=Date.now(),locale='ko'){
   const partner=partnerFor(g.slug);
   if(partner)return {...base,state:'conditions',grade:'A',provider:partner.provider,actionable:true,url:partner.url,linkType:'buffhub',reason:'owner-partner',
     productStatus:'unknown',linkStatus:'previously_verified',affiliateStatus:'referral_preserved',reviewStatus:'manual_review',externalUntil:null,nextReviewAt:null};
-  if(a.enabled)return {...base,...a,grade:'A',linkType:a.state==='restricted'?'regional':'purchase'};
+  if(a.enabled)return {...base,...a,url:localizedUrl(g,p,locale),grade:'A',linkType:a.state==='restricted'?'regional':'purchase'};
   if(p.state!=='review'||!['B','C'].includes(p.grade)||hardStop(g,p,now)||referralStatus(g)!=='archived-match'||
     !regionList(p.excluded??[])||p.excluded?.length||p.productStatus==='restricted'||raw.source!==shop||catalog.source!==shop)return deny(a.reason);
   // Review age and transient failures alone never unpublish a known destination.

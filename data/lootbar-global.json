@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-12-26",
+  "source": "https://www.lootbar.com/sitemap-en.xml",
+  "sha256": "3c20ab1a152cd80864a42c0cee57d74755aa71fd8d75e5e63fbf4db1bf06d1f2",
+  "method": "Exact en and x-default paired with ko in one merchant sitemap item. TEN URLs copied from the archived operator catalog. No availability or commission inference.",
+  "products": {
+    "genshin-impact": {
+      "ko": "https://www.lootbar.com/ko/top-up/genshin-impact",
+      "global": "https://www.lootbar.com/top-up/genshin-impact-top-up",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/genshin-impact-top-up"
+    },
+    "honkai-star-rail": {
+      "ko": "https://www.lootbar.com/ko/top-up/honkai-star-rail",
+      "global": "https://www.lootbar.com/top-up/honkai-star-rail-top-up",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/honkai-star-rail-top-up"
+    },
+    "zenless-zone-zero": {
+      "ko": "https://www.lootbar.com/ko/top-up/zenless-zone-zero",
+      "global": "https://www.lootbar.com/top-up/zenless-zone-zero",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/zenless-zone-zero"
+    },
+    "wuthering-waves": {
+      "ko": "https://www.lootbar.com/ko/top-up/wuthering-waves",
+      "global": "https://www.lootbar.com/top-up/wuthering-waves",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/wuthering-waves"
+    },
+    "last-war-survival": {
+      "ko": "https://www.lootbar.com/ko/top-up/last-war-survival",
+      "global": "https://www.lootbar.com/top-up/last-war-survival",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/last-war-survival"
+    },
+    "pubg": {
+      "ko": "https://www.lootbar.com/ko/top-up/pubg",
+      "global": "https://www.lootbar.com/top-up/pubg",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/pubg"
+    },
+    "tiles-survive": {
+      "ko": "https://www.lootbar.com/ko/top-up/tiles-survive",
+      "global": "https://www.lootbar.com/top-up/tiles-survive",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/tiles-survive"
+    },
+    "free-fire": {
+      "ko": "https://www.lootbar.com/ko/top-up/free-fire",
+      "global": "https://www.lootbar.com/top-up/free-fire-top-up",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/free-fire-top-up"
+    },
+    "nikke": {
+      "ko": "https://www.lootbar.com/ko/top-up/nikke",
+      "global": "https://www.lootbar.com/top-up/nikke",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/nikke"
+    },
+    "chaos-zero-nightmare": {
+      "ko": "https://www.lootbar.com/ko/top-up/chaos-zero-nightmare",
+      "global": "https://www.lootbar.com/top-up/czn-crystals",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/czn-crystals"
+    },
+    "brawl-stars": {
+      "ko": "https://www.lootbar.com/ko/top-up/brawl-stars",
+      "global": "https://www.lootbar.com/top-up/brawl-stars-top-up",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/brawl-stars-top-up"
+    },
+    "gossip-harbor-merge-story": {
+      "ko": "https://www.lootbar.com/ko/top-up/gossip-harbor-merge-story",
+      "global": "https://www.lootbar.com/top-up/gossip-harbor-merge-story",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/gossip-harbor-merge-story"
+    },
+    "roblox-robux": {
+      "ko": "https://www.lootbar.com/ko/top-up/roblox-robux",
+      "global": "https://www.lootbar.com/top-up/rblx-rbx",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/rblx-rbx"
+    },
+    "taka": {
+      "ko": "https://www.lootbar.com/ko/top-up/taka",
+      "global": "https://www.lootbar.com/top-up/taka",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/taka"
+    },
+    "apex-legends": {
+      "ko": "https://www.lootbar.com/ko/top-up/apex-legends",
+      "global": "https://www.lootbar.com/top-up/apex-top-up",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/apex-top-up"
+    },
+    "sword-of-justice": {
+      "ko": "https://www.lootbar.com/ko/top-up/sword-of-justice",
+      "global": "https://www.lootbar.com/top-up/sword-of-justice",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/sword-of-justice"
+    },
+    "epic-seven": {
+      "ko": "https://www.lootbar.com/ko/top-up/epic-seven",
+      "global": "https://www.lootbar.com/top-up/epic-7-skystones",
+      "ten": "https://www.lootbar.com/shop/ten/top-up/epic-7-skystones"
+    },
+    "roblox-gift-card-us": {
+      "ko": "https://www.lootbar.com/ko/gift-card/roblox-gift-card-us",
+      "global": "https://www.lootbar.com/gift-card/roblox-us-gift-card",
+      "ten": "https://www.lootbar.com/shop/ten/gift-card/roblox-us-gift-card"
+    }
+  }
+}

@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import catalog from '../data/catalog.json' with {type:'json'};
 import english from '../data/lootbar-english.raw.json' with {type:'json'};
+import pairs from '../data/lootbar-global.json' with {type:'json'};
 import policy from '../data/offers.json' with {type:'json'};
 import {destinationFor,discovered,resolveDestination} from '../src/offers.mjs';
 import {scanHTML} from '../scripts/check-offers.mjs';
@@ -44,7 +45,7 @@ test('separate one reminder from evidence, external validity and commission elig
  assert.deepEqual(dates.slice(3,7).map(t=>at(approved,{},t).reviewStatus),['current','due','due','overdue']);
 });
 test('exact per-locale paths, no synthetic names, with eight languages and 238 products',()=>{
- const en=new Set(english.map(x=>x.url));
+ const en=new Map(english.map(x=>[x.url,x]));
  assert.equal(games.length,238);
  assert.equal(localeOrder.length,8);
  for(const locale of localeOrder)for(const g of games){
@@ -54,9 +55,21 @@ test('exact per-locale paths, no synthetic names, with eight languages and 238 p
      assert.equal(d.linkType,'info');
      assert.equal(d.productStatus,'unknown');
      assert.equal(d.affiliateStatus,'referral_preserved');
-     assert.ok(d.url===g.url||locale==='en'&&en.has(d.url)&&d.url.endsWith('/shop/ten/'+g.category+'/'+g.slug));
-   }else if(d.linkType==='catalog')assert.equal(d.url,catalog.source);
-   else if(d.provider==='lootbar')assert.equal(d.url,d.enabled?g.url:null);
+   }
+   if(d.linkType==='catalog')assert.equal(d.url,catalog.source);
+   else if(d.provider==='lootbar'){
+     if(!d.actionable&&!d.enabled){assert.equal(d.url,null);continue;}
+     if(locale==='ko'){assert.equal(d.url,g.url);continue;}
+     const proof=pairs.products[g.slug],item=en.get(d.url);
+     assert.ok(item,g.slug+' '+locale);
+     assert.equal(d.url,proof?.ten||policy.products[g.slug].englishUrl);
+     assert.equal(d.url,'https://www.lootbar.com/shop/ten/'+g.category+'/'+item.slug);
+     if(item.slug!==g.slug){
+       assert.equal(proof.ko,'https://www.lootbar.com/ko/'+g.category+'/'+g.slug);
+       assert.equal(proof.global,'https://www.lootbar.com/'+g.category+'/'+item.slug);
+       assert.equal(item.image,g.image);
+     }
+   }
  }
 });
 test('confirmed redirects preserve the exact game and campaign, no shop escape after a hard stop',()=>{
