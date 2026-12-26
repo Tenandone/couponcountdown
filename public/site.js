@@ -1043,6 +1043,12 @@ function click(event){
   const clickNames={tiktok:'tiktok_cta_click',lootbar:'lootbar_click',buffhub:'buffhub_click'};
   if(!Object.hasOwn(clickNames,a.dataset.outbound))return;
   track(clickNames[a.dataset.outbound],outbound);
+  // A provider click can open product information or a purchase link. These
+  // mutually exclusive detail events are not extra clicks, orders or revenue.
+  if(a.dataset.outbound!=='tiktok'){
+    if(outbound.link_type==='info')track('affiliate_product_info',outbound);
+    else if(['purchase','regional','buffhub'].includes(outbound.link_type))track('affiliate_purchase_intent',outbound);
+  }
   if(a.dataset.outbound!=='tiktok'&&outbound.entry_surface==='button')track('topup_cta_click',outbound);
   if(surface==='discount')track('offer_click',outbound);
   if(a.dataset.position?.includes('sticky'))track('sticky_cta_click',outbound);
