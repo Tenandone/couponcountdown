@@ -1,3 +1,8 @@
+import {issuerChecks} from './issuer-checks.mjs';
+import {iosItems} from './ios-products.mjs';
+import {esCheck} from './es-checks.mjs';
+import {standards,globalRoutes,englishRoutes,readingList,sellerWarning} from './acquisition-content.mjs';
+import {productIntent,intentTitle,intentDescription} from './product-intent.mjs';
 import {shareBar,buyerIndex} from './share.mjs';
 import {buyerNotes,buyerTitle,buyerDescription} from './buyer-notes.mjs';
 import ui from '../data/home-ux.json' with {type:'json'};
@@ -44,18 +49,15 @@ function productCTA(g,l,label,pos){
 }
 function adLabel(l){return `<span class="ad-label">${locales[l].adLabel}</span>`;}
 export function header(l,g){const t=locales[l];return `<a class="skip" href="#main">${t.skip}</a><header class="header shell"><a class="brand" href="/${l}/" aria-label="CouponCountdown ${t.home}"><span class="brand-mark">${bolt}</span><span>Coupon<span class="brand-light">Countdown</span></span></a><nav aria-label="${t.games}">${helpLink(l,'header','','Discord')}<a class="nav-games" href="/${l}/#games" aria-label="${t.games} · ${t.search}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>${t.games}</span></a><details class="language"><summary><span class="globe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></span><span class="language-full">${t.label}</span><span class="language-mini">${l.toUpperCase()}</span></summary><div class="language-menu">${localeOrder.filter(k=>locales[k]).map(k=>`<a href="${route(k,g)}" lang="${locales[k].tag}" hreflang="${hreflang(k)}" data-language="${k}" ${k===l?'aria-current="true"':''}>${locales[k].label}</a>`).join('')}</div></details><button type="button" class="theme-button" data-theme-toggle aria-label="${network[l].mode}"><svg class="night-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="day-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header>`;}
-function relatedCard(g,l,commercial){
+function relatedCard(g,l){
   const t=locales[l],name=gameName(g,l),hasGuide=guideSlugs.includes(g.slug);
-  const info=hasGuide?`<a class="guide-shortcut" href="${route(l,g)}#codes">${copy[l].codes} →</a>`:'';
-  const d=destinationFor(g,'',Date.now(),l);
-  const product=commercial&&['purchase','info'].includes(d.linkType);
-  const target=product?`href="${escape(d.url)}" target="_blank" rel="sponsored noopener noreferrer" data-position="related" data-outbound="lootbar" data-game="${g.slug}" data-name="${escape(name)}" ${routingAttributes(d,l)}`:`href="${route(l,g)}"`;
-  const ad=product?`<small class="related-fee">LootBar · ${escape(ui[l].ad)} · ${escape(ui[l].product)}</small>`:'';
-  const action=info||`<a class="guide-shortcut" href="${route(l,g)}">${t.detail} →</a>`;
-  return `<article class="game-card" data-slug="${g.slug}" data-category="${g.category}" data-availability="${!eligible(g)?'maintenance':status(g,l).state==='restricted'?'restricted':'available'}" data-search="${escape([name,g.name,g.slug,...Object.values(g.names||{}),...(g.aliases||[])].join(' '))}"><a class="game-art" ${target} tabindex="-1" aria-label="${escape(name)}"><img src="${g.localImage}" srcset="${g.smallImage} 160w${g.artWidth>160?`, ${g.localImage} ${g.artWidth}w`:''}" sizes="(max-width: 650px) 45vw, (max-width: 1100px) 23vw, 190px" alt="" width="320" height="320" loading="lazy" decoding="async"></a><div class="game-body"><h3><a ${target}>${escape(name)}</a>${ad}</h3>${action}</div></article>`;}
+  const info=hasGuide?`<a class="guide-shortcut" aria-label="${escape(name)} · ${escape(copy[l].codes)} →" href="${route(l,g)}#codes">${copy[l].codes} →</a>`:'';
+  const target=`href="${route(l,g)}"`;
+  const action=info||`<a class="guide-shortcut" aria-label="${escape(name)} · ${escape(t.detail)} →" href="${route(l,g)}">${t.detail} →</a>`;
+  return `<article class="game-card" data-slug="${g.slug}" data-category="${g.category}" data-availability="${!eligible(g)?'maintenance':status(g,l).state==='restricted'?'restricted':'available'}" data-search="${escape([name,g.name,g.slug,...Object.values(g.names||{}),...(g.aliases||[])].join(' '))}"><a class="game-art" ${target} tabindex="-1" aria-label="${escape(name)}"><img src="${g.localImage}" srcset="${g.smallImage} 160w${g.artWidth>160?`, ${g.localImage} ${g.artWidth}w`:''}" sizes="(max-width: 650px) 45vw, (max-width: 1100px) 23vw, 190px" alt="" width="320" height="320" loading="lazy" decoding="async"></a><div class="game-body"><h3><a ${target}>${escape(name)}</a></h3>${action}</div></article>`;}
 function linkReason(t){return `<aside class="link-reason"><h2>${t.whyTitle}</h2><p>${t.whyText}<br>${t.whyReturn}</p></aside>`;}
 function faq(t,items){return `<section class="faq shell"><div><span class="section-kicker">FAQ</span><h2>${t.faq}</h2></div><div>${items.map(([q,a])=>`<details><summary>${escape(q)}<span aria-hidden="true">+</span></summary><p>${escape(a)}</p></details>`).join('')}</div></section>`;}
-export function footer(l){const t=locales[l];return `<footer class="shell">${viewCounter(l)}${links(l,['guides','events','top-up','about','terms'],'footer-nav')}<div class="footer-top"><a class="brand" href="/${l}/"><span class="brand-mark">${bolt}</span><span>Coupon<span class="brand-light">Countdown</span></span></a><span>${t.footer}</span></div><p>${t.affiliate}</p><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} Coupon Countdown</span>${helpLink(l,'footer','',copy[l].help+' · SLG NEXUS')}<a href="/${l}/markets/">${marketCopy[l].title}</a><a href="/${l}/privacy/">${t.privacy}</a><button class="text-button" data-analytics-settings>${t.settings}</button></div></footer><aside class="consent" aria-label="${escape(t.settings)}" hidden><p>${t.consent}</p><button data-consent="yes">${t.allow}</button><button data-consent="no">${t.decline}</button></aside>`;}
+export function footer(l,includeMarkets=false){const t=locales[l];return `<footer class="shell">${viewCounter(l)}${links(l,['guides','events','top-up','about','terms'],'footer-nav')}<div class="footer-top"><a class="brand" href="/${l}/"><span class="brand-mark">${bolt}</span><span>Coupon<span class="brand-light">Countdown</span></span></a><span>${t.footer}</span></div><p>${t.affiliate}</p><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} Coupon Countdown</span>${helpLink(l,'footer','',copy[l].help+' · SLG NEXUS')}${includeMarkets?`<a href="/${l}/markets/">${marketCopy[l].title}</a>`:''}<a href="/${l}/privacy/">${t.privacy}</a><button class="text-button" data-analytics-settings>${t.settings}</button></div></footer><aside class="consent" aria-label="${escape(t.settings)}" hidden><p>${t.consent}</p><button data-consent="yes">${t.allow}</button><button data-consent="no">${t.decline}</button></aside>`;}
 function purchaseBar(l,g,pos){
   if(!g)return '';
   const c=ui[l],p=partnerFor(g.slug),offer=destinationFor(g,'',Date.now(),l),info=offer.grade==='B';
@@ -119,6 +121,7 @@ export function home(l,games,origin,assets,ga,root=false){
   ${root?'<p class="purchase-note"><strong>Buying from another country?</strong> Choose the region of your game account, even when travelling. The currency shown at checkout can differ from the one you use at home. Compare the final price with your in-game store, including exchange fees. <a href="/en/top-up/">Top-up guide →</a></p>':''}
   <section class="recent-section" hidden><h2>${t.recent}</h2><div class="recent-list"></div></section>
  </section>
+ ${root?globalRoutes():l==='en'?englishRoutes():''}
  ${buyerIndex(l,games,escape)}
  <div class="shell home-news">
   <div class="spotlight" ${events?'':'hidden'}><a href="/${l}/games/kingshot/"><img src="${ks?.smallImage||'/icons/icon-192.png'}" width="52" height="52" loading="lazy" alt="">${escape(gameName(ks||{name:'Kingshot'},l))} →</a>${events}</div>
@@ -127,7 +130,7 @@ export function home(l,games,origin,assets,ga,root=false){
  </div>
 
  <section class="shell tiktok" aria-labelledby="tiktok-heading"><div class="tiktok-content">${adLabel(l)}<h2 id="tiktok-heading">${t.tiktok}</h2><p class="offer-note">${t.offerNote}</p></div><div class="hero-actions">${outbound(TIKTOK,t.rechargeTikTok,'tiktok','hero')}</div></section>
- ${faq(t,t.faqItems)}<nav class="mini-nav" aria-label="${escape(c.topup+' · '+c.guide+' · '+c.events)}"><a href="#games">${icon('search')}${escape(c.topup)}</a><a href="/${l}/guides/">${icon('book')}${escape(c.guide)}</a><a href="/${l}/events/">${icon('ticket')}${escape(c.events)}</a><a href="/${l}/guides/#saved">${icon('bookmark')}${escape(c.saved)}</a></nav></main>${footer(l)}${ld({'@context':'https://schema.org','@type':'WebSite',name:'Coupon Countdown',url:root?origin+'/':origin+'/'+l+'/',inLanguage:t.tag})}</body></html>`;
+ ${faq(t,t.faqItems)}<nav class="mini-nav" aria-label="${escape(c.topup+' · '+c.guide+' · '+c.events)}"><a href="#games">${icon('search')}${escape(c.topup)}</a><a href="/${l}/guides/">${icon('book')}${escape(c.guide)}</a><a href="/${l}/events/">${icon('ticket')}${escape(c.events)}</a><a href="/${l}/guides/#saved">${icon('bookmark')}${escape(c.saved)}</a></nav></main>${footer(l,true)}${ld({'@context':'https://schema.org','@type':'WebSite',name:'Coupon Countdown',url:root?origin+'/':origin+'/'+l+'/',inLanguage:t.tag})}</body></html>`;
 }
 export function detail(l,g,games,origin,assets,ga){
   const t=locales[l],c=copy[l],name=gameName(g,l),over=g.content?.[l]||{},offer=status(g,l);
@@ -140,8 +143,8 @@ export function detail(l,g,games,origin,assets,ga){
   const heading=buyerTitle(l,g)&&(partner||!blocked)&&!over.cta?name+' · '+ui[l].topup:hold?name+' · '+ui[l][hold.reason]:browse&&!hasGuide?subject:(!blocked&&over.h1)|| (hasGuide?name+' · '+(partner||!blocked?ui[l].topup+' · ':'')+c.codes:blocked?subject+' · '+offer.label:fill(top?t.gameH1:key?t.keyTitle:t.giftTitle,name));
   const sku=ui[l].items[g.slug]||'';
   const productName=[name,sku].filter(Boolean).join(' ');
-  const title=(!blocked&&over.title)||buyerTitle(l,g)||(partner||!blocked?productName+' · '+ui[l].intent+(hasGuide?' · '+c.codes:'') :heading);
-  const description=(!blocked&&over.description)||buyerDescription(l,g)||(hold?heading+' · '+ui[l].conditions:(partner||!blocked)&&!over.description?[productName,partner?.name||"LootBar",ui[l].savings,ui[l].risks[g.slug]].join(" · "):browse&&!hasGuide?subject+' · '+note:(!blocked&&!restricted&&over.description)||(hasGuide?name+' · '+reviewText(l,g.slug).about:blocked||restricted?subject+' · '+offer.note:
+  const title=(!blocked&&over.title)||buyerTitle(l,g)||intentTitle(l,g)||(partner||!blocked?productName+' · '+ui[l].intent+(hasGuide?' · '+c.codes:'') :heading);
+  const description=(!blocked&&over.description)||buyerDescription(l,g)||intentDescription(l,g)||esCheck(l,g)||(hold?heading+' · '+ui[l].conditions:(partner||!blocked)&&!over.description?[productName,partner?.name||"LootBar",ui[l].savings,ui[l].risks[g.slug]].join(" · "):browse&&!hasGuide?subject+' · '+note:(!blocked&&!restricted&&over.description)||(hasGuide?name+' · '+reviewText(l,g.slug).about:blocked||restricted?subject+' · '+offer.note:
     (top?fill(t.gameDescription,name):title+'. '+t.keyIntro)));
   const faqs=blocked||restricted?[]:over.faq||(top?t.gameFaq.map(x=>x.map(y=>fill(y,name))):t.faqItems);
   const intro=hold?ui[l][hold.reason]:browse?note:offer.note||(top?t.gameIntro:t.keyIntro);
@@ -159,7 +162,7 @@ export function detail(l,g,games,origin,assets,ga){
       ${purchaseBar(l,g,'detail_top')}
       ${(!blocked||hasGuide)?`<div class="fast-path">${hasGuide?`<a href="#codes">${c.codes}</a>`:''}${partner?partnerJump(l,g.slug,'detail_nav'):!blocked?`<a href="#offers">${ui[l].conditions} ↓</a>`:''}${hold?'':`<a href="#compare">${network[l].compare} ↓</a>`}</div>`:''}
       ${shareBar(l)}
-      ${buyerNotes(l,g)}
+      ${buyerNotes(l,g)}${productIntent(l,g)}${sellerWarning(l,g)}${issuerChecks(l,g)}${iosItems(l,g,escape)}
       ${hasGuide?reviewGame(l,g.slug):''}
       ${guide(l,g.slug)}
       ${hasGuide?sourcesPanel(l,g.slug):''}
@@ -169,14 +172,14 @@ export function detail(l,g,games,origin,assets,ga){
         <div>${browse?`<div class="discovery-info"><p class="card-fee">${adLabel(l)} ${ui[l].fee}</p>${discovery(l,g,'detail_hero')}</div>`:blocked?`<p data-maintenance="true" class="product-note">${escape(ui[l].blocked)}</p>`:productCTA(g,l,over.cta||(top?ui[l].buy:t.buy),'detail_hero')}
           ${restricted?`<span class="market-prompt">${ui[l].market}</span>`:''}${blocked?'':`<p class="product-note">${t.onLootbar} ${arrow}</p>`}</div>
       </section>`}
-      ${blocked&&!hasGuide?(hold?`<details class="archived"><summary>${escape(ui[l].conditions)}</summary>${worksheet(l,g)}</details>`:worksheet(l,g)):''}
+      ${(blocked||info)&&!hasGuide?(hold?`<details class="archived"><summary>${escape(ui[l].conditions)}</summary>${worksheet(l,g)}</details>`:worksheet(l,g)):''}
       ${hold?'':`<details class="cost-tools"><summary>${network[l].compare} · ${escape(name)}</summary>${desk(l,g.slug)}</details>`}
       ${blocked?'':linkReason(t)}
       ${top&&!blocked?`<section class="steps"><h2>${t.how}</h2><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol></section>`:''}
     </div>
     ${faqs.length?faq(t,faqs):''}
     <section class="shell related"><h2>${t.related}</h2>
-      <div class="game-grid">${related.map(x=>relatedCard(x,l,!partner&&!restricted&&(!blocked||info))).join('')}</div>
+      <div class="game-grid">${related.map(x=>relatedCard(x,l)).join('')}</div>
     </section></main>`+footer(l)+((blocked&&!partner&&!info)||publishing.placement==='inline'?'':purchaseBar(l,g,'sticky'));
   const page={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:origin+route(l,g),inLanguage:t.tag,
     mainEntity:{'@type':'Thing',name},breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
@@ -212,9 +215,9 @@ export function extraPage(l,key,games,origin,assets,ga) {
    <section id="choose-game"><h2>${ui[l].topup}</h2>
    <label class="offer-filter">${locales[l].search}<input type="search" data-offer-search autocomplete="off"></label>
    <p data-offer-empty role="status" hidden>${locales[l].noResults}</p>
-   <p class="collection-fee">${ui[l].fee}</p><div class="store-grid offer-list">${available.map((g,i)=>storefrontCard(l,g,'topup',i)).join('')}</div></section>${buyerIndex(l,games,escape)}${compare(l)}`;
+   <p class="collection-fee">${ui[l].fee}</p><div class="store-grid offer-list">${available.map((g,i)=>storefrontCard(l,g,'topup',i)).join('')}</div></section>${buyerIndex(l,games,escape)}${readingList(l,games,ui[l].conditions,escape)}${compare(l)}`;
  }
- if(key==='terms'||key==='about')html=`<p>${key==='about'?t.editorial:t.termsBody}</p><h2>${c.help}</h2><p>${c.request}</p>
+ if(key==='terms'||key==='about')html=`<p>${key==='about'?t.editorial:t.termsBody}</p>${key==='about'?standards(l):''}<h2>${c.help}</h2><p>${c.request}</p>
   <p>${locales[l].affiliate}</p>${helpLink(l,key,'',c.help+' →')}${links(l,['guides','events'])}`;
  return start+`<main id="main" class="shell hub-section"><span class="kicker">COUPON COUNTDOWN</span><h1>${heading}</h1>${html}</main>`+footer(l)+'</body></html>';
 }

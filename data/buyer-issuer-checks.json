@@ -1,0 +1,376 @@
+{
+  "valorant": {
+    "checked": "2026-12-26",
+    "publisher": "Riot Games",
+    "topic": "platform",
+    "url": "https://support.riotgames.com/en-us/riot/events/prepaid-gift-cards",
+    "storefront": false,
+    "words": {
+      "en": "Buying a VALORANT prepaid card? Check your PC account region before paying. Riot restricts these codes by region and warns that it cannot help with invalid cards from unauthorized sellers.",
+      "ja": "VALORANTのプリペイドカードはPC用で、地域制限があります。アカウントの地域を照合してください。非正規の販売店で買った無効なカードはRiotのサポート対象外です。",
+      "pt-br": "O cartão pré-pago de VALORANT é para PC e tem trava regional. Confira a região da conta. A Riot não oferece suporte a cartões inválidos de lojas não autorizadas.",
+      "ko": "발로란트 선불카드는 PC용이며 지역 제한이 있습니다. 내 계정 지역과 대조하세요. 라이엇은 미승인 판매처에서 산 카드가 작동하지 않아도 지원이 어렵다고 안내합니다.",
+      "es-419": "Las tarjetas de VALORANT para PC tienen bloqueo regional. Confirma la región de tu cuenta. Riot no da soporte si falla una tarjeta de un vendedor no autorizado.",
+      "es-es": "Comprueba la región antes de comprar una tarjeta prepago de VALORANT. Estas tarjetas solo sirven en PC y Riot no cubre fallos de las adquiridas en tiendas no autorizadas.",
+      "zh-tw": "VALORANT 預付卡僅限電腦版，且有區域限制。先核對帳號地區。向未授權賣家購買的卡片若無法使用，Riot 無法提供協助。",
+      "ru": "Карты предоплаты VALORANT действуют на ПК в определённом регионе. Сверьте регион учётной записи. Riot не поможет с нерабочей картой от неавторизованного продавца."
+    }
+  },
+  "tft-teamfight-tactics": {
+    "checked": "2026-12-26",
+    "publisher": "Riot Games",
+    "topic": "currency",
+    "url": "https://support.riotgames.com/en-us/tft/events/tft-coins/",
+    "storefront": false,
+    "words": {
+      "en": "Check which device you will use for the purchase. TFT Mobile prices items in TFT Coins (TC), while the PC store uses RP. Match the currency symbol on your chosen arena or pass.",
+      "ja": "購入する端末を先に決めましょう。モバイル版TFTではTFTコイン（TC）、PC版ではRPを使用します。アリーナやパスの通貨表示を確認してください。",
+      "pt-br": "No TFT para celular, procure Moedas TFT (TC). No PC, a loja usa RP. Confira a sigla ao lado da arena ou do passe no aparelho em que vai comprar.",
+      "ko": "전략적 팀 전투 모바일 상점은 TFT 코인(TC), PC 상점은 RP를 사용합니다. 패스나 결투장을 살 기기에서 통화 표시부터 보세요.",
+      "es-419": "En TFT para celular los precios están en Monedas de TFT (TC). En PC se usa RP. Revisa el símbolo junto a la arena o el pase en tu dispositivo.",
+      "es-es": "Si vas a comprar un pase o una arena, abre la tienda desde el dispositivo donde pagarás. En móvil se usan monedas de TFT (TC) y en ordenador, RP.",
+      "zh-tw": "手機版聯盟戰棋使用 TFT 代幣（TC），電腦版商店使用 RP。先在要購買的裝置查看競技場或通行證旁的貨幣符號。",
+      "ru": "В мобильной версии TFT цены указаны в монетах TFT (TC), а на ПК — в RP. Сверьте значок валюты рядом с ареной или пропуском на устройстве покупки."
+    }
+  },
+  "2xko": {
+    "checked": "2026-12-26",
+    "publisher": "Riot Games",
+    "topic": "currency",
+    "url": "https://2xko.riotgames.com/en-gb/news/game-updates/progression-personalization-in-2xko/",
+    "storefront": false,
+    "words": {
+      "en": "In 2XKO, check if a cosmetic also accepts Credits before buying KO Points. Riot’s pass guide says Epilogue levels require XP and cannot be purchased with KO Points.",
+      "ja": "2XKOの外見アイテムはクレジットでも購入できる場合があります。パスのエピローグはXPが必要で、KOポイントでは解放できません。",
+      "pt-br": "Antes de comprar Pontos KO em 2XKO, veja se o visual aceita Créditos. Os níveis de epílogo do passe exigem XP e não podem ser comprados com Pontos KO.",
+      "ko": "2XKO에서 꾸미기 아이템에 크레딧도 쓸 수 있는지 확인하세요. 패스의 에필로그 단계에는 경험치가 필요해 KO 포인트로 구매할 수 없습니다.",
+      "es-419": "En 2XKO algunos aspectos aceptan créditos. Antes de comprar puntos KO, toma en cuenta que los niveles del epílogo del pase solo se desbloquean con experiencia.",
+      "es-es": "Mira si puedes adquirir el accesorio de 2XKO con créditos. Los niveles del epílogo del pase requieren experiencia y no admiten pagos con puntos KO.",
+      "zh-tw": "購買 2XKO 的 KO 點數前，先看造型能否用點數以外的 Credits 取得。通行證尾聲等級需累積經驗值，無法用 KO 點數購買。",
+      "ru": "В 2XKO часть косметических предметов доступна за кредиты. Для уровней эпилога пропуска нужен опыт, купить их за очки KO нельзя."
+    }
+  },
+  "apex-legends": {
+    "checked": "2026-12-26",
+    "publisher": "EA",
+    "topic": "platform",
+    "url": "https://help.ea.com/en/articles/apex-legends/missing-content/",
+    "storefront": false,
+    "words": {
+      "en": "Nintendo Switch 2 has its own Apex Coins wallet. Coins bought there stay there. Check the shared PC, PlayStation and Xbox wallet separately.",
+      "ja": "Nintendo Switch 2のApexコインは専用ウォレットに入ります。PC・PlayStation・Xboxの共通残高とは別に確認しましょう。",
+      "pt-br": "As Moedas Apex do Nintendo Switch 2 ficam em uma carteira exclusiva. Consulte o saldo de PC, PlayStation e Xbox separadamente.",
+      "ko": "닌텐도 스위치 2에서 산 Apex 코인은 그 기기 전용 지갑에 들어갑니다. PC·플레이스테이션·엑스박스의 공용 잔액과 구분하세요.",
+      "es-419": "Las monedas Apex de Nintendo Switch 2 tienen su propia billetera. PC, PlayStation y Xbox comparten otro saldo.",
+      "es-es": "Si compras monedas Apex en Nintendo Switch 2, solo podrás usarlas allí. Comprueba aparte el monedero compartido de PC, PlayStation y Xbox.",
+      "zh-tw": "Nintendo Switch 2 購買的 Apex 硬幣僅限該平台使用。電腦、PlayStation、Xbox 共用另一個錢包。",
+      "ru": "Для монет Apex на Nintendo Switch 2 предусмотрен отдельный кошелёк. ПК, PlayStation и Xbox используют общий баланс."
+    }
+  },
+  "ea-sports-fc-mobile-soccer-26": {
+    "checked": "2026-12-26",
+    "publisher": "EA",
+    "topic": "account",
+    "url": "https://help.ea.com/en/articles/ea-sports-fc/fc-mobile/fc-mobile-points-and-silver/",
+    "storefront": false,
+    "words": {
+      "en": "Check EA’s list of approved providers for your region. For supported web purchases, look for FC Points or Silver in your in-game inbox before ordering again.",
+      "ja": "地域ごとにEAが認めた決済先を確認してください。対象のウェブ購入でFCポイントやシルバーが届かないときは、再注文の前にゲーム内の受信箱を確認します。",
+      "pt-br": "Consulte os provedores aprovados pela EA na sua região. Para compras online aceitas, confira os FC Points ou a Prata na caixa de entrada do jogo antes de pagar outra vez.",
+      "ko": "지역별로 EA가 승인한 결제처 목록을 확인하세요. 지원 웹 결제로 구매한 FC 포인트나 실버는 재결제 전에 게임 내 받은 편지함에서 확인하세요.",
+      "es-419": "Revisa qué proveedores aprueba EA en tu región. Busca los FC Points o la Plata de compras web admitidas en tu buzón del juego antes de repetir la compra.",
+      "es-es": "Comprueba los canales de pago autorizados por EA en tu país. Tras una compra web admitida, revisa si los FC Points o la plata están en la bandeja de entrada del juego.",
+      "zh-tw": "先查看 EA 在所在地區認可的付款平台。透過支援的網頁管道購買後，請先到遊戲信箱查收 FC 點數或白銀，避免重複付款。",
+      "ru": "Проверьте, каких партнёров EA одобрила в вашем регионе. После покупки через поддерживаемый сайт поищите FC Points или серебро в игровой почте до повторной оплаты."
+    }
+  },
+  "dragon-ball-z-dokkan-battle": {
+    "checked": "2026-12-26",
+    "publisher": "Bandai Namco",
+    "topic": "platform",
+    "url": "https://bnfaq.channel.or.jp/faq/detail/5319",
+    "storefront": false,
+    "words": {
+      "en": "Moving Dokkan Battle between iOS and Android? Dragon Stones do not transfer across operating systems. Choose the device you plan to keep before topping up.",
+      "ja": "ドッカンバトルの龍石は異なるOS間で引き継げません。機種変更する場合は今後使う端末を決めてから購入しましょう。",
+      "pt-br": "As Pedras do Dragão de Dokkan Battle não passam de um sistema operacional para outro. Se vai trocar de celular, compre no sistema que pretende usar.",
+      "ko": "돗칸 배틀의 용석은 운영체제가 다르면 이전되지 않습니다. iOS와 안드로이드 사이에서 기기를 옮길 때는 앞으로 쓸 기기에서 구매하세요.",
+      "es-419": "Las Piedras Dragón de Dokkan Battle no pasan de iOS a Android ni al revés. Elige el equipo que seguirás usando antes de recargar.",
+      "es-es": "Si cambias de sistema operativo, perderás el acceso a las piedras de dragón de Dokkan Battle al transferir la partida. Espera a tener el nuevo dispositivo para comprar.",
+      "zh-tw": "七龍珠爆裂激戰的龍石無法跨作業系統轉移。要從 iOS 換到 Android 或反向轉移時，請等換機後再購買。",
+      "ru": "При переносе Dokkan Battle на другую ОС камни дракона не переносятся. Перед пополнением выберите устройство, на котором продолжите играть."
+    }
+  },
+  "one-piece-bounty-rush": {
+    "checked": "2026-12-26",
+    "publisher": "Bandai Namco",
+    "topic": "platform",
+    "url": "https://bnfaq.channel.or.jp/faq/detail/1908/7510",
+    "storefront": false,
+    "words": {
+      "en": "Changing operating systems in Bounty Rush? Rainbow Diamonds, Event Pass and Rush 30 cannot move with the save. Check them before starting the transfer.",
+      "ja": "バウンティラッシュの異なるOS間の移行では、虹のダイヤ、イベントパス、Rush 30が引き継げません。データ移行前に残高と期間を確認しましょう。",
+      "pt-br": "Ao trocar de sistema no Bounty Rush, você perde Diamantes Arco-Íris, Passe de Evento e Rush 30. Confira o saldo e a duração antes de transferir.",
+      "ko": "바운티 러시에서 다른 운영체제로 데이터를 이전하면 무지개 다이아, 이벤트 패스, Rush 30은 이전되지 않습니다. 옮기기 전에 잔액과 기간을 확인하세요.",
+      "es-419": "En Bounty Rush, los diamantes arcoíris, el pase del evento y Rush 30 se pierden si transfieres la partida a un sistema operativo distinto. Revísalos antes del cambio.",
+      "es-es": "Antes de cambiar de sistema operativo en Bounty Rush, comprueba tus diamantes arcoíris, el pase de evento y Rush 30. Ninguno se conserva al hacer ese traslado.",
+      "zh-tw": "在 Bounty Rush 跨作業系統轉移資料時，彩虹鑽石、活動通行證和 Rush 30 都無法保留。轉移前請查看餘額與剩餘天數。",
+      "ru": "В Bounty Rush при переносе на другую ОС пропадут радужные алмазы, пропуск события и Rush 30. Сначала проверьте остаток и срок действия."
+    }
+  },
+  "hay-day": {
+    "checked": "2026-12-26",
+    "publisher": "Supercell",
+    "topic": "account",
+    "url": "https://support.supercell.com/supercell-store/en/articles/purchasing-a-pass.html",
+    "storefront": false,
+    "words": {
+      "en": "The Supercell Store requires a level 11 farm or higher for the Hay Day Farm Pass. Check that the Supercell ID in the store matches the farm you play.",
+      "ja": "ヘイ・デイのファームパスをSupercellストアで買うには農場レベル11以上が必要です。購入先のSupercell IDと農場のIDを照合しましょう。",
+      "pt-br": "O Passe Rural do Hay Day exige fazenda de nível 11 ou mais na Supercell Store. Confira se o Supercell ID da loja corresponde ao da sua fazenda.",
+      "ko": "슈퍼셀 스토어에서 헤이데이 농장 패스를 구매하려면 농장 레벨 11 이상이 필요합니다. 스토어와 농장의 Supercell ID를 대조하세요.",
+      "es-419": "Para comprar el Pase de la Granja en la tienda de Supercell necesitas una granja de nivel 11 o más. Revisa qué Supercell ID usas en Hay Day.",
+      "es-es": "La tienda de Supercell exige nivel 11 de granja para el pase de Hay Day. Confirma que el Supercell ID de la tienda esté vinculado a esa granja.",
+      "zh-tw": "在 Supercell 商店購買卡通農場的農場通行證，農場需達 11 級。請比對商店和農場的 Supercell ID。",
+      "ru": "Чтобы купить пропуск Hay Day в Supercell Store, нужна ферма не ниже 11-го уровня. Проверьте, что Supercell ID в магазине привязан к этой ферме."
+    }
+  },
+  "mo-co": {
+    "checked": "2026-12-26",
+    "publisher": "Supercell",
+    "topic": "account",
+    "url": "https://support.supercell.com/supercell-store/en/articles/what-is-the-supercell-store-4.html",
+    "storefront": false,
+    "words": {
+      "en": "The mo.co section of the Supercell Store uses Supercell ID. Some offers only appear after sign-in, so compare the offers shown for your own hunter.",
+      "ja": "Supercellストアのmo.coではSupercell IDを使います。ログイン後にだけ表示される商品があるので、自分のハンターのアカウントで確認してください。",
+      "pt-br": "A seção de mo.co na Supercell Store usa o Supercell ID. Algumas ofertas só aparecem após o login. Confira quais delas estão disponíveis para o seu caçador.",
+      "ko": "슈퍼셀 스토어의 mo.co 상품은 Supercell ID 로그인 후에만 보이는 제안이 있습니다. 이용 중인 헌터 계정에 표시된 구성으로 비교하세요.",
+      "es-419": "La tienda de Supercell para mo.co usa Supercell ID. Algunas ofertas solo aparecen al iniciar sesión. Revisa cuáles están disponibles para tu cazador.",
+      "es-es": "Algunas ofertas de mo.co solo se muestran al entrar en la tienda de Supercell con tu Supercell ID. Comprueba qué lotes aparecen para tu cuenta de cazador.",
+      "zh-tw": "在 Supercell 商店查看 mo.co 時，部分商品需登入 Supercell ID 才會出現。請用自己獵人的帳號核對內容。",
+      "ru": "Некоторые предложения mo.co в Supercell Store видны только после входа через Supercell ID. Сравните наборы для аккаунта своего охотника."
+    }
+  },
+  "solo-leveling-arise": {
+    "checked": "2026-12-26",
+    "publisher": "Netmarble",
+    "topic": "account",
+    "url": "https://slvshop.netmarble.com/",
+    "storefront": true,
+    "words": {
+      "en": "The Solo Leveling: ARISE web shop warns that guest purchases can lose their records. Link your game account first and check its mailbox for delivery.",
+      "ja": "俺アラの公式ウェブショップではゲスト購入時の記録消失に注意が必要です。先にアカウントを連携し、連携先のメールボックスを確認しましょう。",
+      "pt-br": "A loja oficial de Solo Leveling: ARISE alerta para perda do histórico de compras como visitante. Vincule sua conta antes de pagar e confira a caixa de correio do jogo.",
+      "ko": "나 혼자만 레벨업 공식 웹 상점은 게스트 구매 기록이 사라질 수 있다고 안내합니다. 먼저 계정을 연동한 뒤 해당 계정의 우편함을 확인하세요.",
+      "es-419": "La tienda web de Solo Leveling: ARISE advierte que las compras de invitado pueden perder su registro. Vincula tu cuenta y busca los artículos en su buzón.",
+      "es-es": "En la tienda web de Solo Leveling: ARISE podrías perder el historial si compras como invitado. Vincula antes tu cuenta del juego y revisa el correo del personaje.",
+      "zh-tw": "《我獨自升級》官方網頁商店提醒，訪客購買紀錄可能遺失。先綁定遊戲帳號，付款後到該帳號的信箱查收。",
+      "ru": "В веб-магазине Solo Leveling: ARISE история гостевых покупок может потеряться. Сначала привяжите аккаунт и проверьте его игровую почту."
+    }
+  },
+  "seven-knights-re-birth": {
+    "checked": "2026-12-26",
+    "publisher": "Netmarble",
+    "topic": "account",
+    "url": "https://skre-shop.netmarble.com/en",
+    "storefront": true,
+    "words": {
+      "en": "Prices in the Seven Knights Re:BIRTH web shop can follow your current country or the account’s registration country. Check the currency after signing in with your linked account.",
+      "ja": "セブンナイツ Re:BIRTHの公式ウェブショップは現在地または登録国を基に価格を表示します。連携したアカウントでログイン後、決済通貨を確認しましょう。",
+      "pt-br": "A loja de Seven Knights Re:BIRTH pode usar o país atual ou o de registro da conta para definir preços. Confira a moeda após entrar com a conta vinculada.",
+      "ko": "세븐나이츠 리버스 공식 웹 상점 가격은 현재 국가나 계정 등록 국가에 따라 달라질 수 있습니다. 게임 연동 계정으로 로그인한 뒤 결제 통화를 확인하세요.",
+      "es-419": "La tienda de Seven Knights Re:BIRTH puede mostrar precios según tu país actual o el de registro de tu cuenta. Confirma la moneda después de iniciar sesión.",
+      "es-es": "En la tienda web de Seven Knights Re:BIRTH el país de registro y el país actual pueden dar lugar a precios distintos. Revisa la divisa con la cuenta vinculada.",
+      "zh-tw": "《七騎士 Re:BIRTH》官方網頁商店可能依所在地或帳號註冊國家顯示價格。登入綁定帳號後，請核對付款幣別。",
+      "ru": "Цены в веб-магазине Seven Knights Re:BIRTH могут зависеть от страны пребывания или регистрации. Уточните валюту после входа через привязанный аккаунт."
+    }
+  },
+  "township": {
+    "checked": "2026-12-26",
+    "publisher": "Playrix",
+    "topic": "receipt",
+    "url": "https://playrix.helpshift.com/hc/en/3-township/faq/575-purchase-not-received/",
+    "storefront": false,
+    "words": {
+      "en": "Missing Township items? Keep the exact T-cash, coin or coupon count, order time and receipt with the bundle name, amount and transaction number for Playrix support.",
+      "ja": "タウンシップで商品が届かない場合、紙幣・コイン・クーポンの個数と購入時刻を記録し、商品名・金額・取引番号が載ったレシートを用意します。",
+      "pt-br": "Faltaram itens no Township? Anote quantas notas, moedas ou cupons comprou e a hora. Guarde o recibo com nome do pacote, preço e número da transação.",
+      "ko": "꿈의 마을 구매품이 누락됐다면 지폐·코인·쿠폰의 수량과 구매 시각을 기록하세요. 상품명과 금액, 거래 번호가 있는 영수증을 준비하면 됩니다.",
+      "es-419": "Si te faltan objetos de Township, anota cantidades y hora del pedido. Conserva el recibo con el nombre del paquete, el monto y el número de transacción.",
+      "es-es": "Si no recibes un lote en Township, guarda el justificante con el nombre, el importe y el número de operación. Apunta la hora y la cantidad de cada artículo.",
+      "zh-tw": "Township 商品未到帳時，記下鈔票、金幣或券的實際購買數量與時間，並保留列出禮包名稱、金額及交易編號的收據。",
+      "ru": "Если покупка в Township не пришла, запишите количество предметов и время заказа. Сохраните чек с названием набора, ценой и номером операции."
+    }
+  },
+  "gardenscapes": {
+    "checked": "2026-12-26",
+    "publisher": "Playrix",
+    "topic": "receipt",
+    "url": "https://playrix.helpshift.com/hc/en/5-gardenscapes/faq/5992-what-should-i-do-if-i-have-issues-with-purchases/",
+    "storefront": false,
+    "words": {
+      "en": "For an in-app Gardenscapes order on iOS, one charge may cover several purchases. Match the items in Apple’s purchase history before reporting a second charge.",
+      "ja": "iOS版ガーデンスケイプでは複数のアプリ内購入が一括請求される場合があります。二重決済を疑ったらAppleの購入履歴で内訳を確認しましょう。",
+      "pt-br": "No Gardenscapes para iOS, várias compras podem aparecer em uma só cobrança. Confira os itens no histórico da Apple antes de comunicar uma duplicidade.",
+      "ko": "꿈의 정원 iOS 앱 내 구매는 여러 건이 합산 청구될 수 있습니다. 중복 결제가 의심되면 Apple 구입 내역에서 항목별 금액을 대조하세요.",
+      "es-419": "En Gardenscapes para iOS un solo cargo puede agrupar varias compras. Antes de reportar un cobro duplicado, revisa el historial de compras de Apple.",
+      "es-es": "Si juegas a Gardenscapes en iOS, Apple puede agrupar varias compras de la aplicación. Consulta el desglose del historial antes de reclamar un cargo doble.",
+      "zh-tw": "Gardenscapes 的 iOS 版可能將多筆 App 內購合併扣款。若懷疑重複收費，請先到 Apple 購買紀錄逐項核對。",
+      "ru": "В Gardenscapes на iOS несколько покупок могут попасть в одно списание. При подозрении на повторную оплату сверьте позиции в истории покупок Apple."
+    }
+  },
+  "raid-shadow-legends": {
+    "checked": "2026-12-26",
+    "publisher": "Plarium",
+    "topic": "receipt",
+    "url": "https://raid-support.plarium.com/hc/en-us/articles/360014042800-I-cannot-find-the-purchased-items",
+    "storefront": false,
+    "words": {
+      "en": "A regular RAID pack must be claimed in the Inbox. For a daily special, open the Shop and check Daily & Progression before buying it again.",
+      "ja": "RAIDの通常パックは受信箱から受け取ります。デイリー特典の場合は再購入する前にショップの「Daily & Progression」を確認してください。",
+      "pt-br": "No RAID, resgate o pacote comum na caixa de entrada. Se comprou a oferta diária, procure a seção Daily & Progression da loja antes de refazer o pedido.",
+      "ko": "RAID 일반 패키지는 받은 편지함에서 수령합니다. 일일 특가 상품은 다시 구매하기 전에 상점의 Daily & Progression 항목을 확인하세요.",
+      "es-419": "Los paquetes regulares de RAID se reclaman en el buzón. Para una oferta diaria, revisa la sección Daily & Progression de la tienda antes de volver a pagar.",
+      "es-es": "En RAID reclama el lote normal en la bandeja de entrada. Si se trata de una oferta diaria, consulta Daily & Progression en la tienda antes de repetir el pedido.",
+      "zh-tw": "RAID 一般禮包要到收件匣領取。若買的是每日特惠，請先到商店的 Daily & Progression 查看，避免重複購買。",
+      "ru": "Обычный набор RAID заберите во входящих. Ежедневное предложение поищите в разделе Daily & Progression в магазине до повторной покупки."
+    }
+  },
+  "viking-rise": {
+    "checked": "2026-12-26",
+    "publisher": "IGG",
+    "topic": "account",
+    "url": "https://vikingrise.igg.com/store/",
+    "storefront": true,
+    "words": {
+      "en": "Viking Rise lists an IGG ID and a separate Character ID. Check the Chief’s name as well. Bonus voucher Crystals from the official shop arrive in a separate message.",
+      "ja": "ヴァイキングライズのIGG IDとキャラクターIDは別項目です。首領名も照合しましょう。公式ストアのボーナス券によるクリスタルは別メールで届きます。",
+      "pt-br": "O Viking Rise distingue IGG ID e ID do personagem. Confira o nome do chefe. Os cristais extras de cupom da loja oficial chegam em mensagem separada.",
+      "ko": "바이킹 라이즈의 IGG ID와 캐릭터 ID는 별개입니다. 족장명도 대조하세요. 공식 상점의 보너스 쿠폰 크리스탈은 별도 우편으로 지급됩니다.",
+      "es-419": "Viking Rise muestra el IGG ID y el ID del personaje por separado. Confirma el nombre del jefe. Los cristales extra del cupón oficial llegan en otro mensaje.",
+      "es-es": "Distingue el identificador de IGG del de personaje en Viking Rise y verifica el nombre del jefe. La tienda oficial envía los cristales de bonificación del vale en otro correo.",
+      "zh-tw": "Viking Rise 會分別顯示 IGG ID 和角色 ID，請再比對首領名稱。官方商店的優惠券加贈水晶會以另一封郵件寄送。",
+      "ru": "В Viking Rise есть IGG ID и отдельный ID персонажа. Проверьте имя вождя. Кристаллы по бонусному купону официального магазина придут отдельным письмом."
+    }
+  },
+  "where-winds-meet": {
+    "checked": "2026-12-26",
+    "publisher": "Where Winds Meet",
+    "topic": "account",
+    "url": "https://www.wherewindsmeetgame.com/news/official/607XBOX2.html",
+    "storefront": false,
+    "words": {
+      "en": "Moving to Xbox with an existing Where Winds Meet character? Link the account first. The launch FAQ says creating a new Xbox character prevents binding to the existing account.",
+      "ja": "燕雲十六声の既存データをXboxでも使うなら、先にアカウントを連携します。Xboxで先に新キャラを作ると他機種の既存アカウントと連携できません。",
+      "pt-br": "Para continuar Where Winds Meet no Xbox, vincule a conta antes de criar um personagem. Começar com um personagem novo no Xbox impede vincular a conta de outra plataforma.",
+      "ko": "연운에서 기존 캐릭터를 엑스박스로 이어서 쓸 계획이라면 계정부터 연동하세요. 엑스박스에서 먼저 캐릭터를 만들면 다른 플랫폼의 기존 계정에 연결할 수 없습니다.",
+      "es-419": "Vincula tu cuenta de Where Winds Meet antes de crear un personaje en Xbox. Si creas uno primero, ya no podrás enlazar la cuenta existente de otra plataforma.",
+      "es-es": "Para seguir con tu personaje de Where Winds Meet en Xbox, enlaza primero la cuenta. Crear allí un personaje nuevo impide vincular la partida de otra plataforma.",
+      "zh-tw": "若想在 Xbox 延續《燕雲十六聲》原有角色，請先綁定帳號。在 Xbox 先創角後，便無法綁定其他平台的既有帳號。",
+      "ru": "Для игры старым персонажем Where Winds Meet на Xbox сначала привяжите аккаунт. Если сперва создать нового героя на Xbox, привязать прежнюю учётную запись с другой платформы не получится."
+    }
+  },
+  "once-human": {
+    "checked": "2026-12-26",
+    "publisher": "Once Human",
+    "topic": "platform",
+    "url": "https://www.oncehuman.game/news/update/20260820/40780_1311772.html",
+    "storefront": false,
+    "words": {
+      "en": "For Once Human on console, link your account and match the original region. Check the in-game list of shared cosmetics before paying for an item again.",
+      "ja": "Once Humanを家庭用ゲーム機で遊ぶ場合はアカウントを連携し、元と同じ地域を選びます。外見アイテムを買い直す前にゲーム内で共有状況を確認しましょう。",
+      "pt-br": "No Once Human para console, vincule a conta e confira a região de origem. Verifique no jogo quais visuais foram compartilhados antes de comprar de novo.",
+      "ko": "원스 휴먼 콘솔판은 계정을 연동하고 원래 플레이하던 지역을 확인하세요. 외형 아이템을 다시 사기 전 게임에서 실제 공유된 항목을 먼저 살펴보세요.",
+      "es-419": "En Once Human para consola vincula tu cuenta y elige la región original. Antes de pagar otra vez, verifica qué cosméticos se comparten dentro del juego.",
+      "es-es": "Si pasas a consola en Once Human, usa la cuenta vinculada y la misma región. Consulta los cosméticos disponibles en el juego antes de repetir una compra.",
+      "zh-tw": "Once Human 主機版需先綁定帳號並選擇原本的地區。購買外觀前，請在遊戲內確認哪些項目已經共用。",
+      "ru": "В Once Human на консоли привяжите аккаунт и выберите прежний регион. Перед повторной покупкой проверьте доступные общие облики в игре."
+    }
+  },
+  "marvel-rivals": {
+    "checked": "2026-12-26",
+    "publisher": "Marvel Rivals",
+    "topic": "currency",
+    "url": "https://www.marvelrivals.com/m/devdiaries/20241205/40954_1198123.html",
+    "storefront": false,
+    "words": {
+      "en": "If a Marvel Rivals bundle costs blue Units, check that balance first. The publisher describes converting Lattice to Units one for one. Count only the missing Units before buying Lattice.",
+      "ja": "マーベル・ライバルズの青いユニットで買えるパックは、まず残高を確認しましょう。ラティスからユニットへの交換は1対1です。不足分だけを確認してください。",
+      "pt-br": "Se o pacote de Marvel Rivals custa Unidades azuis, confira o saldo primeiro. A conversão de Lattice para Unidades é de um para um. Veja quanto falta antes de recarregar.",
+      "ko": "마블 라이벌즈 패키지에 파란 유닛 가격이 표시되면 보유량을 먼저 확인하세요. 래티스에서 유닛으로 1대1 교환할 수 있으니 부족분을 확인한 뒤 충전하세요.",
+      "es-419": "Si el lote de Marvel Rivals se paga con Unidades azules, revisa tu saldo. Puedes cambiar Lattice por Unidades uno a uno. Comprueba cuánto te falta antes de comprar.",
+      "es-es": "Mira cuántas unidades azules tienes para el pack de Marvel Rivals. El cambio de Lattice a unidades es de uno por uno. Comprueba la diferencia antes de recargar.",
+      "zh-tw": "漫威爭鋒禮包若以藍色 Units 標價，請先查看餘額。Lattice 可按一比一兌換成 Units，確認差額再決定儲值量。",
+      "ru": "Если набор Marvel Rivals стоит синие Units, сначала посмотрите остаток. Lattice обмениваются на Units один к одному. Проверьте, сколько не хватает."
+    }
+  },
+  "stella-sora": {
+    "checked": "2026-12-26",
+    "publisher": "Yostar",
+    "topic": "account",
+    "url": "https://www.stellasora.global/news/1930",
+    "storefront": false,
+    "words": {
+      "en": "Yostar’s Top-Up Center for Stella Sora requires a linked Yostar account. Check which login holds your game progress before choosing a pack.",
+      "ja": "ステラソラのYostarチャージセンターでは連携済みのYostarアカウントが必要です。パックを選ぶ前にプレイ中のデータの連携先を確認しましょう。",
+      "pt-br": "A central da Yostar para Stella Sora exige uma conta Yostar vinculada. Confirme qual login contém seu progresso antes de escolher o pacote.",
+      "ko": "스텔라 소라의 요스타 충전센터는 연동된 Yostar 계정이 필요합니다. 패키지를 고르기 전 게임 진행 내역이 있는 계정을 확인하세요.",
+      "es-419": "El centro de recargas de Stella Sora de Yostar requiere una cuenta Yostar vinculada. Verifica con qué cuenta guardaste tu progreso antes de elegir el paquete.",
+      "es-es": "Para usar el centro de recarga de Yostar en Stella Sora, vincula tu cuenta Yostar. Comprueba qué sesión conserva tu partida antes de elegir el lote.",
+      "zh-tw": "Stella Sora 的 Yostar 儲值中心需要已綁定的 Yostar 帳號。挑選禮包前，請確認哪個帳號保留目前的遊戲進度。",
+      "ru": "Центр пополнения Stella Sora от Yostar требует привязанный аккаунт Yostar. Перед выбором набора проверьте, к какой записи привязан прогресс."
+    }
+  },
+  "punishing-gray-raven": {
+    "checked": "2026-12-26",
+    "publisher": "Kuro Games",
+    "topic": "account",
+    "url": "https://pgr.kurogame.net/news/4535",
+    "storefront": false,
+    "words": {
+      "en": "Kuro’s Top-Up Center sends Rainbow Cards to the chosen Punishing: Gray Raven character. Compare the linked login and check the Top-Up screen after signing back in.",
+      "ja": "パニシングのKuro公式チャージセンターで買ったRainbow Cardsは指定キャラに届きます。連携先を照合し、再ログイン後にチャージ画面で残高を確認しましょう。",
+      "pt-br": "A central da Kuro envia os Rainbow Cards ao personagem selecionado em Punishing: Gray Raven. Confira a conta vinculada e o saldo de recarga ao entrar de novo.",
+      "ko": "퍼니싱 그레이 레이븐의 쿠로 충전센터는 선택한 캐릭터로 Rainbow Cards를 지급합니다. 연동 계정을 대조하고 재접속 뒤 충전 화면에서 잔액을 확인하세요.",
+      "es-419": "La central de Kuro envía las Rainbow Cards al personaje elegido en Punishing: Gray Raven. Confirma tu cuenta vinculada y revisa el saldo al volver a entrar.",
+      "es-es": "En Punishing: Gray Raven el centro de Kuro entrega las Rainbow Cards al personaje indicado. Comprueba el acceso vinculado y abre la pantalla de recarga tras volver al juego.",
+      "zh-tw": "Punishing: Gray Raven 的 Kuro 儲值中心會將 Rainbow Cards 發給指定角色。請核對綁定帳號，重新登入遊戲後到儲值畫面查看餘額。",
+      "ru": "Центр Kuro зачисляет Rainbow Cards выбранному персонажу Punishing: Gray Raven. Сверьте привязанный аккаунт и проверьте баланс на экране пополнения после повторного входа."
+    }
+  },
+  "royal-kingdom": {
+    "checked": "2026-12-26",
+    "publisher": "Dream Games",
+    "topic": "receipt",
+    "url": "https://dreamgames.helpshift.com/hc/en/6-royal-kingdom-1676903479/faq/166-purchase-issues/",
+    "storefront": false,
+    "words": {
+      "en": "If iOS blocks a Royal Kingdom purchase, check the in-app purchase permissions under Screen Time. If payment went through but the pack is missing, contact Dream Games before paying again.",
+      "ja": "iOSでRoyal Kingdomの購入が止まる場合はスクリーンタイムのアプリ内課金設定を確認します。支払い済みで商品が届かないときは再決済前にDream Gamesに相談しましょう。",
+      "pt-br": "Se o iOS bloquear a compra de Royal Kingdom, confira as permissões em Tempo de Uso. Se já houve cobrança e o pacote não chegou, procure a Dream Games antes de pagar novamente.",
+      "ko": "iOS에서 로얄 킹덤 결제가 막히면 스크린 타임의 앱 내 구입 권한을 확인하세요. 이미 결제한 패키지가 오지 않았다면 다시 결제하기 전에 Dream Games에 문의하세요.",
+      "es-419": "Si iOS bloquea la compra en Royal Kingdom, revisa las restricciones de Tiempo en pantalla. Si ya pagaste y falta el paquete, consulta con Dream Games antes de repetirla.",
+      "es-es": "Si iOS impide una compra de Royal Kingdom, revisa las restricciones de Tiempo de uso. Si ya se ha cobrado el lote y no lo ves, contacta con Dream Games antes de pagar otra vez.",
+      "zh-tw": "若 iOS 阻擋 Royal Kingdom 購買，請檢查螢幕使用時間中的 App 內購限制。若已扣款卻未收到禮包，請先聯絡 Dream Games。",
+      "ru": "Если iOS блокирует покупку Royal Kingdom, проверьте разрешения в разделе «Экранное время». Если деньги уже списали, а набора нет, обратитесь в Dream Games до повторной оплаты."
+    }
+  },
+  "reverse-1999": {
+    "checked": "2026-12-26",
+    "publisher": "Bluepoch",
+    "topic": "account",
+    "url": "https://reverse1999.bluepoch.com/en/bluepoch/terms.html",
+    "storefront": false,
+    "words": {
+      "en": "Bluepoch’s terms allow validity limits on virtual items in some countries. Check the expiry shown for the Reverse: 1999 item in your region before buying for a future banner.",
+      "ja": "リバース：1999の規約では国により購入アイテムに有効期限が設けられる場合があります。今後の召喚に備える際は商品の期限表示を確認しましょう。",
+      "pt-br": "Segundo a Bluepoch, alguns países podem limitar a validade de itens virtuais. Para um banner futuro de Reverse: 1999, consulte o prazo informado no seu país.",
+      "ko": "리버스 1999 약관은 국가에 따라 구매한 가상 상품에 유효기간이 있을 수 있다고 명시합니다. 다음 소환을 위해 미리 살 때 상품별 만료 표시를 보세요.",
+      "es-419": "Bluepoch indica que algunos países pueden limitar la vigencia de los artículos virtuales. Antes de comprar para un futuro banner de Reverse: 1999 revisa la fecha de vencimiento local.",
+      "es-es": "Las condiciones de Bluepoch contemplan plazos de validez según el país. Si guardas artículos de Reverse: 1999 para una invocación futura, consulta su caducidad en tu región.",
+      "zh-tw": "《重返未來：1999》條款指出，部分國家可能限制虛擬商品的使用期限。若為未來的召喚預先購買，請確認所在地的到期規定。",
+      "ru": "По условиям Bluepoch в некоторых странах для виртуальных предметов возможен срок действия. При покупке к будущему баннеру Reverse: 1999 проверьте местные условия."
+    }
+  }
+}

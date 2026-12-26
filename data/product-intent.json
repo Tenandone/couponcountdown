@@ -1,0 +1,942 @@
+{
+  "afk-journey": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Farlight",
+      "url": "https://store.farlightgames.com/afkjourney/global"
+    },
+    "en": {
+      "title": "AFK Journey Dragon Crystals | Farlight account",
+      "question": "Can I use my Google Play login for Dragon Crystals?",
+      "answer": "The global Farlight Store requires a Farlight email. If you play through Google Play, link that email in the game before opening the store."
+    },
+    "ko": {
+      "title": "AFK 새로운 여정 Dragon Crystals 충전과 계정 연동",
+      "question": "구글 플레이로 시작했는데 충전할 계정이 보이지 않나요?",
+      "answer": "글로벌 Farlight 스토어는 전용 이메일 계정을 사용합니다. 구글 플레이로 접속 중이라면 게임 안에서 먼저 Farlight 이메일을 연동하세요."
+    },
+    "ja": {
+      "title": "AFK：ジャーニー｜ドラゴンクリスタル購入とアカウント連携",
+      "question": "Google Playで遊んでいる場合のログイン方法は？",
+      "answer": "Farlightのグローバルストアには専用のメールアカウントが必要です。先にゲーム内でFarlightのメールアドレスを連携しましょう。"
+    },
+    "zh-tw": {
+      "title": "劍與遠征：啟程｜龍焰晶儲值與帳號綁定",
+      "question": "用 Google Play 玩，如何登入 Farlight 商店？",
+      "answer": "Farlight 全球商店需要專用電子郵件帳號。使用 Google Play 的玩家請先在遊戲內綁定 Farlight 電子郵件，再登入商店。"
+    },
+    "pt-br": {
+      "title": "AFK Journey | Cristais de Dragão e conta Farlight",
+      "question": "Jogo pelo Google Play. Como entro na loja da Farlight?",
+      "answer": "A loja global exige uma conta de e-mail da Farlight. Vincule esse e-mail ao seu perfil dentro do jogo antes de acessar a loja."
+    },
+    "es-419": {
+      "title": "AFK Journey | Comprar Dragon Crystals con cuenta Farlight",
+      "question": "¿Juegas con Google Play y no ves tu cuenta en la tienda?",
+      "answer": "La tienda global de Farlight pide una cuenta de correo de Farlight. Vincúlala a tu perfil dentro del juego antes de entrar."
+    },
+    "es-es": {
+      "title": "AFK Journey | Dragon Crystals y acceso a Farlight",
+      "question": "¿Cómo accedo a la tienda si juego con Google Play?",
+      "answer": "Para entrar en la tienda global necesitas un correo de Farlight. Abre el juego con tu cuenta de Google Play y vincula allí ese correo."
+    },
+    "ru": {
+      "title": "AFK Journey | Кристаллы дракона и вход в Farlight",
+      "question": "Как попасть в магазин, если играю через Google Play?",
+      "answer": "Для входа в глобальный магазин нужна почта Farlight. Сначала привяжите её к своему профилю в самой игре."
+    }
+  },
+  "dark-war-survival": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "App Store · US",
+      "url": "https://apps.apple.com/us/app/dark-war-survival/id6670441558"
+    },
+    "en": {
+      "title": "Dark War Survival packs | Resource Hot Sale IDs",
+      "question": "Why do two Resource Hot Sale packs have different prices?",
+      "answer": "The US App Store lists 72 and 190 as separate Resource Hot Sale items. Match the full pack name and its contents before comparing prices."
+    },
+    "ko": {
+      "title": "Dark War Survival 패키지 가격과 상품 번호",
+      "question": "Resource Hot Sale은 모두 같은 상품인가요?",
+      "answer": "미국 앱스토어에는 이름 끝이 72인 상품과 190인 상품이 따로 있습니다. 번호와 게임 안 구성품이 같은지 확인한 뒤 가격을 비교하세요."
+    },
+    "ja": {
+      "title": "Dark War Survival｜パックの価格と商品番号",
+      "question": "Resource Hot Saleの価格が違うのはなぜ？",
+      "answer": "米国のApp Storeでは末尾が72と190のものが別商品です。番号とゲーム内の内容が一致するパック同士で価格を比べましょう。"
+    },
+    "zh-tw": {
+      "title": "Dark War Survival｜禮包價格與編號",
+      "question": "為何 Resource Hot Sale 會有不同價格？",
+      "answer": "美國 App Store 將尾碼 72 和 190 列為不同商品。比價前請核對完整名稱和遊戲內的禮包內容。"
+    },
+    "pt-br": {
+      "title": "Dark War Survival | Preço e código dos pacotes",
+      "question": "Todo pacote Resource Hot Sale tem o mesmo conteúdo?",
+      "answer": "A App Store dos EUA lista os itens 72 e 190 separadamente. Confira o número e os itens do pacote no jogo antes de comparar preços."
+    },
+    "es-419": {
+      "title": "Dark War Survival | Precios y números de paquetes",
+      "question": "¿Qué distingue a los paquetes Resource Hot Sale?",
+      "answer": "En la App Store de EE. UU. aparecen por separado el 72 y el 190. Antes de comparar precios, revisa el número y el contenido en el juego."
+    },
+    "es-es": {
+      "title": "Dark War Survival | Precio e identificación de los lotes",
+      "question": "¿Por qué hay varios precios de Resource Hot Sale?",
+      "answer": "La App Store de EE. UU. distingue los lotes 72 y 190. Compara precios solo si coinciden el nombre completo y el contenido del juego."
+    },
+    "ru": {
+      "title": "Dark War Survival | Цены и номера наборов",
+      "question": "Почему у Resource Hot Sale разные цены?",
+      "answer": "В американском App Store наборы 72 и 190 указаны отдельно. Перед сравнением цен сверьте полный номер и содержимое набора в игре."
+    }
+  },
+  "rise-of-kingdoms": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Lilith · GLOBAL",
+      "url": "https://store.lilith.com/rok?region=GLOBAL"
+    },
+    "en": {
+      "title": "Rise of Kingdoms packs | Global store rewards",
+      "question": "Does a bundle include the weekly benefit?",
+      "answer": "Lilith’s GLOBAL store separates Select Bundle from Weekly Benefits. Check the items on the selected bundle before counting a weekly reward."
+    },
+    "ko": {
+      "title": "라이즈 오브 킹덤즈 패키지와 주간 혜택",
+      "question": "주간 혜택도 패키지에 포함되나요?",
+      "answer": "Lilith 글로벌 상점에서 패키지 선택과 주간 혜택은 별도 항목입니다. 주간 보상이 선택한 패키지의 구성품에 적혀 있는지 먼저 살펴보세요."
+    },
+    "ja": {
+      "title": "ライキン｜パック購入と週替わり特典",
+      "question": "週ごとの特典はパックに含まれますか？",
+      "answer": "LilithのGLOBALストアではパック選択と週ごとの特典は別の欄です。特典を含めて比べる前に、選んだパックの中身を確認しましょう。"
+    },
+    "zh-tw": {
+      "title": "萬國覺醒｜禮包購買與每週福利",
+      "question": "買禮包一定會拿到每週福利嗎？",
+      "answer": "Lilith 全球商店將禮包選擇與每週福利分開列出。比價時請查看選定禮包的明細，確認有無列出該獎勵。"
+    },
+    "pt-br": {
+      "title": "Rise of Kingdoms | Pacotes e benefícios semanais",
+      "question": "O benefício da semana já vem no pacote?",
+      "answer": "A loja GLOBAL da Lilith separa a escolha do pacote dos benefícios semanais. Veja se a recompensa consta nos itens do pacote escolhido."
+    },
+    "es-419": {
+      "title": "Rise of Kingdoms | Paquetes y beneficios semanales",
+      "question": "¿El paquete incluye la recompensa semanal?",
+      "answer": "La tienda GLOBAL de Lilith muestra los paquetes y los beneficios semanales por separado. Revisa si el premio figura en el paquete elegido."
+    },
+    "es-es": {
+      "title": "Rise of Kingdoms | Lotes y bonificaciones semanales",
+      "question": "¿Se incluye la bonificación semanal en el lote?",
+      "answer": "La tienda GLOBAL de Lilith tiene apartados distintos para lotes y ventajas semanales. Comprueba qué incluye el lote antes de sumar esa ventaja."
+    },
+    "ru": {
+      "title": "Rise of Kingdoms | Наборы и еженедельные бонусы",
+      "question": "Входит ли еженедельный бонус в набор?",
+      "answer": "В магазине Lilith GLOBAL наборы и еженедельные бонусы указаны отдельно. Посмотрите, есть ли награда в составе выбранного набора."
+    }
+  },
+  "pubg": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Midasbuy",
+      "url": "https://cdn.midasbuy.com/oversea_web/faq/faq.html"
+    },
+    "en": {
+      "title": "PUBG MOBILE UC top-up | Player ID and regions",
+      "question": "Where is my Player ID, and which regions are excluded?",
+      "answer": "Open your profile at the top left of PUBG MOBILE to find your Player ID. This UC offer excludes South Korea, Japan, Vietnam and Taiwan."
+    },
+    "ko": {
+      "title": "배틀그라운드 모바일 UC 충전 지역과 플레이어 ID",
+      "question": "한국에서도 이 UC 상품을 이용할 수 있나요?",
+      "answer": "이 상품은 한국·일본·베트남·대만이 제외됩니다. 지원 지역에서 필요한 플레이어 ID는 게임 왼쪽 위 프로필에서 확인하세요."
+    },
+    "ja": {
+      "title": "PUBG MOBILE｜UCチャージの対象地域とID",
+      "question": "日本からこのUC商品を購入できますか？",
+      "answer": "この商品は日本・韓国・ベトナム・台湾が対象外です。プレイヤーIDはゲーム画面左上のプロフィールに表示されます。"
+    },
+    "zh-tw": {
+      "title": "PUBG MOBILE｜UC 儲值限制與玩家 ID",
+      "question": "台灣可以使用這個 UC 商品嗎？",
+      "answer": "此商品不適用於台灣、韓國、日本及越南。玩家 ID 可在遊戲畫面左上角的個人資料頁查看。"
+    },
+    "pt-br": {
+      "title": "PUBG MOBILE | Recarga de UC por ID e restrições",
+      "question": "Onde fica o ID e quais regiões estão de fora?",
+      "answer": "Toque no perfil no canto superior esquerdo para ver o ID. Esta oferta de UC exclui Coreia do Sul, Japão, Vietnã e Taiwan."
+    },
+    "es-419": {
+      "title": "PUBG MOBILE | Recarga de UC por ID y restricciones",
+      "question": "¿Dónde encuentro mi ID y qué regiones quedan fuera?",
+      "answer": "Toca tu perfil arriba a la izquierda para ver tu ID de jugador. Esta oferta de UC excluye Corea del Sur, Japón, Vietnam y Taiwán."
+    },
+    "es-es": {
+      "title": "PUBG MOBILE | Recargar UC con ID según la región",
+      "question": "¿Cómo consulto mi ID y las regiones excluidas?",
+      "answer": "Abre tu perfil en la esquina superior izquierda para consultar el ID. Esta oferta de UC excluye Corea del Sur, Japón, Vietnam y Taiwán."
+    },
+    "ru": {
+      "title": "PUBG MOBILE | Пополнение UC по ID и ограничения",
+      "question": "Где найти ID и для каких регионов есть ограничения?",
+      "answer": "ID игрока указан в профиле вверху слева. Это предложение UC недоступно для Южной Кореи, Японии, Вьетнама и Тайваня."
+    }
+  },
+  "brawl-stars": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Supercell",
+      "url": "https://store.supercell.com/brawlstars/product/brawl-pass-plus/a059b519"
+    },
+    "en": {
+      "title": "Brawl Stars | Brawl Pass Plus purchase and activation",
+      "question": "I bought Brawl Pass Plus. Do I need to buy it again next season?",
+      "answer": "Supercell Store sends the pass to your Supercell ID inventory. You can save an unused pass for a future season or activate it now."
+    },
+    "ko": {
+      "title": "브롤스타즈 브롤 패스 플러스 구매와 활성화",
+      "question": "다음 시즌에 쓸 패스를 지금 사도 되나요?",
+      "answer": "슈퍼셀 스토어에서 산 브롤 패스 플러스는 Supercell ID 보관함에 들어갑니다. 지금 활성화하거나 사용하지 않은 채 다음 시즌까지 보관할 수 있어요."
+    },
+    "ja": {
+      "title": "ブロスタ｜ブロスタパスプラスの購入と有効化",
+      "question": "今買ったパスは次のシーズンにも使えますか？",
+      "answer": "Supercellストアで購入したパスはSupercell IDの保管庫に届きます。未使用なら次のシーズンまで取っておけます。"
+    },
+    "zh-tw": {
+      "title": "荒野亂鬥｜通行券購買與啟用",
+      "question": "現在買的 Brawl Pass Plus 能留到下賽季嗎？",
+      "answer": "在 Supercell 商店購買的通行券會存入 Supercell ID 庫存。可以立即啟用，也能保留未使用的通行券到之後的賽季。"
+    },
+    "pt-br": {
+      "title": "Brawl Stars | Comprar e ativar o Brawl Pass Plus",
+      "question": "Posso guardar o passe para outra temporada?",
+      "answer": "O passe comprado na Supercell Store vai para o inventário do Supercell ID. Ative agora ou guarde o passe sem usar para outra temporada."
+    },
+    "es-419": {
+      "title": "Brawl Stars | Compra y activación del Brawl Pass Plus",
+      "question": "¿Puedo guardar el pase para la siguiente temporada?",
+      "answer": "El pase de la Supercell Store llega al inventario de Supercell ID. Puedes activarlo ahora o guardarlo sin usar para otra temporada."
+    },
+    "es-es": {
+      "title": "Brawl Stars | Comprar y activar el Brawl Pass Plus",
+      "question": "¿Tengo que activar el pase nada más comprarlo?",
+      "answer": "El pase de la tienda de Supercell se guarda en el inventario de Supercell ID. Si lo dejas sin activar, podrás usarlo en otra temporada."
+    },
+    "ru": {
+      "title": "Brawl Stars | Покупка и активация Brawl Pass Plus",
+      "question": "Можно оставить пропуск на следующий сезон?",
+      "answer": "Покупка из Supercell Store попадает в инвентарь Supercell ID. Неактивированный пропуск можно сохранить до другого сезона."
+    }
+  },
+  "clash-of-clans": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Supercell",
+      "url": "https://store.supercell.com/en/clashofclans/product/gold-pass/128e4740"
+    },
+    "en": {
+      "title": "Clash of Clans | Gold Pass inventory limit",
+      "question": "How many Gold Passes can I keep before activating them?",
+      "answer": "Supercell lists a limit of eight passes in your Supercell ID inventory. Count stored passes before ordering another Gold Pass for a future season."
+    },
+    "ko": {
+      "title": "클래시 오브 클랜 골드 패스 보관 한도",
+      "question": "골드 패스를 몇 장까지 미리 살 수 있나요?",
+      "answer": "Supercell ID 보관함에 패스를 최대 8장까지 보관할 수 있습니다. 다음 시즌용 골드 패스를 사기 전 보관 중인 수량을 먼저 확인하세요."
+    },
+    "ja": {
+      "title": "クラッシュ・オブ・クラン｜ゴールドパスの保管上限",
+      "question": "ゴールドパスは何枚まで保管できますか？",
+      "answer": "Supercell IDの保管庫に入るパスは最大8枚です。来季分を買う前に、保管中の枚数を数えておきましょう。"
+    },
+    "zh-tw": {
+      "title": "部落衝突｜黃金令牌庫存上限",
+      "question": "黃金令牌能先買幾張備用？",
+      "answer": "Supercell ID 庫存最多可存放 8 張令牌。購買下個賽季的黃金令牌前，請先查看尚未使用的數量。"
+    },
+    "pt-br": {
+      "title": "Clash of Clans | Limite de Passes de Ouro",
+      "question": "Quantos passes posso guardar para outras temporadas?",
+      "answer": "Cabem até oito passes no inventário do Supercell ID. Conte os que ainda estão guardados antes de comprar outro Passe de Ouro."
+    },
+    "es-419": {
+      "title": "Clash of Clans | Límite de pases de oro",
+      "question": "¿Cuántos pases de oro puedo guardar para después?",
+      "answer": "El inventario de Supercell ID admite hasta ocho pases. Revisa cuántos tienes guardados antes de comprar el de la próxima temporada."
+    },
+    "es-es": {
+      "title": "Clash of Clans | Capacidad del inventario de pases de oro",
+      "question": "¿Cuántos pases caben en mi inventario?",
+      "answer": "Puedes guardar hasta ocho pases en el inventario de Supercell ID. Comprueba cuántos tienes antes de comprar otro pase de oro."
+    },
+    "ru": {
+      "title": "Clash of Clans | Лимит золотых пропусков",
+      "question": "Сколько золотых пропусков можно купить впрок?",
+      "answer": "В инвентаре Supercell ID помещается до восьми пропусков. Проверьте остаток перед покупкой на будущий сезон."
+    }
+  },
+  "clash-royale": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Supercell",
+      "url": "https://store.supercell.com/clashroyale/product/pass-royale/2acabf79"
+    },
+    "en": {
+      "title": "Clash Royale | Pass Royale gift restrictions",
+      "question": "Can I send Pass Royale to a friend in another region?",
+      "answer": "Supercell can block gifts to a higher-priced region, a newly added friend or a young player. Check the recipient in Supercell ID before buying."
+    },
+    "ko": {
+      "title": "클래시 로얄 패스 선물과 지역 제한",
+      "question": "다른 지역의 친구에게 패스를 선물할 수 있나요?",
+      "answer": "친구 지역의 패스 가격이 더 높거나, 최근 추가한 친구 또는 어린 이용자라면 선물이 제한될 수 있습니다. 구매 전 Supercell ID에서 대상을 확인하세요."
+    },
+    "ja": {
+      "title": "クラロワパスの購入とプレゼント制限",
+      "question": "別の地域のフレンドにパスを贈れますか？",
+      "answer": "相手の地域の価格が高い場合や、最近追加したフレンド、年少のプレイヤーには贈れないことがあります。購入前にSupercell IDで確認しましょう。"
+    },
+    "zh-tw": {
+      "title": "皇室戰爭｜通行證贈送與地區限制",
+      "question": "能送 Pass Royale 給其他地區的好友嗎？",
+      "answer": "若對方所在地的售價較高、剛加為好友或為低齡玩家，贈送可能受限。購買前請在 Supercell ID 查看收件人資格。"
+    },
+    "pt-br": {
+      "title": "Clash Royale | Regras para presentear com Pass Royale",
+      "question": "Posso enviar o passe a um amigo de outra região?",
+      "answer": "O envio pode ser bloqueado se o passe custar mais na região do amigo, se a amizade for recente ou se o jogador for muito jovem."
+    },
+    "es-419": {
+      "title": "Clash Royale | Regalar el Pass Royale por región",
+      "question": "¿Puedo regalar el pase a un amigo de otro país?",
+      "answer": "Supercell puede limitar el regalo si el pase cuesta más en su región, si recién agregaste a tu amigo o si es un jugador de corta edad."
+    },
+    "es-es": {
+      "title": "Clash Royale | Requisitos para regalar el Pass Royale",
+      "question": "¿Qué puede impedir que regale un pase?",
+      "answer": "Puede haber restricciones si el precio es mayor en la región de destino, has añadido hace poco al amigo o el destinatario es muy joven."
+    },
+    "ru": {
+      "title": "Clash Royale | Ограничения при дарении Pass Royale",
+      "question": "Получит ли друг из другого региона мой подарок?",
+      "answer": "Подарок могут отклонить, если в регионе друга пропуск дороже, вы недавно добавили его в друзья или он относится к юным игрокам."
+    }
+  },
+  "mobile-legends-bang-bang": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Codashop · SG",
+      "url": "https://sg.support.codashop.com/hc/en-us/articles/4402948191247-Where-Can-I-Find-My-Mobile-Legends-User-ID"
+    },
+    "en": {
+      "title": "Mobile Legends diamonds | User ID and Zone ID",
+      "question": "Which numbers go in the two MLBB top-up fields?",
+      "answer": "Open your profile. Use the number before the parentheses for User ID and the digits inside them for Zone ID. Keep the fields separate."
+    },
+    "ko": {
+      "title": "모바일 레전드 다이아 충전과 지역 ID",
+      "question": "프로필에 표시된 괄호 안 숫자는 어디에 입력하나요?",
+      "answer": "괄호 앞 숫자가 User ID, 괄호 안 숫자가 Zone ID입니다. 두 입력란이 보이면 숫자를 이어 쓰지 말고 따로 입력하세요."
+    },
+    "ja": {
+      "title": "モバイルレジェンド｜ダイヤ購入時のIDの見方",
+      "question": "プロフィールの括弧内の数字はどこに入れますか？",
+      "answer": "括弧の前がユーザーID、括弧の中がゾーンIDです。入力欄が二つあれば数字を分けて入力してください。"
+    },
+    "zh-tw": {
+      "title": "Mobile Legends 鑽石儲值｜使用者與區域 ID",
+      "question": "個人資料裡括號內的數字填在哪裡？",
+      "answer": "括號前的數字是 User ID，括號內的是 Zone ID。儲值頁面分成兩欄時，請分別輸入兩組數字。"
+    },
+    "pt-br": {
+      "title": "Mobile Legends | Recarga de diamantes com ID de zona",
+      "question": "Onde coloco os números entre parênteses?",
+      "answer": "Abra seu perfil. O número antes dos parênteses é o ID de usuário e o de dentro é o ID de zona. Preencha os dois campos separadamente."
+    },
+    "es-419": {
+      "title": "Mobile Legends | Recargar diamantes con ID de zona",
+      "question": "¿Qué números del perfil van en cada casilla?",
+      "answer": "Escribe en User ID el número que aparece antes del paréntesis. Los dígitos de adentro van en Zone ID."
+    },
+    "es-es": {
+      "title": "Mobile Legends | Diamantes con ID de usuario y zona",
+      "question": "¿Qué significa el número entre paréntesis al recargar?",
+      "answer": "En tu perfil, el número anterior al paréntesis es el ID de usuario. Escribe las cifras entre paréntesis en el campo de ID de zona."
+    },
+    "ru": {
+      "title": "Mobile Legends | Пополнение алмазов по ID и зоне",
+      "question": "Куда вводить цифры из скобок в профиле MLBB?",
+      "answer": "Число перед скобками укажите в поле User ID. Цифры внутри скобок относятся к полю Zone ID."
+    }
+  },
+  "pokemon-go": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Pokémon GO Web Store",
+      "url": "https://niantic.helpshift.com/hc/en/48-web-store/faq/3906-how-do-i-login-to-my-account-onweb-store/"
+    },
+    "en": {
+      "title": "Pokémon GO | PokéCoins and Web Store sign-in",
+      "question": "Why does the Web Store ask me to sign in again?",
+      "answer": "The Pokémon GO Web Store uses a separate session from the app. Check the Trainer profile and PokéCoin balance there before selecting a pack."
+    },
+    "ko": {
+      "title": "포켓몬 GO 포켓코인과 웹스토어 로그인",
+      "question": "게임에 접속했는데 웹스토어에서 또 로그인을 요구하나요?",
+      "answer": "포켓몬 GO 웹스토어는 앱과 별도로 로그인합니다. 포켓코인 묶음을 고르기 전에 웹스토어에서 트레이너 프로필과 잔액을 확인하세요."
+    },
+    "ja": {
+      "title": "Pokémon GO｜ポケコイン購入とウェブストアへのログイン",
+      "question": "アプリでログイン済みでも再ログインが必要ですか？",
+      "answer": "ウェブストアにはゲームとは別にログインします。ポケコインを選ぶ前にトレーナーのプロフィールと残高を確認してください。"
+    },
+    "zh-tw": {
+      "title": "Pokémon GO｜寶可幣購買與網路商店登入",
+      "question": "已經登入遊戲，為何網路商店還要登入？",
+      "answer": "Pokémon GO 網路商店需另外登入。選購寶可幣前，先查看網頁上的訓練家資料和目前餘額。"
+    },
+    "pt-br": {
+      "title": "Pokémon GO | Pokémoedas e acesso à loja online",
+      "question": "Por que preciso entrar de novo na loja online?",
+      "answer": "A sessão da loja é separada da sessão do app. Confira o perfil de Treinador e o saldo de Pokémoedas na loja antes de escolher o pacote."
+    },
+    "es-419": {
+      "title": "Pokémon GO | Pokémonedas y acceso a la tienda web",
+      "question": "¿Por qué la tienda me pide iniciar sesión otra vez?",
+      "answer": "La tienda web usa su propia sesión. Antes de elegir un paquete de Pokémonedas, revisa tu perfil de Entrenador y el saldo en la web."
+    },
+    "es-es": {
+      "title": "Pokémon GO | Comprar Pokémonedas en la tienda web",
+      "question": "¿Sirve la sesión del móvil para la tienda en línea?",
+      "answer": "Debes iniciar sesión también en la web. Comprueba el perfil de Entrenador y tu saldo de Pokémonedas antes de elegir un lote."
+    },
+    "ru": {
+      "title": "Pokémon GO | PokéCoins и вход в веб-магазин",
+      "question": "Почему магазин снова просит войти в аккаунт?",
+      "answer": "В веб-магазин нужно войти отдельно от приложения. Перед выбором набора сверьте профиль тренера и баланс PokéCoins на сайте."
+    }
+  },
+  "free-fire": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Garena",
+      "url": "https://ffsupport.garena.com/hc/en-us/articles/4412920946458-Announcement-How-to-Submit-a-Request"
+    },
+    "en": {
+      "title": "Free Fire diamonds | Missing delivery or negative balance",
+      "question": "Which Garena support option fits my diamond issue?",
+      "answer": "For a paid pack that never arrived, use Payment Issue. For a restriction tied to a negative balance, select Negative Diamonds instead."
+    },
+    "ko": {
+      "title": "프리 파이어 다이아 충전 누락과 마이너스 잔액",
+      "question": "가레나에 어떤 유형으로 문의해야 하나요?",
+      "answer": "구매했지만 다이아가 들어오지 않으면 Payment Issue, 잔액이 음수가 되어 제한이 걸렸다면 Negative Diamonds를 선택하세요."
+    },
+    "ja": {
+      "title": "Free Fire｜ダイヤ購入後の未反映とマイナス残高",
+      "question": "Garenaへの問い合わせ項目はどれですか？",
+      "answer": "購入後もダイヤが届かない場合はPayment Issue、残高がマイナスになり制限を受けた場合はNegative Diamondsを選びます。"
+    },
+    "zh-tw": {
+      "title": "Free Fire｜鑽石儲值未到帳與負餘額",
+      "question": "應選擇哪種 Garena 客服問題？",
+      "answer": "已付款卻沒收到鑽石，請選 Payment Issue。若是鑽石餘額為負而受到限制，請選 Negative Diamonds。"
+    },
+    "pt-br": {
+      "title": "Free Fire | Recarga não recebida e diamantes negativos",
+      "question": "Qual opção usar no suporte da Garena?",
+      "answer": "Na central em inglês, escolha Payment Issue se os diamantes pagos não chegaram. Para restrição por saldo negativo, use Negative Diamonds."
+    },
+    "es-419": {
+      "title": "Free Fire | Recarga pendiente y diamantes negativos",
+      "question": "¿Qué problema elijo al contactar a Garena?",
+      "answer": "En la ayuda en inglés, usa Payment Issue si pagaste y no llegaron los diamantes. Para una restricción por saldo negativo, elige Negative Diamonds."
+    },
+    "es-es": {
+      "title": "Free Fire | Diamantes sin recibir y saldo negativo",
+      "question": "¿Cómo indico la incidencia a Garena?",
+      "answer": "En el soporte en inglés, elige Payment Issue si aún no has recibido la recarga. Para restricciones por saldo negativo, usa Negative Diamonds."
+    },
+    "ru": {
+      "title": "Free Fire | Не пришли алмазы или баланс ушёл в минус",
+      "question": "Что выбрать в обращении к Garena?",
+      "answer": "В английской форме укажите Payment Issue, если алмазы оплачены, но не пришли. При ограничении из-за минуса выберите Negative Diamonds."
+    }
+  },
+  "roblox-robux": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Roblox",
+      "url": "https://en.help.roblox.com/hc/en-us/articles/115005566223-How-to-redeem-and-spend-your-Gift-Card"
+    },
+    "en": {
+      "title": "Roblox | Robux or Roblox Credit on gift cards",
+      "question": "Will every Roblox gift card give me account credit?",
+      "answer": "Roblox lists Amazon and Party Packs gift cards as Robux-only. If you need Roblox Credit, check the redemption type before choosing a card."
+    },
+    "ko": {
+      "title": "로블록스 기프트 카드 로벅스와 크레딧 차이",
+      "question": "모든 기프트 카드가 크레딧으로 들어오나요?",
+      "answer": "Roblox에 따르면 Amazon 및 Party Packs 기프트 카드는 로벅스 전용입니다. 크레딧이 필요하다면 카드의 교환 유형을 먼저 확인하세요."
+    },
+    "ja": {
+      "title": "ロブロックス｜ギフトカードとRobuxの違い",
+      "question": "どのカードでもRobloxクレジットに交換できますか？",
+      "answer": "RobloxによるとAmazonとParty PacksのギフトカードはRobux専用です。クレジットが必要なら購入前に交換先を確認しましょう。"
+    },
+    "zh-tw": {
+      "title": "Roblox 禮物卡｜Robux 與帳戶餘額",
+      "question": "所有禮物卡都能換成 Roblox Credit 嗎？",
+      "answer": "Roblox 說明 Amazon 和 Party Packs 禮物卡只能兌換 Robux。需要 Roblox Credit 時，先看卡片標示的兌換類型。"
+    },
+    "pt-br": {
+      "title": "Roblox | Cartão de Robux ou Crédito Roblox",
+      "question": "Todo cartão-presente vira crédito na conta?",
+      "answer": "Segundo a Roblox, os cartões da Amazon e Party Packs só dão Robux. Se precisa de Crédito Roblox, confira o tipo de resgate antes da compra."
+    },
+    "es-419": {
+      "title": "Roblox | Tarjetas de Robux y crédito de Roblox",
+      "question": "¿Todas las tarjetas de regalo se canjean por crédito?",
+      "answer": "Roblox indica que las tarjetas de Amazon y Party Packs solo dan Robux. Si buscas crédito de Roblox, revisa qué puedes canjear con la tarjeta."
+    },
+    "es-es": {
+      "title": "Roblox | Tarjetas regalo de Robux o crédito",
+      "question": "¿Qué tarjetas sirven para añadir saldo a la cuenta?",
+      "answer": "Las tarjetas de Amazon y Party Packs solo se canjean por Robux. Si buscas crédito de Roblox, comprueba el tipo de canje antes de pagar."
+    },
+    "ru": {
+      "title": "Roblox | Подарочные карты, Robux и Roblox Credit",
+      "question": "Можно ли получить Roblox Credit с любой карты?",
+      "answer": "Карты Amazon и Party Packs обмениваются только на Robux. Если нужен Roblox Credit, заранее проверьте условия активации карты."
+    }
+  },
+  "maplestory-idle-rpg": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Nexon",
+      "url": "https://forum.nexon.com/maplestoryidle/board_view?board=6675&thread=3606802"
+    },
+    "en": {
+      "title": "MapleStory Idle RPG | Red and Blue Diamond packs",
+      "question": "Why might a Blue Diamond pack be locked?",
+      "answer": "In Nexon’s Maplemas example, Red Diamond purchases unlocked Blue Diamond packs in stages. Check the unlock order before topping up."
+    },
+    "ko": {
+      "title": "메이플 키우기 레드·블루 다이아 패키지",
+      "question": "블루 다이아 패키지가 왜 잠겨 있나요?",
+      "answer": "넥슨의 메이플마스 행사에서는 레드 다이아 패키지를 구매하면 블루 다이아 상품이 단계별로 열렸습니다. 충전 전 현재 상품의 개방 순서를 확인하세요."
+    },
+    "ja": {
+      "title": "メイプルストーリー：放置RPG｜赤と青のダイヤ",
+      "question": "青いダイヤのパックに鍵が付くのはなぜ？",
+      "answer": "NexonのMaplemasでは赤いダイヤのパック購入で青いダイヤのパックが順に解放されました。チャージ前に今の解放条件を確認しましょう。"
+    },
+    "zh-tw": {
+      "title": "MapleStory Idle RPG｜紅鑽與藍鑽禮包",
+      "question": "為什麼藍鑽禮包還沒解鎖？",
+      "answer": "以 Nexon 的 Maplemas 活動為例，購買紅鑽禮包才會逐步解鎖藍鑽禮包。儲值前請先看目前商品的解鎖順序。"
+    },
+    "pt-br": {
+      "title": "MapleStory Idle RPG | Diamantes vermelhos e azuis",
+      "question": "Por que o pacote de diamantes azuis pode estar bloqueado?",
+      "answer": "No Maplemas da Nexon, comprar pacotes com diamantes vermelhos liberava os de azuis por etapas. Confira a ordem atual antes da recarga."
+    },
+    "es-419": {
+      "title": "MapleStory Idle RPG | Diamantes rojos y azules",
+      "question": "¿Por qué no puedo elegir un paquete con diamantes azules?",
+      "answer": "En Maplemas, los paquetes con diamantes rojos desbloqueaban por etapas los de azules. Revisa los requisitos actuales antes de recargar."
+    },
+    "es-es": {
+      "title": "MapleStory Idle RPG | Lotes de diamantes rojos y azules",
+      "question": "¿Cómo se desbloquea el lote de diamantes azules?",
+      "answer": "En el evento Maplemas, los lotes rojos desbloqueaban los azules por fases. Comprueba los requisitos del lote actual antes de pagar."
+    },
+    "ru": {
+      "title": "MapleStory Idle RPG | Красные и синие алмазы",
+      "question": "Почему набор за синие алмазы бывает закрыт?",
+      "answer": "Во время Maplemas покупка наборов за красные алмазы поэтапно открывала наборы за синие. Перед пополнением уточните текущие условия."
+    }
+  },
+  "arknights": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Arknights",
+      "url": "https://arknights.global/news/5332"
+    },
+    "en": {
+      "title": "Arknights packs | Originite Prime and Orundum",
+      "question": "Can I count all the currency in a pack as Originite Prime?",
+      "answer": "Arknights lists Originite Prime and Orundum separately. When comparing packs for Originite Prime, count only the amount on that line."
+    },
+    "ko": {
+      "title": "명일방주 패키지 순오리지늄과 합성옥",
+      "question": "합성옥 수량까지 순오리지늄에 더해도 되나요?",
+      "answer": "명일방주는 순오리지늄과 합성옥을 다른 항목으로 표시합니다. 순오리지늄이 목적이라면 패키지의 해당 수량만 비교하세요."
+    },
+    "ja": {
+      "title": "アークナイツ｜純正源石と合成玉のパック比較",
+      "question": "パック内の合成玉も純正源石の個数に含めますか？",
+      "answer": "純正源石と合成玉は別の項目です。純正源石が目的なら、パック一覧の純正源石の欄だけで比べましょう。"
+    },
+    "zh-tw": {
+      "title": "明日方舟｜至純源石與合成玉禮包",
+      "question": "比較至純源石時要把合成玉也算進去嗎？",
+      "answer": "明日方舟將至純源石與合成玉分開標示。若目標是至純源石，請只比較禮包中該項的數量。"
+    },
+    "pt-br": {
+      "title": "Arknights | Originite Prime e Orundum nos pacotes",
+      "question": "Devo somar Orundum ao total de Originite Prime?",
+      "answer": "Arknights lista as duas moedas separadamente. Para comparar pacotes de Originite Prime, conte só a quantidade indicada nessa linha."
+    },
+    "es-419": {
+      "title": "Arknights | Paquetes de Originite Prime y Orundum",
+      "question": "¿El total de Originite Prime incluye el Orundum?",
+      "answer": "Arknights desglosa ambas monedas. Si buscas Originite Prime, compara solo la cantidad indicada junto a ese nombre en cada paquete."
+    },
+    "es-es": {
+      "title": "Arknights | Originite Prime y Orundum en los lotes",
+      "question": "¿Cómo comparo los lotes si solo busco Originite Prime?",
+      "answer": "Arknights indica las dos divisas por separado. Usa la cifra de Originite Prime de cada lote y deja el Orundum fuera del cálculo."
+    },
+    "ru": {
+      "title": "Arknights | Originite Prime и Orundum в наборах",
+      "question": "Стоит ли прибавлять Orundum к числу Originite Prime?",
+      "answer": "В описании набора валюты указаны отдельно. Если нужна Originite Prime, сравнивайте только количество в соответствующей строке."
+    }
+  },
+  "league-of-legends-wild-rift": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Riot Games",
+      "url": "https://support-wildrift.riotgames.com/hc/en-us/articles/360051608034-Wild-Cores"
+    },
+    "en": {
+      "title": "Wild Rift top-up | Wild Cores and League RP",
+      "question": "Should I look for RP or Wild Cores to buy a mobile skin?",
+      "answer": "Wild Rift sells skins and champions for Wild Cores. For the mobile game, check that the product names Wild Rift and Wild Cores before paying."
+    },
+    "ko": {
+      "title": "와일드 리프트 와일드 코어 충전과 RP 차이",
+      "question": "모바일 스킨을 사려면 RP와 와일드 코어 중 무엇이 필요한가요?",
+      "answer": "와일드 리프트의 스킨과 챔피언은 와일드 코어로 살 수 있습니다. 결제 전에 모바일 게임명과 와일드 코어 표기를 함께 확인하세요."
+    },
+    "ja": {
+      "title": "ワイルドリフト｜ワイルドコアとRPの違い",
+      "question": "モバイル版のスキン購入にはどちらが必要？",
+      "answer": "ワイルドリフトではワイルドコアでスキンやチャンピオンを購入できます。商品名にワイルドリフトとワイルドコアの両方があるか確認しましょう。"
+    },
+    "zh-tw": {
+      "title": "激鬥峽谷｜峽谷幣儲值與 RP 的差別",
+      "question": "手遊版買造型該選 RP 還是峽谷幣？",
+      "answer": "激鬥峽谷的造型與英雄可用峽谷幣購買。付款前請核對商品是否寫明 Wild Rift 和 Wild Cores。"
+    },
+    "pt-br": {
+      "title": "Wild Rift | Recarga de Wild Cores e RP do LoL",
+      "question": "Qual moeda compro para uma skin no celular?",
+      "answer": "No Wild Rift, você usa Wild Cores para comprar skins e campeões. Confira se o anúncio menciona Wild Rift e Wild Cores antes de pagar."
+    },
+    "es-419": {
+      "title": "Wild Rift | Recarga de Wild Cores y RP de LoL",
+      "question": "¿Busco RP o Wild Cores para un aspecto en el celular?",
+      "answer": "En Wild Rift puedes comprar aspectos y campeones con Wild Cores. Verifica que el producto mencione Wild Rift y Wild Cores."
+    },
+    "es-es": {
+      "title": "Wild Rift | Comprar Wild Cores para el móvil",
+      "question": "¿Necesito RP o Wild Cores para un aspecto del móvil?",
+      "answer": "Wild Rift permite comprar aspectos y campeones con Wild Cores. Comprueba que la ficha indique tanto Wild Rift como Wild Cores."
+    },
+    "ru": {
+      "title": "Wild Rift | Пополнение Wild Cores и отличие от RP",
+      "question": "Какая валюта нужна для образа в мобильной игре?",
+      "answer": "В Wild Rift образы и чемпионов можно покупать за Wild Cores. Проверьте, что в названии товара есть и Wild Rift, и Wild Cores."
+    }
+  },
+  "gossip-harbor-merge-story": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "App Store · US",
+      "url": "https://apps.apple.com/us/app/gossip-harbor-merge-story/id1623318294"
+    },
+    "en": {
+      "title": "Gossip Harbor | Gems or a Premium Energy Bundle",
+      "question": "Will a gem pack give me the same items as the energy bundle?",
+      "answer": "The US App Store lists Premium Energy Bundle separately from A Bit of Gems. Check the energy amount inside the game before choosing a pack."
+    },
+    "ko": {
+      "title": "가십하버 보석과 에너지 패키지 차이",
+      "question": "보석 묶음과 에너지 패키지가 같은 상품인가요?",
+      "answer": "미국 앱스토어에서 Premium Energy Bundle과 A Bit of Gems는 각각 다른 상품입니다. 에너지가 필요하다면 게임에서 지급되는 에너지 양을 확인하세요."
+    },
+    "ja": {
+      "title": "ゴシップハーバー｜宝石とエネルギーの購入",
+      "question": "エネルギー目的ならどのパックを選べばいい？",
+      "answer": "米国のApp StoreではPremium Energy BundleとA Bit of Gemsは別商品です。ゲーム内で受け取れるエネルギーの量を確認しましょう。"
+    },
+    "zh-tw": {
+      "title": "緋聞港口｜寶石與能量禮包",
+      "question": "寶石包和能量包的內容一樣嗎？",
+      "answer": "美國 App Store 將 Premium Energy Bundle 和 A Bit of Gems 分別列出。需要能量時，請在遊戲裡核對能量數量。"
+    },
+    "pt-br": {
+      "title": "Gossip Harbor | Gemas e pacotes de energia",
+      "question": "O pacote de gemas também é o de energia?",
+      "answer": "A App Store dos EUA separa Premium Energy Bundle de A Bit of Gems. Se precisa de energia, confira a quantidade no jogo antes da compra."
+    },
+    "es-419": {
+      "title": "Gossip Harbor | Gemas y paquetes de energía",
+      "question": "¿El paquete de gemas es el mismo que el de energía?",
+      "answer": "La App Store de EE. UU. separa Premium Energy Bundle y A Bit of Gems. Si buscas energía, revisa cuánta ofrece el paquete en el juego."
+    },
+    "es-es": {
+      "title": "Gossip Harbor | Comprar gemas o energía",
+      "question": "¿Qué miro si necesito energía para seguir jugando?",
+      "answer": "La App Store de EE. UU. distingue Premium Energy Bundle de A Bit of Gems. Comprueba cuánta energía incluye el lote dentro del juego."
+    },
+    "ru": {
+      "title": "Gossip Harbor | Самоцветы и наборы энергии",
+      "question": "Как выбрать набор, если нужна энергия?",
+      "answer": "В App Store США Premium Energy Bundle и A Bit of Gems указаны отдельно. Перед покупкой сверьте количество энергии в игре."
+    }
+  },
+  "candy-crush-saga": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "King",
+      "url": "https://community.king.com/en/discussion/245749/moving-game-progress-to-a-new-device"
+    },
+    "en": {
+      "title": "Candy Crush Saga | Gold Bars on a new phone",
+      "question": "Will my Gold Bars and boosters move to another phone?",
+      "answer": "King syncs progress and Gold Bars through a linked account. Mobile boosters stay on the old device, so use those before switching."
+    },
+    "ko": {
+      "title": "캔디크러쉬사가 골드바 구매와 기기 변경",
+      "question": "휴대폰을 바꾸면 골드바와 부스터가 모두 옮겨지나요?",
+      "answer": "연동된 계정으로 진행 상황과 골드바가 동기화됩니다. 모바일 부스터는 기존 기기에 남으므로 기기를 바꾸기 전에 사용하세요."
+    },
+    "ja": {
+      "title": "キャンディークラッシュ｜機種変更とゴールド",
+      "question": "新しいスマホにブースターも引き継げますか？",
+      "answer": "アカウント連携で進行状況とゴールドは同期されます。ブースターは元の端末に残るため、機種変更前に使いましょう。"
+    },
+    "zh-tw": {
+      "title": "Candy Crush Saga｜金條與換機",
+      "question": "換手機會一起轉移金條和強化道具嗎？",
+      "answer": "綁定帳號可同步進度和金條。手機版的強化道具會留在舊裝置上，建議換機前先使用。"
+    },
+    "pt-br": {
+      "title": "Candy Crush Saga | Barras de ouro em outro celular",
+      "question": "Ao trocar de celular, levo o ouro e os boosters?",
+      "answer": "A conta vinculada sincroniza progresso e barras de ouro. Os boosters ficam no aparelho antigo, então use-os antes da troca."
+    },
+    "es-419": {
+      "title": "Candy Crush Saga | Lingotes de oro al cambiar de celular",
+      "question": "¿Mis lingotes y boosters pasan al celular nuevo?",
+      "answer": "Vincular la cuenta sincroniza el progreso y los lingotes. Los boosters se quedan en el celular anterior, así que úsalos antes del cambio."
+    },
+    "es-es": {
+      "title": "Candy Crush Saga | Lingotes de oro en otro móvil",
+      "question": "¿Qué se conserva al cambiar de móvil?",
+      "answer": "Tu cuenta vinculada sincroniza el progreso y los lingotes de oro. Los potenciadores se quedan en el móvil anterior, así que úsalos antes."
+    },
+    "ru": {
+      "title": "Candy Crush Saga | Золото при смене телефона",
+      "question": "Перенесутся ли слитки и усилители на новый телефон?",
+      "answer": "Привязанный аккаунт синхронизирует прогресс и золото. Усилители остаются на старом телефоне, используйте их до смены устройства."
+    }
+  },
+  "royal-match": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Dream Games",
+      "url": "https://dreamgames.helpshift.com/hc/en/3-royal-match/faq/112-royal-pass/"
+    },
+    "en": {
+      "title": "Royal Match | Royal Pass end date",
+      "question": "Does Royal Pass run for a full month after purchase?",
+      "answer": "Dream Games says Royal Pass bonuses end when the calendar month ends. Check the remaining days if you plan to activate it late in the month."
+    },
+    "ko": {
+      "title": "로얄 매치 로얄 패스 구매와 종료일",
+      "question": "월말에 사도 한 달 동안 패스가 유효한가요?",
+      "answer": "Dream Games 안내에 따르면 로얄 패스 혜택은 해당 월 말에 종료됩니다. 월말에 구매할 때는 이번 달에 남은 날짜를 확인하세요."
+    },
+    "ja": {
+      "title": "ロイヤルマッチ｜ロイヤルパス購入と終了日",
+      "question": "月末に買っても購入から1か月使えますか？",
+      "answer": "Dream Gamesによると特典はその月の末までです。月の途中で購入する場合は、月末までの残り日数を確認してください。"
+    },
+    "zh-tw": {
+      "title": "Royal Match｜皇家通行證有效期限",
+      "question": "月底買 Royal Pass 還能用一整個月嗎？",
+      "answer": "Dream Games 說明通行證特典只到當月底。若打算在月底啟用，請先確認當月還剩幾天。"
+    },
+    "pt-br": {
+      "title": "Royal Match | Validade do Passe Real",
+      "question": "Se eu comprar no fim do mês, ganho um mês inteiro?",
+      "answer": "Segundo a Dream Games, os bônus terminam no fim do mês em curso. Confira quantos dias restam antes de ativar o Passe Real."
+    },
+    "es-419": {
+      "title": "Royal Match | Vencimiento del pase real",
+      "question": "¿Me dura un mes completo si lo compro hoy?",
+      "answer": "Según Dream Games, los beneficios vencen al terminar el mes en curso. Revisa cuántos días quedan antes de activar el pase."
+    },
+    "es-es": {
+      "title": "Royal Match | Duración del pase real",
+      "question": "¿Cuándo termina el pase si lo compro a final de mes?",
+      "answer": "Dream Games indica que las ventajas terminan al acabar el mes en curso. Comprueba los días que quedan antes de activar el pase."
+    },
+    "ru": {
+      "title": "Royal Match | Срок действия Royal Pass",
+      "question": "Действует ли пропуск целый месяц со дня покупки?",
+      "answer": "По данным Dream Games, бонусы действуют до конца текущего месяца. Перед активацией посмотрите, сколько дней осталось."
+    }
+  },
+  "monopoly-go": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "MONOPOLY GO!",
+      "url": "https://support.monopolygo.com/article/e2f83c11-234c-4ae3-a61b-97d38d0daf77"
+    },
+    "en": {
+      "title": "MONOPOLY GO! | Tycoon Club and first purchase bonus",
+      "question": "Is the blue banner a first purchase bonus?",
+      "answer": "The blue banner in Tycoon Club shows Loyalty Points. These points can unlock benefits and are separate from a first purchase bonus."
+    },
+    "ko": {
+      "title": "모노폴리 GO 타이쿤 클럽 첫 구매 혜택",
+      "question": "파란 배너가 첫 구매 보너스인가요?",
+      "answer": "타이쿤 클럽의 파란 배너는 혜택 교환에 쓰는 로열티 포인트 표시입니다. 첫 구매 혜택은 별도로 확인하세요."
+    },
+    "ja": {
+      "title": "モノポリーGO！｜タイクーンクラブと初回購入",
+      "question": "青い帯は初回購入ボーナスですか？",
+      "answer": "タイクーンクラブの青い帯は特典と交換できるロイヤリティポイントの表示です。初回購入ボーナスは別に確認しましょう。"
+    },
+    "zh-tw": {
+      "title": "MONOPOLY GO!｜Tycoon Club 與首購獎勵",
+      "question": "藍色標籤代表首購加碼嗎？",
+      "answer": "Tycoon Club 的藍色標籤顯示可兌換福利的忠誠點數。首購獎勵是另一項優惠，請另外核對。"
+    },
+    "pt-br": {
+      "title": "MONOPOLY GO! | Tycoon Club e bônus da primeira compra",
+      "question": "A faixa azul indica bônus de primeira compra?",
+      "answer": "A faixa azul do Tycoon Club mostra pontos de fidelidade para trocar por benefícios. O bônus de primeira compra é separado."
+    },
+    "es-419": {
+      "title": "MONOPOLY GO! | Tycoon Club y bono de primera compra",
+      "question": "¿La franja azul indica un bono por comprar por primera vez?",
+      "answer": "La franja azul del Tycoon Club indica puntos de lealtad canjeables por beneficios. El bono de primera compra se indica aparte."
+    },
+    "es-es": {
+      "title": "MONOPOLY GO! | Tycoon Club y primera compra",
+      "question": "¿Qué indica la banda azul en una oferta del club?",
+      "answer": "La banda azul muestra los puntos de fidelidad que puedes canjear por ventajas. La bonificación por primera compra es independiente."
+    },
+    "ru": {
+      "title": "MONOPOLY GO! | Tycoon Club и бонус первой покупки",
+      "question": "Синяя полоска означает бонус за первую покупку?",
+      "answer": "Синяя полоска в Tycoon Club показывает баллы лояльности для обмена на награды. Бонус за первую покупку учитывается отдельно."
+    }
+  },
+  "efootball": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "KONAMI",
+      "url": "https://www.konami.com/efootball/en-us/page/dreamteam"
+    },
+    "en": {
+      "title": "eFootball | Coins and GP for signing players",
+      "question": "Do I need to buy Coins for every signing?",
+      "answer": "KONAMI lists both Coins and GP for signing players. Check the currency shown for the player first. GP can be earned in the game."
+    },
+    "ko": {
+      "title": "eFootball 코인과 GP 선수 영입 차이",
+      "question": "선수를 영입하려면 항상 코인을 사야 하나요?",
+      "answer": "코나미는 영입 재화로 코인과 GP를 안내합니다. 원하는 선수의 영입 화면에서 필요한 재화를 확인하세요. GP는 게임에서 얻을 수 있습니다."
+    },
+    "ja": {
+      "title": "eFootball｜コインとGPでの選手獲得",
+      "question": "選手獲得には必ずコインの購入が必要ですか？",
+      "answer": "選手獲得にはコインのほか、ゲーム内で獲得できるGPも使われます。欲しい選手の獲得画面で指定されている通貨を確認しましょう。"
+    },
+    "zh-tw": {
+      "title": "eFootball｜球員簽約用金幣與 GP",
+      "question": "簽球員一定要購買金幣嗎？",
+      "answer": "KONAMI 列出的簽約貨幣有金幣和 GP。先看目標球員的簽約畫面需要哪一種，GP 可在遊戲內取得。"
+    },
+    "pt-br": {
+      "title": "eFootball | Moedas e GP para contratar jogadores",
+      "question": "Preciso comprar moedas para toda contratação?",
+      "answer": "A KONAMI lista moedas e GP para contratar jogadores. Confira qual moeda aparece na ficha do jogador. Dá para ganhar GP no jogo."
+    },
+    "es-419": {
+      "title": "eFootball | Monedas y GP para fichar jugadores",
+      "question": "¿Siempre tengo que comprar monedas para fichar?",
+      "answer": "KONAMI indica que hay fichajes con monedas y con GP. Revisa qué pide el jugador que buscas. Puedes conseguir GP jugando."
+    },
+    "es-es": {
+      "title": "eFootball | Fichajes con monedas o GP",
+      "question": "¿Necesito comprar monedas para cada fichaje?",
+      "answer": "KONAMI incluye monedas y GP entre las opciones de fichaje. Mira cuál se pide para ese futbolista. Puedes obtener GP jugando."
+    },
+    "ru": {
+      "title": "eFootball | Монеты и GP для подписания игроков",
+      "question": "Для каждого контракта придётся покупать монеты?",
+      "answer": "KONAMI указывает две валюты для подписания игроков. Посмотрите, требуются монеты или GP. Баллы GP можно заработать в игре."
+    }
+  },
+  "pokemon-tcg-pocket": {
+    "checked": "2026-12-26",
+    "source": {
+      "name": "Pokémon Support",
+      "url": "https://support.pokemon.com/hc/en-us/articles/30331739144596-Pok%C3%A9mon-TCG-Pocket-Purchase-and-Premium-Pass-FAQ"
+    },
+    "en": {
+      "title": "Pokémon TCG Pocket | Premium Pass billing on a new OS",
+      "question": "I switched from iPhone to Android. Who bills my pass?",
+      "answer": "After save transfer, pass benefits follow you but renewals stay with the original store account. Manage the subscription there before buying again."
+    },
+    "ko": {
+      "title": "포켓몬 카드 게임 Pocket 프리미엄 패스 결제",
+      "question": "아이폰에서 안드로이드로 바꾸면 어디에서 갱신되나요?",
+      "answer": "저장 데이터를 이전하면 패스 혜택은 옮겨지지만 자동 갱신은 기존 스토어 계정에 남습니다. 다시 구매하기 전에 원래 계정의 구독을 확인하세요."
+    },
+    "ja": {
+      "title": "ポケポケ｜プレミアムパスの機種変更と請求",
+      "question": "iPhoneからAndroidに替えると更新先も変わりますか？",
+      "answer": "データ移行で特典は引き継がれますが、自動更新は元のストアのアカウントに残ります。再購入前に元の契約を確認しましょう。"
+    },
+    "zh-tw": {
+      "title": "寶可夢集換式卡牌遊戲 Pocket｜高級通行證續費",
+      "question": "從 iPhone 換到 Android，續費由哪個帳號扣款？",
+      "answer": "轉移存檔可保留通行證福利，自動續費仍由原商店帳號扣款。再次購買前請先到原帳號查看訂閱。"
+    },
+    "pt-br": {
+      "title": "Pokémon TCG Pocket | Renovação do Passe Premium",
+      "question": "Troquei o iPhone por Android. Quem vai cobrar o passe?",
+      "answer": "Os benefícios acompanham os dados transferidos, mas a renovação fica na conta da loja original. Consulte a assinatura lá antes de comprar."
+    },
+    "es-419": {
+      "title": "Pokémon TCG Pocket | Renovación del pase prémium",
+      "question": "Cambié de iPhone a Android. ¿Dónde se cobra el pase?",
+      "answer": "Al transferir los datos conservas los beneficios, pero la renovación sigue en la cuenta de la tienda original. Revisa ahí la suscripción."
+    },
+    "es-es": {
+      "title": "Pokémon TCG Pocket | Cobro del pase prémium",
+      "question": "¿Qué ocurre con la renovación al pasar de iOS a Android?",
+      "answer": "Las ventajas se transfieren con la partida. La renovación se cobra en la cuenta de la tienda de origen. Revisa allí tu suscripción."
+    },
+    "ru": {
+      "title": "Pokémon TCG Pocket | Продление премиум-пропуска",
+      "question": "Кто спишет плату после перехода с iPhone на Android?",
+      "answer": "Бонусы переносятся с сохранением, а продление остаётся в исходном магазине. Перед повторной покупкой проверьте подписку там."
+    }
+  }
+}

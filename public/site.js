@@ -504,9 +504,9 @@ if(body.dataset.root==='true'){
   const chosen=[...document.querySelectorAll('[data-language]')].find(el=>el.dataset.language===localeHint);
   for(const a of document.querySelectorAll('[data-language]')){
     const next=new URL(a.href);
-    for(const [k,v] of new URLSearchParams(location.search)){
-      if(/^utm_(source|medium|campaign|content|term)$/.test(k)&&/^[a-z0-9_-]{1,64}$/i.test(v))next.searchParams.set(k,v);
-    }
+    // A locale hint must never copy an ID or search term to another page.
+    const hint=new URLSearchParams(location.search).get('utm_source');
+    if(hint&&/^[a-z_]{1,18}$/.test(hint))next.searchParams.set('utm_source',hint);
     if(/^#[a-z-]{1,32}$/i.test(location.hash))next.hash=location.hash;
     a.href=next.href;
     if(a.dataset.language===saved)a.classList.add('preferred');
@@ -708,27 +708,90 @@ function homeRoute(){
   return {home_path:path,home_steps:journey.steps>=24?'25+':String(journey.steps+1)};
 }
 // Approved first-party campaign tags only. Never forward a visitor's arbitrary URL or identifiers.
+// The build replaces this data slot with a validated list of publication IDs.
+const slots=/*CC_ACQUISITION*/{};
+const attributionKey='cc-acquisition';
+let attribution=null;
+function approvedTags(source,medium,campaign,id,path){
+  if(source==='share'&&campaign==='cc_share'&&medium==='organic_social'&&['copy','native',''].includes(id)&&/^\/(?:ko|en|ja|zh-tw|pt-br|es-419|es-es|ru)\/(?:games\/[a-z0-9-]+|top-up)\/$/.test(path)){
+    return {campaign,cc_source:source,cc_medium:medium,cc_content:id||'share',landing_path:path};
+  }
+  if(Object.hasOwn(slots,id)){
+    const [registered,country,lang,slug]=slots[id].split('/');
+    if(registered!==source||medium!==(['google','bing','naver'].includes(source)?'organic':'organic_social')||
+       campaign!=='cc_'+country.toLowerCase()+'_'+slug||path!=='/'+lang+'/games/'+slug+'/')return null;
+    return {campaign,cc_source:source,cc_medium:medium,cc_content:id,campaign_market:country,landing_path:path};
+  }
+  // Preserve the original six publication URLs without accepting arbitrary text.
+  const legacy=/^cc_(us_(genshin|kingshot)|jp_(nikke|genshin)|br_(kingshot|nikke))$/.exec(campaign);
+  if(legacy&&['x','youtube'].includes(source)&&medium==='organic_social'&&['','post','short','video','thread','guide'].includes(id)){
+    const [,country,game]=campaign.split('_');
+    const lang={us:'en',jp:'ja',br:'pt-br'}[country];
+    if(path==='/'+lang+'/games/'+(game==='genshin'?'genshin-impact':game)+'/'){
+      return {campaign,cc_source:source,cc_medium:medium,cc_content:id||'legacy',campaign_market:country.toUpperCase(),landing_path:path};
+    }
+  }
+  return null;
+}
+function aiFamily(){
+  try{
+    const host=new URL(document.referrer).hostname;
+    for(const [name,domains] of Object.entries({chatgpt:['chatgpt.com','chat.openai.com'],copilot:['copilot.microsoft.com'],gemini:['gemini.google.com'],perplexity:['perplexity.ai'],claude:['claude.ai']})){
+      if(domains.some(d=>host===d||host.endsWith('.'+d)))return name;
+    }
+  }catch{/* A missing referrer does not identify an AI visit. */}
+  return '';
+}
 function inboundCampaign(){
   if(!granted())return '';
-  const query=new URLSearchParams(location.search);
-  const tag=query.get('utm_campaign')||'';
-  const source=query.get('utm_source')||'';
-  const allowed=/^cc_(us_(genshin|kingshot)|jp_(nikke|genshin)|br_(kingshot|nikke)|share)$/;
-  const valid=code=>typeof code==='string'&&allowed.test(code);
-  const key='cc-acquisition';
-  const arriving=!campaignChecked;
-  campaignChecked=true;
-  const match=arriving&&valid(tag)&&(tag==='cc_share'?source==='share':/^(x|youtube)$/.test(source))&&query.get('utm_medium')==='organic_social';
-  try{
-    if(match){sessionStorage.setItem(key,JSON.stringify([tag,Date.now()]));return tag;}
-    if(arriving&&query.has('utm_campaign')){sessionStorage.removeItem(key);return '';}
-    const [value,ts]=JSON.parse(sessionStorage.getItem(key)||'[]');
-    if(valid(value)&&ts<=Date.now()&&Date.now()-ts<1800000)return value;
-  }catch{/* Storage is optional. */}
-  return match?tag:'';
+  const now=Date.now();
+  if(!campaignChecked){
+    campaignChecked=true;
+    const qs=new URLSearchParams(location.search);
+    const fields=['utm_source','utm_medium','utm_campaign','utm_content'];
+    const tagged=[...qs.keys()].some(k=>/^utm_/i.test(k));
+    const family=aiFamily();
+    let entry;
+    if(tagged){
+      const values=fields.map(k=>qs.get(k)||'');
+      if(fields.every(k=>qs.getAll(k).length<=1)&&approvedTags(values[0],values[1],values[2],values[3],location.pathname)){
+        entry=[now,...values,location.pathname];
+      }
+    }
+    if(!entry&&family)entry=[now,'ai',family];
+    try{
+      if(entry)sessionStorage.setItem(attributionKey,JSON.stringify(entry));
+      else if(tagged||document.referrer&&new URL(document.referrer).origin!==location.origin)sessionStorage.removeItem(attributionKey);
+      else entry=JSON.parse(sessionStorage.getItem(attributionKey)||'null');
+    }catch{/* In-memory attribution still works for the landing page. */}
+    if(Array.isArray(entry)&&Number.isSafeInteger(entry[0])&&entry.slice(1).every(v=>typeof v==='string')){
+      const [at,source,medium,tag,id,path]=entry;
+      const tags=source==='ai'&&['chatgpt','copilot','gemini','perplexity','claude'].includes(medium)
+        ?{ai_referral:medium}:path&&approvedTags(source,medium,tag,id,path);
+      if(tags)attribution={at,tags};
+    }
+  }
+  if(attribution&&(now<attribution.at||now-attribution.at>=1800000)){
+    attribution=null;
+    try{sessionStorage.removeItem(attributionKey);}catch{/* optional */}
+  }
+  return attribution?.tags.campaign||'';
 }
 function forward(name,params){
-  gtag('event',name,{...params,transport_type:'beacon'});
+  // Keep the diagnostic event intact. Bound the GA4 payload and prefer stable fields.
+  inboundCampaign();
+  const data={...params,...attribution?.tags};
+  const payload={};
+  const primary=['outbound_recharge_click','catalog_click'].includes(name);
+  const priority=[...(primary?[]:['destination','locale','game','page','link_url']), 'provider','link_type','cta_position','game_slug','destination_type','country','language','device_type','page_type',
+    'campaign','cc_content','cc_source','cc_medium','campaign_market','landing_path','ai_referral',
+    'experiment_id','variant_id','click_context','category','review_status','affiliate_status',
+    'home_path','home_steps','home_experiment','entry_surface','interaction','variant',...(primary?['link_url']:[])];
+  for(const k of [...priority,...Object.keys(data)]){
+    if(Object.keys(payload).length>=24)break;
+    if(data[k]!==undefined&&!Object.hasOwn(payload,k))payload[k]=data[k];
+  }
+  gtag('event',name,{...payload,transport_type:'beacon'});
 }
 function enableAnalytics(){
   if(analyticsReady||!granted()||!/^G-[A-Z0-9]+$/.test(body.dataset.ga||''))return;
@@ -736,7 +799,9 @@ function enableAnalytics(){
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
   gtag('js',new Date());
   const campaign=inboundCampaign();
-  const tags=campaign&&new URLSearchParams(location.search).get('utm_campaign')===campaign?{campaign_name:campaign,campaign_source:new URLSearchParams(location.search).get('utm_source')||undefined,campaign_medium:'organic_social'}:{};
+  const inbound=attribution?.tags;
+  const tags=campaign&&inbound?.landing_path===location.pathname&&new URLSearchParams(location.search).get('utm_campaign')===campaign
+    ?{campaign_name:campaign,campaign_source:inbound.cc_source,campaign_medium:inbound.cc_medium,campaign_content:inbound.cc_content}:{};
   gtag('config',body.dataset.ga,{...tags,page_location:location.origin+location.pathname,page_referrer:(()=>{try{return new URL(document.referrer).origin}catch{return ''}})(),send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false});
   const script=document.createElement('script');
   script.async=true;
@@ -857,7 +922,8 @@ function syncConsent(){
     contentViews();
     observeImpressions();
   }else{
-    try{sessionStorage.removeItem('cc-acquisition');}catch{/* optional */}
+    attribution=null;campaignChecked=analyticsReady;
+    try{sessionStorage.removeItem(attributionKey);}catch{/* optional */}
     stopImpressions();
     pendingSearch=false;lastSearch='';clearTimeout(searchTimer);
     contentObserver?.disconnect();
@@ -932,7 +998,7 @@ function click(event){
   if(a.hasAttribute('data-discovery')){
     if(granted()&&a.dataset.discovery==='lootbar'&&a.hasAttribute('href')&&a.protocol==='https:'&&a.dataset.game){
       track('catalog_click',{...dimensions(),...routeMetrics(a),...homeRoute(),provider:'lootbar',game:a.dataset.game,
-        game_slug:a.dataset.game,cta_position:a.dataset.position||'catalog',interaction:'catalog_search'});
+        game_slug:a.dataset.game,cta_position:a.dataset.position||'catalog',interaction:'catalog_search',click_context:(search||offerSearch)?.value.trim()?'search':record?'card':'detail'});
     }
     return;
   }
@@ -967,7 +1033,7 @@ function click(event){
   }
   if(!a.dataset.outbound||!a.hasAttribute('href'))return;
   if(game){safeStore.set('cc-recent',[game,...recentSlugs().filter(x=>x!==game)].slice(0,5));showRecent();observeImpressions();}
-  const outbound={...params,...homeRoute(),provider:a.dataset.outbound,entry_surface:surface,game_name:a.dataset.name||'TikTok Coins',game_slug:game||'tiktok-coins',link_url:a.href};
+  const outbound={...params,...homeRoute(),click_context:record&&(search||offerSearch)?.value.trim()?'search':record?'card':a.dataset.position?.includes('sticky')?'sticky':'detail',provider:a.dataset.outbound,entry_surface:surface,game_name:a.dataset.name||'TikTok Coins',game_slug:game||'tiktok-coins',link_url:a.href};
   const clickNames={tiktok:'tiktok_cta_click',lootbar:'lootbar_click',buffhub:'buffhub_click'};
   if(!Object.hasOwn(clickNames,a.dataset.outbound))return;
   track(clickNames[a.dataset.outbound],outbound);

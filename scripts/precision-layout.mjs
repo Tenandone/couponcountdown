@@ -316,6 +316,12 @@ async function main(){
     for(const theme of themes){
      if(done.has(key({url,w,theme})))continue;
      if(themes.length>1)await page.evaluate(t=>{if((document.documentElement.dataset.theme||'light')!==t){const b=document.querySelector('[data-theme-toggle]');if(b)b.click();else document.documentElement.dataset.theme=t;}},theme);
+     // A new viewport can switch srcset after the initial load. Wait for the
+     // newly selected source before checking naturalWidth and geometry.
+     await page.evaluate(async()=>{
+       const pending=Array.from(document.images).filter(img=>img.getClientRects().length&&!img.complete);
+       await Promise.all(pending.map(img=>img.decode().catch(()=>null)));
+     });
      const r={url,lang,template,type,actions,...await page.evaluate(measure,{theme,type,catalog:suite==='catalog'})};
      for(const code of [...failures,...Object.keys(actions).filter(c=>!actions[c]).map(c=>'interaction:'+c)]){
       const id=code.startsWith('interaction:')?code:'console';r.errors.push({code:id,selector:'body',actual:code,expected:'ok',delta:1});r.counts[id]=(r.counts[id]||0)+1;

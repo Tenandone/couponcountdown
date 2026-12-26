@@ -1,3 +1,8 @@
+import {issuerDate} from '../src/issuer-checks.mjs';
+import {iosDate} from '../src/ios-products.mjs';
+import {acquisitionMap} from '../src/acquisition.mjs';
+import campaigns from '../data/acquisition.json' with {type:'json'};
+import {intentDate} from '../src/product-intent.mjs';
 import editorial from '../data/editorial.json' with {type:'json'};
 import {shareArt} from './share-art.mjs';
 import {buyerTitle} from '../src/buyer-notes.mjs';
@@ -47,9 +52,10 @@ const experiment=JSON.parse(await fs.readFile('data/experiment.json','utf8'));
 
 const assets={experiment:experiment.active};
 const words=JSON.parse(await fs.readFile('data/search-lexicon.json','utf8'));
+const registration=acquisitionMap(campaigns,games,locales);
 const matcher=(await fs.readFile('public/search-engine.js','utf8')).replace('/*CC_SEARCH_LEXICON*/{}',()=>JSON.stringify(words));
 if(!matcher.includes('ccSearch')||!matcher.includes('"aliases"'))throw Error('Incomplete search bundle');
-for(const [key,file] of [['css','site.css'],['js','site.js']]){const content=Buffer.from((key==='js'?matcher+';globalThis.ccLookup=ccSearch;\n':'')+await fs.readFile('public/'+file,'utf8'));const hash=createHash('sha256').update(content).digest('hex').slice(0,10);assets[key]=`/assets/site.${hash}.${key}`;await write(assets[key].slice(1),content);}
+for(const [key,file] of [['css','site.css'],['js','site.js']]){const content=Buffer.from((key==='js'?matcher+';globalThis.ccLookup=ccSearch;\n':'')+(await fs.readFile('public/'+file,'utf8')).replace('/*CC_ACQUISITION*/{}',()=>JSON.stringify(registration)));const hash=createHash('sha256').update(content).digest('hex').slice(0,10);assets[key]=`/assets/site.${hash}.${key}`;await write(assets[key].slice(1),content);}
 const statsJS=await fs.readFile('public/page-views.mjs');
 assets.stats=`/assets/views.${createHash('sha256').update(statsJS).digest('hex').slice(0,10)}.js`;await write(assets.stats.slice(1),statsJS);
 try{const stats=JSON.parse(await fs.readFile('data/stats.json','utf8'));if(validStats(stats))await write('data/stats.json',JSON.stringify(publicStats(stats),null,2)+'\n');}catch{/* No real GA4 data: do not generate a placeholder. */}
@@ -94,7 +100,14 @@ for(const l of localeOrder.filter(x=>locales[x])){
 }
 await write('index.html',home('en',games,origin,assets,ga,true));
 await write('404.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Coupon Countdown</title>${iconHead(origin)}<link rel="stylesheet" href="${assets.css}"></head><body><main class="language-landing"><p>404</p><h1>Let's find your game.</h1><p>This page is no longer available.</p><a class="button" href="/">Find your game →</a></main></body></html>`);
-await write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>${origin}/</loc>${alternates(origin,'',true)}</url>${urls.map(({l,path})=>`<url><loc>${origin}/${l}/${path}</loc>${alternates(origin,path,true)}</url>`).join('')}</urlset>`);
+function significantDate(path){
+ const slug=path.startsWith('games/')?path.split('/')[1]:'';
+ const date=notes[slug]?.checked||intentDate(slug)||issuerDate(slug)||iosDate(slug);
+ if(!date)return '';
+ if(!/^20\d{2}-\d{2}-\d{2}$/.test(date))throw Error('Invalid editorial date '+slug);
+ return '<lastmod>'+date+'</lastmod>';
+}
+await write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>${origin}/</loc>${alternates(origin,'',true)}</url>${urls.map(({l,path})=>`<url><loc>${origin}/${l}/${path}</loc>${significantDate(path)}${alternates(origin,path,true)}</url>`).join('')}</urlset>`);
 // Subset for tracking substantive buyer articles in Search Console, independent of the full inventory.
 const highlights=urls.filter(({l,path})=>path.startsWith('games/')&&buyerTitle(l,path.split('/')[1]));
 const entries=highlights.map(({l,path})=>{
@@ -104,6 +117,10 @@ const entries=highlights.map(({l,path})=>{
 });
 await write('sitemap-topups.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${entries.join('')}</urlset>`);
 await write('robots.txt',`User-agent: *\nAllow: /\nDisallow: /dist/\nDisallow: /src/\nDisallow: /public/\nDisallow: /data/\nDisallow: /docs/\nDisallow: /tests/\nDisallow: /scripts/\nSitemap: ${origin}/sitemap.xml\nSitemap: ${origin}/sitemap-topups.xml\n`);
+// This text file is public proof of host control, served at the root for IndexNow.
+const ownership=(await fs.readFile('public/indexnow.txt','utf8')).trim();
+if(!/^[a-z0-9-]{32,64}$/.test(ownership))throw Error('Invalid IndexNow verification file');
+await write('indexnow.txt',ownership+'\n');
 const redirects=JSON.parse(await fs.readFile('data/redirects.json','utf8'));
 await write('_redirects',Object.entries(redirects).map(([from,to])=>`${from} ${to} 301`).join('\n')+'\n');
 await write('_headers','/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/games/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n');

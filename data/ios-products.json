@@ -1,0 +1,442 @@
+{
+  "azur-lane": {
+    "store": "Azur Lane",
+    "developer": "YOSTAR LIMITED",
+    "examples": [
+      "Box of Gems",
+      "Trade License (30 days)"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/azur-lane/id1411126549",
+    "checked": "2026-12-26"
+  },
+  "bleach-soul-resonance": {
+    "store": "BLEACH Soul Resonance",
+    "developer": "Crunchyroll Games, LLC",
+    "examples": [
+      "Limited Assembly Box",
+      "Limited Summon Box"
+    ],
+    "kind": 0,
+    "source": "https://apps.apple.com/us/app/bleach-soul-resonance/id6751220183",
+    "checked": "2026-12-26"
+  },
+  "blueprotocol-starresonance": {
+    "store": "Blue Protocol: Star Resonance",
+    "developer": "A PLUS JAPAN Inc.",
+    "examples": [
+      "Rose Orb Pack 6480",
+      "Monthly Card"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/blue-protocol-star-resonance/id6744962482",
+    "checked": "2026-12-26"
+  },
+  "browndust2": {
+    "store": "BrownDust2 - Full Burst RPG",
+    "developer": "NEOWIZ",
+    "examples": [
+      "Zenith Prestige Skin Lucky Draw",
+      "Luvencia Prestige Skin Lucky Draw"
+    ],
+    "kind": 0,
+    "source": "https://apps.apple.com/us/app/browndust2-full-burst-rpg/id6450099588",
+    "checked": "2026-12-26"
+  },
+  "chaos-zero-nightmare": {
+    "store": "Chaos Zero Nightmare",
+    "developer": "Smilegate, Inc.",
+    "examples": [
+      "Coronomicon Monthly Package",
+      "Crystal ×6480"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/chaos-zero-nightmare/id6502326151",
+    "checked": "2026-12-26"
+  },
+  "cookierun-ovensmash": {
+    "store": "CookieRun: OvenSmash",
+    "developer": "Devsisters",
+    "examples": [
+      "Battle Pass",
+      "Special Rainbow Credit Pack I"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/cookierun-ovensmash/id6550902247",
+    "checked": "2026-12-26"
+  },
+  "delta-force": {
+    "store": "Delta Force",
+    "developer": "Level Infinite",
+    "examples": [
+      "680 Delta Coins",
+      "60 Delta Coins"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/delta-force/id6451399876",
+    "checked": "2026-12-26"
+  },
+  "digimon-up": {
+    "store": "DIGIMON UP",
+    "developer": "Bandai Namco Entertainment Inc.",
+    "examples": [
+      "Ad Skip Pass",
+      "DigiDiamond B"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/digimon-up/id6756247787",
+    "checked": "2026-12-26"
+  },
+  "duet-night-abyss": {
+    "store": "Duet Night Abyss",
+    "developer": "Hong Kong Spiral Rising Technology Co., Limited",
+    "examples": [
+      "Lunotress's Monthly Pass",
+      "Starter Gift Chest Ⅰ"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/duet-night-abyss/id6744096826",
+    "checked": "2026-12-26"
+  },
+  "dunk-city-dynasty": {
+    "store": "Dunk City Dynasty",
+    "developer": "NETEASE INTERACTIVE ENTERTAINMENT PTE. LTD",
+    "examples": [
+      "Extra Premium Pass",
+      "300 tokens"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/dunk-city-dynasty/id1555216030",
+    "checked": "2026-12-26"
+  },
+  "eggy-party": {
+    "store": "Eggy Party",
+    "developer": "NETEASE INTERACTIVE ENTERTAINMENT PTE. LTD",
+    "examples": [
+      "60 Egg Coins",
+      "680 Egg Coins"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/eggy-party/id6443950173",
+    "checked": "2026-12-26"
+  },
+  "epic-seven": {
+    "store": "Epic Seven",
+    "developer": "Smilegate, Inc.",
+    "examples": [
+      "Monthly Pack",
+      "Monthly Summon Pack 2"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/epic-seven/id1322399438",
+    "checked": "2026-12-26"
+  },
+  "etheria-restart": {
+    "store": "Etheria: Restart",
+    "developer": "XD Entertainment Pte Ltd",
+    "examples": [
+      "Monthly Supply Card",
+      "Beginner Pack: Anima"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/etheria-restart/id6737684676",
+    "checked": "2026-12-26"
+  },
+  "evony-the-kings-return": {
+    "store": "Evony",
+    "developer": "TOP GAMES INC.",
+    "examples": [
+      "Rally Monthly Card",
+      "2,500 Gems"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/evony/id1098157959",
+    "checked": "2026-12-26"
+  },
+  "flambe-merge-and-cook": {
+    "store": "Flambé®: Merge and Cook",
+    "developer": "Microfun Limited",
+    "examples": [
+      "Super VIP Ticket Ⅱ",
+      "VIP Ticket Ⅱ"
+    ],
+    "kind": 3,
+    "source": "https://apps.apple.com/us/app/flamb%C3%A9-merge-and-cook/id6618142292",
+    "checked": "2026-12-26"
+  },
+  "gardenscapes": {
+    "store": "Gardenscapes",
+    "developer": "Playrix",
+    "examples": [
+      "Gold Reserve",
+      "1000 Coins"
+    ],
+    "kind": 0,
+    "source": "https://apps.apple.com/us/app/gardenscapes/id1105855019",
+    "checked": "2026-12-26"
+  },
+  "gunsofglory-lostisland": {
+    "store": "Guns of Glory: Lost Island",
+    "developer": "FunPlus International AG",
+    "examples": [
+      "Bag of Gold",
+      "Pouch of Gold"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/guns-of-glory-lost-island/id1274354704",
+    "checked": "2026-12-26"
+  },
+  "haikyu-fly-high": {
+    "store": "HAIKYU!! FLY HIGH",
+    "developer": "GARENA INTERNATIONAL II PRIVATE LIMITED",
+    "examples": [
+      "Monthly Pass",
+      "Premium Monthly Pass"
+    ],
+    "kind": 3,
+    "source": "https://apps.apple.com/us/app/haikyu-fly-high/id6737688139",
+    "checked": "2026-12-26"
+  },
+  "hatsune-miku-colorful-stage": {
+    "store": "HATSUNE MIKU: COLORFUL STAGE!",
+    "developer": "SEGA CORPORATION",
+    "examples": [
+      "COLORFUL+ Basic",
+      "COLORFUL+ Standard"
+    ],
+    "kind": 3,
+    "source": "https://apps.apple.com/us/app/hatsune-miku-colorful-stage/id1580044138",
+    "checked": "2026-12-26"
+  },
+  "hay-day": {
+    "store": "Hay Day",
+    "developer": "Supercell",
+    "examples": [
+      "Pile of Diamonds",
+      "Farm Pass"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/hay-day/id506627515",
+    "checked": "2026-12-26"
+  },
+  "heartopia": {
+    "store": "Heartopia",
+    "developer": "XD (HK) Limited",
+    "examples": [
+      "300+20 Heart Diamond",
+      "680+50 Heart Diamond"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/heartopia/id6746151928",
+    "checked": "2026-12-26"
+  },
+  "hololive-dreams": {
+    "store": "hololive Dreams",
+    "developer": "QualiArts, Inc.",
+    "examples": [
+      "Blue Diamond x8200",
+      "holo Passport"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/hololive-dreams/id6756641249",
+    "checked": "2026-12-26"
+  },
+  "honor-of-kings": {
+    "store": "Honor of Kings",
+    "developer": "Level Infinite",
+    "examples": [
+      "WEEKLY CARD PLUS",
+      "800 Tokens"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/honor-of-kings/id1619254071",
+    "checked": "2026-12-26"
+  },
+  "identity-v": {
+    "store": "Identity V",
+    "developer": "NetEase Games",
+    "examples": [
+      "690Echoes",
+      "60Echoes"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/identity-v/id1347780764",
+    "checked": "2026-12-26"
+  },
+  "infinity-nikki": {
+    "store": "Infinity Nikki",
+    "developer": "INFOLD PTE. LTD.",
+    "examples": [
+      "Monthly Gifts",
+      "Stellarite*300"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/infinity-nikki/id6502622570",
+    "checked": "2026-12-26"
+  },
+  "jojos-bizarre-adventure-gs": {
+    "store": "JoJo's Bizarre Adventure: GS",
+    "developer": "HOOLAI GAME LIMITED",
+    "examples": [
+      "JoJo 60 Astrogem Pack",
+      "JoJo 680 Astrogem Pack"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/jojos-bizarre-adventure-gs/id6757908157",
+    "checked": "2026-12-26"
+  },
+  "knivesout": {
+    "store": "Knives Out",
+    "developer": "NetEase Games",
+    "examples": [
+      "680 Vouchers",
+      "60 Vouchers"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/knives-out/id1312031248",
+    "checked": "2026-12-26"
+  },
+  "limbus-company": {
+    "store": "Limbus Company",
+    "developer": "Project Moon Co., Ltd.",
+    "examples": [
+      "Weekly ExtractionTicket Pack I",
+      "Monthly Lunacy Supply"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/limbus-company/id6444112366",
+    "checked": "2026-12-26"
+  },
+  "lords-mobile-kingdom-wars": {
+    "store": "Lords Mobile: Dune Survival",
+    "developer": "IGG SINGAPORE PTE. LTD.",
+    "examples": [
+      "800 Gem Combo-G",
+      "800 Gem Combo-Q"
+    ],
+    "kind": 3,
+    "source": "https://apps.apple.com/us/app/lords-mobile-dune-survival/id1071976327",
+    "checked": "2026-12-26"
+  },
+  "love-and-deepspace": {
+    "store": "Love and Deepspace",
+    "developer": "INFOLD PTE. LTD.",
+    "examples": [
+      "Aurum Pass (30 Days)",
+      "Pack 2"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/love-and-deepspace/id6443467666",
+    "checked": "2026-12-26"
+  },
+  "new-state-mobile": {
+    "store": "NEW STATE : NEW ERA OF BR",
+    "developer": "KRAFTON Inc",
+    "examples": [
+      "NC 300",
+      "NC 3600 + 250"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/new-state-new-era-of-br/id1542727626",
+    "checked": "2026-12-26"
+  },
+  "once-human": {
+    "store": "Once Human",
+    "developer": "NETEASE INTERACTIVE ENTERTAINMENT PTE. LTD",
+    "examples": [
+      "1090 Crystgin",
+      "330 Crystgin"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/once-human/id1573906210",
+    "checked": "2026-12-26"
+  },
+  "onestate-rp-role-play-online": {
+    "store": "OneState RP: Role Play Online",
+    "developer": "CHILLBASE LTD",
+    "examples": [
+      "State Coin Pack 1",
+      "State Coin Pack 3"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/onestate-rp-role-play-online/id1597760047",
+    "checked": "2026-12-26"
+  },
+  "path-to-nowhere": {
+    "store": "Path to Nowhere",
+    "developer": "AISNOGames",
+    "examples": [
+      "Black Key VIP (30 days)",
+      "Advanced Surveillance Order"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/path-to-nowhere/id1606685106",
+    "checked": "2026-12-26"
+  },
+  "persona5-the-phantom-x": {
+    "store": "P5X | Persona5: The Phantom X",
+    "developer": "SEGA CORPORATION",
+    "examples": [
+      "Seven-Day Spoils Pass",
+      "Marthym's Rewards Card"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/p5x-persona5-the-phantom-x/id6736754647",
+    "checked": "2026-12-26"
+  },
+  "petit-planet": {
+    "store": "Petit Planet",
+    "developer": "COGNOSPHERE PTE. LTD.",
+    "examples": [
+      "Planet Nurturing Pass",
+      "Starberry ×300"
+    ],
+    "kind": 1,
+    "source": "https://apps.apple.com/us/app/petit-planet/id6776621908",
+    "checked": "2026-12-26"
+  },
+  "plants-on-fire": {
+    "store": "Plants on Fire",
+    "developer": "Shanghai Shenmeng Technology Co., Ltd.",
+    "examples": [
+      "Glory Gold Pass",
+      "Glory Ruby Pass"
+    ],
+    "kind": 3,
+    "source": "https://apps.apple.com/us/app/plants-on-fire/id6776076449",
+    "checked": "2026-12-26"
+  },
+  "punishing-gray-raven": {
+    "store": "Punishing: Gray Raven",
+    "developer": "KURO TECHNOLOGY (HONG KONG) CO., LIMITED",
+    "examples": [
+      "119 Rainbow Card",
+      "600 Rainbow Card"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/punishing-gray-raven/id1571685286",
+    "checked": "2026-12-26"
+  },
+  "puzzles-survival": {
+    "store": "Puzzles & Survival",
+    "developer": "BUILDING-BLOCKS NETWORK TECHNOLOGY CO.,LIMITED",
+    "examples": [
+      "Handful of Diamonds I",
+      "Sack of Diamonds I"
+    ],
+    "kind": 2,
+    "source": "https://apps.apple.com/us/app/puzzles-survival/id1517980891",
+    "checked": "2026-12-26"
+  },
+  "reverse-1999": {
+    "store": "Reverse: 1999",
+    "developer": "Bluepoch Co.,Ltd.",
+    "examples": [
+      "COLLECTOR'S EDITION DELUXE",
+      "COLLECTOR'S EDITION"
+    ],
+    "kind": 3,
+    "source": "https://apps.apple.com/us/app/reverse-1999/id1672933190",
+    "checked": "2026-12-26"
+  }
+}

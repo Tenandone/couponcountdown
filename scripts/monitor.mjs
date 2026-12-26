@@ -1,5 +1,6 @@
 import {scheduledAudit} from './ten-review.mjs';
 import {growthReview} from './growth-review.mjs';
+import {discoveryAudit} from './discovery-audit.mjs';
 import offerPolicy from '../data/offers.json' with {type:'json'};
 export function pendingReviews(now=Date.now(),policy=offerPolicy){
  return Object.values(policy.products).filter(o=>!o.manualHold&&(['listed','restricted'].includes(o.state)||o.grade==='B')&&
@@ -148,7 +149,8 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
    const result=await monitor({...values,includeArchive:values['include-archive']});
    const {counts:watch}=growthReview(Date.now(),result.site.mappedDigest);
    const {counts:ten}=await scheduledAudit({storage:values.storage});
-   const counts={...publicSummary(result),reviewDue:pendingReviews(),...watch,...ten};
+   const {counts:discovery}=await discoveryAudit({online:true,stop:()=>readable(path.join(values.storage,'STOP'))});
+   const counts={...publicSummary(result),reviewDue:pendingReviews(),...watch,...ten,...discovery};
    console.log(JSON.stringify(counts));
    if(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_STEP_SUMMARY){
      await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,'## Coupon Countdown · review only\n\n| Category | Count |\n|---|---:|\n'+
@@ -159,6 +161,13 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
      console.error('::error::Check referral integrity, locale evidence, promotions and served sitemap.');process.exitCode=1;
    }
    if(ten.tenIndexFailure||ten.tenIndexDrift)console.error('::warning::Public index unavailable or changed. Preserve historical records and review candidates.');
+   if(discovery.discoveryCritical){
+     console.error('::error::Check published discovery files, canonical tags and product actions.');process.exitCode=1;
+   }
+   if(discovery.liveRobotsDrift||discovery.liveTopupsDrift||discovery.liveCoreDrift||discovery.liveDiscoveryUnavailable>1)
+     console.error('::warning::Recheck first-party discovery pages after cache and deployment updates.');
+   if(discovery.ga4SnapshotInvalid||discovery.ga4SnapshotAgeHours>=24)
+     console.error('::warning::Check the GA4 stats snapshot and scheduled collector.');
    if(counts.reviewDue)console.error('::warning::Merchant reviews due within 7 days or overdue. Review evidence separately.');
    if(result.blocked){
      console.error('::error::Monitor failed or renewal due. Site '+counts.site+' / Discord '+counts.discord+' / source '+counts.feed);

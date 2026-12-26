@@ -94,84 +94,84 @@
     ],
     "content": {
       "ko": {
-        "title": "배틀그라운드 모바일 코드 교환과 UC 미지급 확인",
         "h1": "배틀그라운드 모바일 코드 교환과 UC 미지급 확인",
         "faq": [
           [
             "인증 코드에 이벤트 코드를 입력해도 되나요?",
             "아니요. 이벤트 코드는 Redemption code, 화면의 보안 문자는 Verification Code에 입력합니다."
           ]
-        ]
+        ],
+        "title": "배틀그라운드 모바일 UC 충전 지역과 플레이어 ID"
       },
       "en": {
-        "title": "PUBG MOBILE redemption codes and missing UC",
         "h1": "PUBG MOBILE redemption codes and missing UC",
         "faq": [
           [
             "Does the event code go in Verification Code?",
             "Use Redemption code for the event key. Verification Code is reserved for the on-screen security check."
           ]
-        ]
+        ],
+        "title": "PUBG MOBILE UC top-up | Player ID and regions"
       },
       "ja": {
-        "title": "PUBG MOBILEのコード交換とUC未反映の確認",
         "h1": "PUBG MOBILEのコード交換とUC未反映の確認",
         "faq": [
           [
             "Verification Codeにイベントコードを入れますか？",
             "イベントコードはRedemption code欄に入力します。Verification Codeは画面の認証用です。"
           ]
-        ]
+        ],
+        "title": "PUBG MOBILE｜UCチャージの対象地域とID"
       },
       "zh-tw": {
-        "title": "PUBG MOBILE 序號兌換與 UC 未入帳處理",
         "h1": "PUBG MOBILE 序號兌換與 UC 未入帳處理",
         "faq": [
           [
             "要把活動序號填入 Verification Code 嗎？",
             "活動序號填在 Redemption code，Verification Code 只用於輸入畫面上的驗證碼。"
           ]
-        ]
+        ],
+        "title": "PUBG MOBILE｜UC 儲值限制與玩家 ID"
       },
       "es-419": {
-        "title": "PUBG MOBILE: canje de códigos y recargas de UC pendientes",
         "h1": "PUBG MOBILE: canje de códigos y recargas de UC pendientes",
         "faq": [
           [
             "¿En qué campo va el código del evento?",
             "Ingresa la clave en Redemption code. Verification Code se usa para la verificación de pantalla."
           ]
-        ]
+        ],
+        "title": "PUBG MOBILE | Recarga de UC por ID y restricciones"
       },
       "es-es": {
-        "title": "PUBG MOBILE: canjear códigos y comprobar UC pendientes",
         "h1": "PUBG MOBILE: canjear códigos y comprobar UC pendientes",
         "faq": [
           [
             "¿Es la clave del evento el código de verificación?",
             "Introduce la clave del evento en Redemption code. El campo Verification Code sirve para la comprobación de seguridad."
           ]
-        ]
+        ],
+        "title": "PUBG MOBILE | Recargar UC con ID según la región"
       },
       "pt-br": {
-        "title": "PUBG MOBILE: códigos e recarga de UC pendente",
         "h1": "PUBG MOBILE: códigos e recarga de UC pendente",
         "faq": [
           [
             "Onde coloco o código do evento?",
             "Use Redemption code para a chave do evento e Verification Code para a verificação da tela."
           ]
-        ]
+        ],
+        "title": "PUBG MOBILE | Recarga de UC por ID e restrições"
       },
       "ru": {
-        "title": "PUBG MOBILE: активация кодов и задержка UC",
         "h1": "PUBG MOBILE: активация кодов и задержка UC",
         "faq": [
           [
             "Куда вводить код события?",
             "Для кода события используйте Redemption code. Поле Verification Code предназначено для проверки с экрана."
           ]
-        ]
+        ],
+        "title": "PUBG MOBILE | Пополнение UC по ID и ограничения"
       }
     }
   },
@@ -203,7 +203,9 @@
       "en": "Dark War Survival",
       "ko": "Dark War Survival"
     },
-    "aliases": ["DW: Survival"],
+    "aliases": [
+      "DW: Survival"
+    ],
     "content": {}
   },
   "afk-journey": {
@@ -230,84 +232,84 @@
     ],
     "content": {
       "ko": {
-        "title": "승리의 여신 니케 쥬얼 충전과 모집 티켓 구분",
         "h1": "니케 CD 키 입력과 모집 티켓·30일 상품 확인",
         "faq": [
           [
             "오늘 다섯 번 투표하면 모집 티켓도 다섯 장인가요?",
             "아닙니다. 4주년 창작 공모전은 일일 투표를 마친 날마다 1장씩, 전체 2장이 한도입니다. 이미 2장을 받았다면 투표를 더 해도 티켓은 추가되지 않습니다."
           ]
-        ]
+        ],
+        "title": "승리의 여신 니케 쥬얼 충전｜플레이어 ID와 첫 구매"
       },
       "en": {
-        "title": "NIKKE Gems top-up | NA, Global and Recruit Vouchers",
         "h1": "NIKKE CD keys, Recruit Vouchers and 30-day packs",
         "faq": [
           [
             "Do five votes earn five Recruit Vouchers?",
             "The anniversary contest counts days, not votes. Finish voting on two different days to reach the two-voucher limit. Check the signed-in account’s mailbox before reporting a missing voucher."
           ]
-        ]
+        ],
+        "title": "NIKKE Gems top-up – Player ID and first-purchase bonus"
       },
       "ja": {
-        "title": "勝利の女神：NIKKE ジュエル課金｜サーバーと募集チケットの確認",
         "h1": "NIKKEのCDキー交換・募集チケットと30日商品",
         "faq": [
           [
             "1日で5票すべて投じると募集チケットも5枚ですか？",
             "投票を完了した日に1枚です。上限の2枚を受け取るには別の日にも投票を完了し、参加したアカウントのメールを確認してください。"
           ]
-        ]
+        ],
+        "title": "勝利の女神：NIKKEの課金｜ジュエル初回特典とID確認"
       },
       "zh-tw": {
-        "title": "勝利女神：妮姬儲值｜珠寶、招募券與伺服器選擇",
         "h1": "妮姬序號兌換、招募券與 30 天方案",
         "faq": [
           [
             "同一天投滿 5 票能拿 5 張招募券嗎？",
             "完成當日投票只能拿 1 張，要在不同兩天完成投票才可達到 2 張上限。領滿後繼續投票不會再增加招募券。"
           ]
-        ]
+        ],
+        "title": "勝利女神：妮姬儲值｜玩家 ID、伺服器與珠寶首儲"
       },
       "es-419": {
-        "title": "Recarga de NIKKE | Gemas y servidores Global y NA",
         "h1": "NIKKE: canje de claves, boletos y paquetes de 30 días",
         "faq": [
           [
             "¿Recibo cinco boletos por votar cinco veces hoy?",
             "El premio se cuenta por día. Para llegar al límite de dos boletos, completa la votación en dos días distintos y revisa el correo de la cuenta participante."
           ]
-        ]
+        ],
+        "title": "Recarga NIKKE – ID y bono de primera compra de Gemas"
       },
       "es-es": {
-        "title": "Recargar Gemas en NIKKE | Cuenta y vales de reclutamiento",
         "h1": "NIKKE: claves, vales y lotes de 30 días",
         "faq": [
           [
             "¿Dan cinco vales por emitir cinco votos en un día?",
             "El concurso concede un vale por jornada de votación completada. Para conseguir los dos, participa en dos días distintos. Una vez alcanzado el límite, no se entregan más."
           ]
-        ]
+        ],
+        "title": "Recargar Gemas de NIKKE – servidor y primer bono"
       },
       "pt-br": {
-        "title": "Recarga de NIKKE | Gemas, servidor e cupons de recrutamento",
         "h1": "NIKKE: códigos, vouchers e pacotes de 30 dias",
         "faq": [
           [
             "Cinco votos hoje rendem cinco vouchers?",
             "A premiação é diária. Conclua a votação em dois dias diferentes para atingir o limite de dois vouchers. Verifique o correio da conta usada na votação."
           ]
-        ]
+        ],
+        "title": "Recarga NIKKE – ID do jogador e bônus de Gemas"
       },
       "ru": {
-        "title": "Пополнение NIKKE | Самоцветы, сервер и билеты найма",
         "h1": "NIKKE: активация ключей и наборы на 30 дней",
         "faq": [
           [
             "Дадут ли пять талонов за пять голосов в один день?",
             "За день можно получить один талон. Для двух талонов завершите голосование в два разных дня. После этого новые голоса не увеличат награду."
           ]
-        ]
+        ],
+        "title": "Пополнение NIKKE – ID игрока и бонус самоцветов"
       }
     }
   },
@@ -379,84 +381,84 @@
     ],
     "content": {
       "ko": {
-        "title": "명조 달빛 충전과 달빛 관측 카드 지급 방식",
         "h1": "명조 리딤코드와 달빛 관측 카드 보상 계산",
         "faq": [
           [
             "일일 보상을 20번 받았다면 별의 소리는 얼마인가요?",
             "90개씩 20번이면 1,800개입니다. 처음 받은 달빛 300개는 다른 재화이므로 이 계산에서 제외합니다."
           ]
-        ]
+        ],
+        "title": "명조 달빛 3,280개 충전과 달빛 관측 카드 비교"
       },
       "en": {
-        "title": "Wuthering Waves top-up | Lunites and daily Astrites",
         "h1": "Wuthering Waves codes and Lunite Subscription rewards",
         "faq": [
           [
             "How many Astrites do 20 daily claims add up to?",
             "Twenty claims at 90 each give 1,800 Astrites. Keep the separate 300 Lunites out of the Astrite total."
           ]
-        ]
+        ],
+        "title": "Wuthering Waves top-up – 3,280 Lunites or subscription?"
       },
       "ja": {
-        "title": "鳴潮の課金｜月相と月相観測パスの違い",
         "h1": "鳴潮の交換コードと月相観測パスの報酬計算",
         "faq": [
           [
             "星声を20回分受け取ると何個になりますか？",
             "90個を20回で星声1,800個です。最初の月相300個は別の通貨として記録してください。"
           ]
-        ]
+        ],
+        "title": "鳴潮の課金｜月相3,280個の初回特典と月相観測パス"
       },
       "zh-tw": {
-        "title": "鳴潮儲值｜月相、星聲與月相觀測卡的差別",
         "h1": "鳴潮兌換碼與月相觀測卡獎勵試算",
         "faq": [
           [
             "已領取 20 次每日獎勵，共有多少星聲？",
             "每次 90 星聲，20 次共 1,800 星聲。開通時領到的 300 月相應另外計算。"
           ]
-        ]
+        ],
+        "title": "鳴潮儲值｜3,280 月相首儲與月相觀測卡"
       },
       "es-419": {
-        "title": "Recarga de Wuthering Waves | Lunitas y Astritas",
         "h1": "Wuthering Waves: códigos y recompensas de Lunita",
         "faq": [
           [
             "¿Cuántas Astritas suman 20 entregas diarias?",
             "Son 1800 Astritas a razón de 90 por día. Deja las 300 Lunitas iniciales fuera de esa suma."
           ]
-        ]
+        ],
+        "title": "Recarga Wuthering Waves – bono de 3,280 Lunitas"
       },
       "es-es": {
-        "title": "Wuthering Waves | Comprar Lunitas o la suscripción",
         "h1": "Wuthering Waves: códigos y suscripción de Lunita",
         "faq": [
           [
             "¿Cuántas Astritas consigo al recoger 20 entregas?",
             "A 90 por entrega, el resultado es de 1800 Astritas. Las 300 Lunitas iniciales se contabilizan por separado."
           ]
-        ]
+        ],
+        "title": "Comprar Lunitas en Wuthering Waves – bono y suscripción"
       },
       "pt-br": {
-        "title": "Recarga de Wuthering Waves | Lunitas ou assinatura?",
         "h1": "Wuthering Waves: códigos e Assinatura de Lunita",
         "faq": [
           [
             "Quanto rendem 20 resgates diários de Astritas?",
             "São 90 por dia, ou seja, 1.800 Astritas em 20 resgates. As 300 Lunitas iniciais ficam fora dessa conta."
           ]
-        ]
+        ],
+        "title": "Recarga Wuthering Waves – bônus de 3.280 Lunitas"
       },
       "ru": {
-        "title": "Wuthering Waves | Пополнение Lunites и подписка",
         "h1": "Wuthering Waves: коды и награды подписки Lunite",
         "faq": [
           [
             "Сколько Astrite дадут за 20 дней получения наград?",
             "За 20 начислений по 90 получится 1800 Astrite. Первоначальные 300 Lunite учитываются отдельно."
           ]
-        ]
+        ],
+        "title": "Пополнение Wuthering Waves – бонус за 3280 Lunites"
       }
     }
   },

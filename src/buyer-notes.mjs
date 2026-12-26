@@ -16,8 +16,11 @@ export const buyerDescription = (l,g) => entry(l,g)?.description ?? '';
 export function buyerNotes(l,g) {
   const article = entry(l,g);
   if (!article) return '';
-  const {checked,sources} = notes[key(g)];
+  const {checked,sources,sourceLabel} = notes[key(g)];
   const answers = article.questions.map(([q,a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join('');
-  const links = (article.sources ?? sources).map(([name,url]) => `<a href="${esc(url)}" rel="noreferrer">${esc(name)}</a>`).join(' · ');
+  const credits = (article.sources ?? sources).map(([name,url]) => `<a href="${esc(url)}" rel="noreferrer">${esc(name)}</a>`);
+  // Name sources that would otherwise send readers to a second checkout or promotion.
+  if (sourceLabel) credits.push(esc(sourceLabel));
+  const links = credits.join(' · ');
   return `<section class="buyer-notes" id="buyer-notes" aria-labelledby="buyer-heading"><h2 id="buyer-heading">${esc(article.heading)}</h2><p>${esc(article.intro)}</p><dl>${answers}</dl><p class="buyer-sources">${reviewed[l]} <time datetime="${checked}">${checked}</time> · ${links}</p></section>`;
 }
