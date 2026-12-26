@@ -93,10 +93,11 @@ export function requests(now=Date.now(),customDimensions=[cta,game]){
    add('campaigns'+n,[...campaignFields,'eventName'],events,tagged,n);
    add('campaignCountries'+n,[...campaignFields,'countryId','eventName'],events,tagged,n);
    add('campaignDevices'+n,[...campaignFields,'deviceCategory','eventName'],events,tagged,n);
-   // Keep rollups independent of optional dimensions and suppressed country/device rows.
+   // Reserve one dimension for hostName (filter only). Device totals already
+   // have their own report and must not be reconstructed from country splits.
    if(customDimensions.includes(cta)){
      const positions=[cta,...(customDimensions.includes(game)?[game]:[])];
-     add('campaignCta'+n,[...campaignFields,'countryId','deviceCategory','eventName',...positions],events,tagged,n);
+     add('campaignCta'+n,[...campaignFields,'countryId','eventName',...positions],events,tagged,n);
    }
  }
  return out;
@@ -104,14 +105,37 @@ export function requests(now=Date.now(),customDimensions=[cta,game]){
 export async function report(token,now=Date.now(),get=requestJSON){
  const output={checked:new Date(now).toISOString(),periods:periods(now),rows:{},limited:[],missing:[],unavailable:[],customDimensions:[]};
  const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'};
+ const post=(method,body)=>get(dataAPI+':'+method,{method:'POST',headers,body:JSON.stringify(body)});
+ let ctaShape;
+ // Test a narrower shape only on a schema rejection. Never retry a quota,
+ // transport or credential failure here. Never drop attribution or site filters.
+ async function narrower(body){
+   const dimensions=body.dimensions.filter(d=>d.name!=='countryId'&&d.name!==game);
+   const metrics=body.metrics.filter(m=>m.name==='eventCount');
+   const options=await post('checkCompatibility',{dimensions,metrics,dimensionFilter:body.dimensionFilter,compatibilityFilter:'COMPATIBLE'});
+   if(options.dimensionCompatibilities?.some(d=>d.compatibility==='COMPATIBLE'&&d.dimensionMetadata?.apiName===game)
+     &&output.customDimensions.includes(game))dimensions.push({name:game});
+   else if(options.metricCompatibilities?.some(m=>m.compatibility==='COMPATIBLE'&&m.metricMetadata?.apiName==='totalUsers'))metrics.push({name:'totalUsers'});
+   return {dimensions,metrics};
+ }
  try{
    const metadata=await get(dataAPI+'/metadata',{method:'GET',headers});
    output.customDimensions=[cta,game].filter(key=>metadata.dimensions?.some(d=>d.apiName===key));
  }catch{output.missing.push('metadata');}
  if(!output.customDimensions.includes(cta))output.unavailable.push(...windows.map(n=>'campaignCta'+n));
- for(const [id,body] of Object.entries(requests(now,output.customDimensions))){
+ for(const [id,original] of Object.entries(requests(now,output.customDimensions))){
+   const isCta=id.startsWith('campaignCta');
+   let body=isCta&&ctaShape?{...original,...ctaShape}:original;
    try{
-    const res=await get(dataAPI+':runReport',{method:'POST',headers,body:JSON.stringify(body)});
+    let res;
+    try{res=await post('runReport',body);}
+    catch(error){
+      if(!isCta||error?.code!=='HTTP_400'||ctaShape)throw error;
+      ctaShape=await narrower(body);
+      body={...body,...ctaShape};
+      res=await post('runReport',body);
+    }
+    if(isCta)output.ctaShape={dimensions:body.dimensions.map(d=>d.name),metrics:body.metrics.map(m=>m.name)};
     if(res.metadata?.timeZone&&res.metadata.timeZone!=='Asia/Seoul')throw Error('Property date mismatch');
     if(res.metadata?.subjectToThresholding||res.metadata?.dataLossFromOtherRow||res.metadata?.samplingMetadatas?.length||res.rowCount>5000)output.limited.push(id);
     output.rows[id]=(res.rows||[]).map(row=>Object.fromEntries([
@@ -126,7 +150,10 @@ export async function report(token,now=Date.now(),get=requestJSON){
       (!Object.hasOwn(row,'sessionManualCampaignName')||knownCampaign(row))&&
       (!Object.hasOwn(row,'deviceCategory')||/^(desktop|mobile|tablet|smart tv|\(not set\))$/.test(row.deviceCategory))&&
       [cta,game].every(k=>!Object.hasOwn(row,k)||/^(?:[a-z0-9_-]{1,64}|\(not set\))$/.test(row[k])));
-   }catch{output.missing.push(id);}
+   }catch(error){
+     if(isCta)output.ctaFailure=['HTTP_400','HTTP_403','HTTP_429','TIMEOUT'].includes(error?.code)?error.code:'UNAVAILABLE';
+     output.missing.push(id);
+   }
  }
  return output;
 }

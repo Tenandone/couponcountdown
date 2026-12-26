@@ -48,7 +48,7 @@ test('marketing snapshots use complete KST windows and keep event families separ
    for(const key of ['total','newPartners','partners','googleOrganic','social','campaignTraffic','campaigns','campaignDevices','campaignCountries','campaignCta','events','countries','channels']){
      const req=q[key+n];
      assert.deepEqual(req.dateRanges,[{startDate:date,endDate:'2026-12-31'}]);
-     assert.ok(req.dimensions.length<=9);
+     assert.ok(req.dimensions.length<=8); // hostName is also used as a filter.
    }
    assert.deepEqual(q['partners'+n].dimensionFilter.andGroup.expressions[1].filter.inListFilter.values,['lootbar_click','buffhub_click']);
    const events=q['campaigns'+n].dimensionFilter.andGroup.expressions[1].filter.inListFilter.values;
@@ -78,7 +78,7 @@ test('metadata gates optional CTA data and only known campaign tuples leave the 
    if(url.endsWith('/metadata'))return {dimensions:dims.map(apiName=>({apiName}))};
    if(body!==JSON.stringify(q.campaignCta1))return {rows:[]};
    const entry=(slot,position)=>({
-     dimensionValues:['x','organic_social','cc_us_kingshot',slot,'BR','mobile','affiliate_purchase_intent',position,'kingshot'].map(value=>({value})),
+     dimensionValues:['x','organic_social','cc_us_kingshot',slot,'BR','affiliate_purchase_intent',position,'kingshot'].map(value=>({value})),
      metricValues:[{value:'2'},{value:'1'}]
    });
    return {rows:[entry('x_01','detail_top'),entry('x_19','detail_top'),entry('x_01','not@allowed'),entry('x_99','arbitrary')]};
@@ -89,6 +89,39 @@ test('metadata gates optional CTA data and only known campaign tuples leave the 
  assert.equal(result.rows.campaignCta1[0].countryId,'BR');
  assert.equal(result.rows.campaignCta1[0].totalUsers,1);
  assert.equal(result.rows.campaignCta1[0].eventCount,2);
+});
+test('CTA schema fallback preserves the four campaign keys, privacy filters and independent device rows',async()=>{
+ const now=Date.parse('2026-12-26T00:10:00Z'),q=requests(now);
+ const custom=['customEvent:cta_position','customEvent:game_slug'];
+ let probes=0,refused=0;
+ const result=await report('test',now,async(url,{body})=>{
+   if(url.endsWith('/metadata'))return {dimensions:custom.map(apiName=>({apiName}))};
+   const b=JSON.parse(body),names=b.dimensions.map(d=>d.name);
+   if(!names.includes(custom[0]))return {rows:[]};
+   assert.deepEqual(b.dimensionFilter,q.campaignCta1.dimensionFilter);
+   assert.deepEqual(names.slice(0,4),q.campaignTraffic1.dimensions.map(d=>d.name));
+   if(url.endsWith(':checkCompatibility')){
+     probes++;
+     assert.deepEqual(names.slice(4),['eventName',custom[0]]);
+     return {dimensionCompatibilities:[{dimensionMetadata:{apiName:custom[1]},compatibility:'COMPATIBLE'}]};
+   }
+   if(names.includes('countryId')){
+     refused++;
+     throw Object.assign(Error('never include this response'),{code:'HTTP_400'});
+   }
+   assert.deepEqual(names.slice(4),['eventName',...custom]);
+   return {rows:[{dimensionValues:['x','organic_social','cc_us_kingshot','x_01','buffhub_click','detail_top','kingshot'].map(value=>({value})),
+      metricValues:[{value:'2'}]}]};
+ });
+ assert.equal(probes,1);assert.equal(refused,1);
+ assert.deepEqual(result.missing,[]);
+ assert.equal(JSON.stringify(result).includes('never include'),false);
+ for(const n of [1,7,30]){
+   const [r]=result.rows['campaignCta'+n];
+   assert.equal(r.eventCount,2);assert.equal(r.totalUsers,undefined);
+   assert.equal(r[custom[0]],'detail_top');assert.equal(r[custom[1]],'kingshot');
+   assert.ok(q['campaignDevices'+n].dimensions.some(d=>d.name==='deviceCategory'));
+ }
 });
 test('country breakdown is independent of campaign totals and optional reports can fail safely',async()=>{
  const now=Date.parse('2026-12-26T00:10:00Z'),q=requests(now);
