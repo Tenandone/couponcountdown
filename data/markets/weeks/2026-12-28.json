@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 3,
+  "week": {
+    "id": "2026-12-28",
+    "start": "2026-12-28T00:00:00.000Z",
+    "endExclusive": "2027-01-04T00:00:00.000Z",
+    "endDate": "2027-01-03",
+    "nextEndExclusive": "2027-01-11T00:00:00.000Z",
+    "timezone": "UTC"
+  },
+  "contextWeek": {
+    "id": "2026-12-21",
+    "start": "2026-12-21T00:00:00.000Z",
+    "endExclusive": "2026-12-28T00:00:00.000Z",
+    "endDate": "2026-12-27",
+    "nextEndExclusive": "2027-01-04T00:00:00.000Z",
+    "timezone": "UTC"
+  },
+  "publishedAt": "2026-12-28T04:58:55.202Z",
+  "collectedAt": "2026-12-28T04:58:55.202Z",
+  "items": [
+    {
+      "asset": "bitcoin",
+      "slug": "bitcoin",
+      "symbol": "BTC",
+      "assetType": "crypto",
+      "currency": "USD",
+      "unit": "coin",
+      "weekId": "2026-12-28",
+      "status": "ready",
+      "price": 48318.109375,
+      "previousPrice": 45521.660156,
+      "changePercent": 6.143117824386768,
+      "previousCollectedAt": "2026-12-21T04:15:12.009Z",
+      "collectedAt": "2026-12-28T04:58:55.202Z",
+      "observedAt": "2026-12-28T04:58:47Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    },
+    {
+      "asset": "ethereum",
+      "slug": "ethereum",
+      "symbol": "ETH",
+      "assetType": "crypto",
+      "currency": "USD",
+      "unit": "coin",
+      "weekId": "2026-12-28",
+      "status": "ready",
+      "price": 1556.699951,
+      "previousPrice": 1503.430054,
+      "changePercent": 3.543224166516512,
+      "previousCollectedAt": "2026-12-21T04:15:12.009Z",
+      "collectedAt": "2026-12-28T04:58:55.202Z",
+      "observedAt": "2026-12-28T04:58:48Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    },
+    {
+      "asset": "sp500",
+      "slug": "sp500",
+      "symbol": "S&P 500",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-12-28",
+      "status": "pending"
+    },
+    {
+      "asset": "nasdaq",
+      "slug": "nasdaq",
+      "symbol": "Nasdaq Composite",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-12-28",
+      "status": "pending"
+    },
+    {
+      "asset": "kospi",
+      "slug": "kospi",
+      "symbol": "KOSPI",
+      "assetType": "index",
+      "currency": null,
+      "unit": "points",
+      "weekId": "2026-12-28",
+      "status": "pending"
+    },
+    {
+      "asset": "usd-krw",
+      "slug": "usd-krw",
+      "symbol": "USD/KRW",
+      "assetType": "fx",
+      "currency": "KRW",
+      "unit": "per-usd",
+      "weekId": "2026-12-28",
+      "status": "ready",
+      "price": 1334.75,
+      "previousPrice": 1345.05,
+      "changePercent": -0.7657707891899901,
+      "previousCollectedAt": "2026-12-21T04:15:12.009Z",
+      "collectedAt": "2026-12-28T04:58:55.202Z",
+      "observedAt": "2026-12-24T00:00:00Z",
+      "source": {
+        "name": "ECB via Frankfurter",
+        "url": "https://www.ecb.europa.eu/stats/exchange_rates/html/index.en.html"
+      }
+    },
+    {
+      "asset": "gold",
+      "slug": "gold",
+      "symbol": "XAU",
+      "assetType": "commodity",
+      "currency": "USD",
+      "unit": "troy-oz",
+      "weekId": "2026-12-28",
+      "status": "ready",
+      "price": 3615.800049,
+      "previousPrice": 3655.439941,
+      "changePercent": -1.0844082419572243,
+      "previousCollectedAt": "2026-12-21T04:15:12.009Z",
+      "collectedAt": "2026-12-28T04:58:55.202Z",
+      "observedAt": "2026-12-28T04:58:47Z",
+      "source": {
+        "name": "Gold API",
+        "url": "https://gold-api.com/"
+      }
+    }
+  ],
+  "issues": [],
+  "events": [],
+  "sourceStatus": [
+    {
+      "id": "cpi",
+      "status": "ok"
+    },
+    {
+      "id": "ppi",
+      "status": "ok"
+    },
+    {
+      "id": "employment",
+      "status": "ok"
+    },
+    {
+      "id": "fed",
+      "status": "ok"
+    },
+    {
+      "id": "bls-calendar",
+      "status": "failed"
+    },
+    {
+      "id": "fed-calendar",
+      "status": "ok"
+    }
+  ],
+  "publishable": true,
+  "usable": true
+}
